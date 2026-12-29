@@ -1,7 +1,7 @@
 // La calle: vida y plata, combos, personajes, zonas bravas y cosas que pasan solas al caminar
 /* ---- vida y plata, se guarda solo ---- */
 const ES={v:100,p:10000,perro:0,ay:0};try{Object.assign(ES,JSON.parse(localStorage.getItem('santiago-partida')||'{}'))}catch{}
-let guT=0;const guarda=()=>{try{localStorage.setItem('santiago-partida',JSON.stringify(ES))}catch{}},luca=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+let CLAVE='santiago-partida';let guT=0;const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(ES))}catch{}},luca=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
 function pintaES(){$('viv').style.width=lim(ES.v,0,100)+'%';$('viv').style.background=ES.v<30?'#e0262b':'#3fbf5a';$('lucas').textContent=luca(ES.p)}
 function plata(n,m){if(RED&&RED.on){if(n>0)return gana('calle',n,4,m);n=-Math.min(ES.p,-n);RED.manda(['x',-n]);ES.p+=n;pintaES();muestra(n,m);return n}n=Math.round(n);if(n<0)n=-Math.min(ES.p,-n);if(!n)return 0;ES.p+=n;pintaES();guarda();const e=document.createElement('div');e.className='mas '+(n<0?'no':'');e.textContent=(n>0?'+':'−')+luca(Math.abs(n))+(m?'  '+m:'');$('est').appendChild(e);setTimeout(()=>e.remove(),2600);if(n>0)campana(880,1180);return n}
 let sana=n=>{ES.v=Math.min(100,ES.v+n);pintaES();guarda()};

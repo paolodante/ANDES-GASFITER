@@ -34,7 +34,7 @@ for(const n of['pointerup','pointercancel'])g.addEventListener(n,e=>{if(!D.delet
 const mapa0=mapa;mapa=function(b){limpiaT();pm.hidden=true;mapa0(b)};
 /* ---- minijuegos con el dedo ---- */
 {const c=$('juc');const x=document.createElement('button');x.textContent='Salir';x.id='jux';c.append(x);x.onclick=()=>tk('Escape',true);let o=null;const fl=['ArrowLeft','ArrowDown','ArrowUp','ArrowRight'],nada=()=>{for(const f of fl)JK[f]=false};
-c.addEventListener('pointerdown',e=>{if(e.target===x||!JU)return;e.preventDefault();const r=$('jue').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*900;if(JU.modo==='baile')JU.tecla(fl[lim(Math.floor((X-210)/120),0,3)]);else if(JU.modo==='volantin')o=[e.clientX,e.clientY,e.pointerId];else JU.tecla('Space')});
+c.addEventListener('pointerdown',e=>{if(e.target===x||!JU)return;e.preventDefault();const r=$('jue').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*900;if(JU.modo==='baile')JU.tecla(fl[lim(Math.floor((X-210)/120),0,3)]);else if(JU.toca)JU.toca(X,(e.clientY-r.top)/r.height*560);else if(JU.modo==='volantin')o=[e.clientX,e.clientY,e.pointerId];else JU.tecla('Space')});
 c.addEventListener('pointermove',e=>{if(!o||e.pointerId!==o[2])return;const a=e.clientX-o[0],b=e.clientY-o[1];JK.ArrowLeft=a<-14;JK.ArrowRight=a>14;JK.ArrowUp=b<-14;JK.ArrowDown=b>14});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>{o=null;nada()});
 const ab=abreJ;abreJ=function(j){limpiaT();nada();ab(j)}}
 /* ---- entrar, salir y guardar ---- */
@@ -43,7 +43,7 @@ const ir0=$('ir').onclick;$('ir').onclick=()=>{limpiaT();ir0();try{const s=sonid
 document.addEventListener('visibilitychange',()=>{if(document.hidden){limpiaT();try{guarda()}catch{}if(jug)pausa();try{SON&&SON.c&&SON.c.suspend()}catch{}}});
 $('v').addEventListener('webglcontextlost',e=>{e.preventDefault();try{guarda()}catch{}window.__alto=true;jug=false;$('hud').hidden=true;$('menu').hidden=false;$('ayu').textContent='El teléfono se quedó sin memoria. Tu partida quedó guardada.';$('ir').textContent=liv?'Volver a cargar':'Cargar versión más liviana';$('ir').onclick=()=>{location.hash=(location.hash.slice(1)+'&liviano').replace(/^&/,'');location.reload()}});
 for(const n of['gesturestart','contextmenu','dblclick'])document.addEventListener(n,e=>e.preventDefault());
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#menc,#menu'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closest('#menc,#menu,#dlo,#cue,#ctab')))e.preventDefault()},{passive:false});
 $('chi').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.code!=='Enter')tk('Enter',true)})}
 // los avisos no hablan de teclas en el teléfono
 if(MOV){const LIMP=s=>typeof s==='string'?s.replace('X PARA CANCELAR','SE CANCELA EN MÁS').replace('C PARA TRAERLO','SE TRAE EN MÁS').replace('WASD MANEJA · ESPACIO FRENO DE MANO · H BOCINA','PULGAR IZQUIERDO DOBLA').replace('Mantén apretada la E para tirar agua','Mantén apretado Tirar agua'):s;const m0=msj;msj=function(s,...a){return m0(LIMP(s),...a)};PEGAS.bomberos=(f=>l=>{const a=f(l),p=a.paso;a.paso=function(d,t){p.call(a,d,t);a.txt=LIMP(a.txt)};return a})(PEGAS.bomberos)}

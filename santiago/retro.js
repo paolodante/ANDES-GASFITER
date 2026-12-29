@@ -1,6 +1,6 @@
 // Gráficos de los 90. Se carga antes que el juego y cambia el motor, no el juego: así sirve en cualquier versión.
-// Va con retro-fin.js. Para apagarlo: botón "Gráficos" del menú, o ?graf=normal en la dirección.
-const R90=(()=>{const q=/[?&]graf=(\w+)/.exec(location.search);let g=q&&q[1];try{if(g)localStorage.setItem('graf',g);else g=localStorage.getItem('graf')}catch{}return g!=='normal'})();
+// Va con retro-fin.js. Se elige en el botón "Gráficos" del menú (ver calle-2004.js).
+const R90=GRAF==='90';
 if(R90){(()=>{const T=THREE,PAL=31;
 /* ---- menos lados: cabezas, ruedas, postes y árboles con pocas caras ---- */
 const menos=(n,f)=>{const B=T[n];T[n]=class extends B{constructor(...a){super(...f(a))}}};
@@ -18,7 +18,7 @@ const FT=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.pr
 const vacio=c=>{const m=document.createElement('canvas');m.width=m.height=16;const g=m.getContext('2d');g.drawImage(c,0,0,16,16);return!g.getImageData(0,0,16,16).data.some(v=>v)};
 const CT=T.CanvasTexture;T.CanvasTexture=function(c,...a){const dat=vacio(c);const t=new CT(dat?c:chica(c),...a);if(!dat){fija(t,'magFilter',T.NearestFilter);fija(t,'minFilter',T.NearestMipmapLinearFilter);fija(t,'anisotropy',1)}return t};T.CanvasTexture.prototype=CT.prototype;
 // fachadas: de 512 a 64 puntos por piso, con mugre abajo de las ventanas
-const DA=T.DataTexture2DArray;T.DataTexture2DArray=function(D,w,h,n){const S=64,q=w/S,E=new Uint8Array(S*S*4*n);for(let k=0;k<n;k++){for(let y=0;y<S;y++)for(let x=0;x<S;x++){let r=0,g=0,b=0,a=0,m=0;for(let v=0;v<q;v++)for(let u=0;u<q;u++){const s=((k*h+y*q+v)*w+x*q+u)*4;r+=D[s];g+=D[s+1];b+=D[s+2];a+=D[s+3];m++}const d=((k*S+y)*S+x)*4;E[d]=r/m;E[d+1]=g/m;E[d+2]=b/m;E[d+3]=a/m>127?255:0}
+const DA=T.DataTexture2DArray;T.DataTexture2DArray=function(D,w,h,n){const S=64,q=w/S;n=n||D.length/(w*h*4);const E=new Uint8Array(S*S*4*n);for(let k=0;k<n;k++){for(let y=0;y<S;y++)for(let x=0;x<S;x++){let r=0,g=0,b=0,a=0,m=0;for(let v=0;v<q;v++)for(let u=0;u<q;u++){const s=((k*h+y*q+v)*w+x*q+u)*4;r+=D[s];g+=D[s+1];b+=D[s+2];a+=D[s+3];m++}const d=((k*S+y)*S+x)*4;E[d]=r/m;E[d+1]=g/m;E[d+2]=b/m;E[d+3]=a/m>127?255:0}
   for(let x=0;x<S;x++){let c=0;const f=.75+.25*Math.abs(Math.sin(x*12.9+k));for(let y=S-1;y>=0;y--){const d=((k*S+y)*S+x)*4;if(!E[d+3])c=1;else{const l=1-.2*c*f;E[d]*=l;E[d+1]*=l;E[d+2]*=l;c*=.86}}}sucio(E.subarray(k*S*S*4,(k+1)*S*S*4),S,S,.13)}
  const t=new DA(E,S,S,n);fija(t,'magFilter',T.NearestFilter);fija(t,'minFilter',T.NearestMipmapLinearFilter);fija(t,'anisotropy',1);return t};T.DataTexture2DArray.prototype=DA.prototype;
 /* ---- vértices que tiritan, 32 niveles por color y tramado ---- */
