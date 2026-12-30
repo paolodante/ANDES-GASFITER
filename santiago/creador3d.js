@@ -1,4 +1,4 @@
-// Cuerpo a medida: arma el personaje por piezas según ES.per. La pantalla para elegirlas está en vidasims.js
+// Cuerpo a medida: arma el personaje por piezas según ES.per. La pantalla para elegirlas está en personaje.js
 const PER0={fi:0,cu:1,al:1,pi:'#bd8258',fo:0,oj:0,oc:'#3a2418',ce:1,na:0,bo:0,ba:1,ma:0,pe:2,pc:'#241610',go:1,gc:'#1f1e26',ar:0,ac:'#e2ded2',a2:'#17161c',ab:0,bc:'#262b40',za:0,zc:'#e8e4da',ax:{cad:1,ban:1,ari:1,tat:1},xc:'#2b2a30'};
 let armaPer=()=>{},PERO={...PER0};
 {const t=CUR.torno,b=CUR.bola,c=CUR.caja,G_=yo.g,S=[-1,1],oro='#d8a63a',ro='#a3262a',bl='#e8e4da',ne='#17161c';

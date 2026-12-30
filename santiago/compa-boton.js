@@ -14,7 +14,7 @@ b.onclick=window.COMPA;if(!local){if(RED)RED.cam=est;setInterval(est,1500);const
 const quiere=()=>TAC.on||['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>tec[k]),ver=id=>{const e=$(id);return e&&!e.hidden};
 setInterval(()=>{if(!jug||document.hidden)return;
  // pantalla marcada como abierta sin que haya ninguna
- if(mapaAb&&!ver('men')&&!ver('gmp')&&!ver('juc')&&!ver('rue')&&!ver('cre')&&!ver('act2')&&!VS.ui&&!HIS.d&&!JU){if(++pe>4){mapaAb=false;pe=0}}else pe=0;
+ if(mapaAb&&!ver('men')&&!ver('gmp')&&!ver('juc')&&!ver('cre')&&!CREA.ui&&!HIS.d&&!JU){if(++pe>4){mapaAb=false;pe=0}}else pe=0;
  const libre=!mapaAb&&!yo.au&&!yo.mic&&!yo.tren&&!yo.m&&!vuela&&!HUM.den&&!HIS.d;
  if(!libre||!quiere()||Math.hypot(yo.x-x,yo.z-z)>.12){x=yo.x;z=yo.z;q=0;return}if(++q<4)return;
  const c=calz(yo.x,yo.z);if(c===5){if(q>8&&performance.now()-av>6e3){av=performance.now();msj('CARGANDO ESTA PARTE DEL MAPA<small>TU INTERNET ESTÁ LENTO</small>',3e3)}return}
