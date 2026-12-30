@@ -38,7 +38,7 @@ function golpe(g,so){const q=TI[g.t],n=q.b,a={n:q.n,ban:1,g,so,f:0,pr:0,tom:new 
     else{if(pie&&cer(yo.x,yo.z,pt_[0]))k++;for(const j of soc)if(j.mo===0&&cer(j.x,j.z,pt_[0]))k++;a.txt=k?'Rompiendo '+q.f+' '+Math.round(a.pr*100)+'%':d0<40?'Párate al lado, o choca '+q.f:'Anda a '+q.f}
     const A=yo.au;if(A&&!q.dos&&reloj>(a.cr||0)){const v=Math.hypot(A.vx,A.vz);if(v>6&&Math.hypot(A.x+A.dx*2-g.x,A.z+A.dz*2-g.z)<3.4){a.cr=reloj+1500;a.ra+=.34;pum(9);TEMB=.3;chispas(g.x,1,g.z,12);A.da+=9;A.vx*=-.3;A.vz*=-.3}}
     if(k&&Math.random()<dt*7){chispas(pt_[0][0]-Math.sin(g.a)*.8,1.1,pt_[0][1]-Math.cos(g.a)*.8,3);Math.random()<.3&&pum(2)}
-    if((k||a.ra)&&!a.al){a.al=1;if(q.pol&&!q.gu)falta(q.pol,'SONÓ LA ALARMA');if(q.gu)guardias(q)}if(q.gu&&!a.al&&d0<26){a.al=1;guardias(q)}
+    if((k||a.ra)&&!a.al){a.al=1;if(q.pol&&!q.gu)falta(q.pol,'SONÓ LA ALARMA');if(q.gu&&!so)guardias(q)}if(q.gu&&!so&&!a.al&&(d0<26||soc.some(j=>Math.hypot(j.x-g.x,j.z-g.z)<26))){a.al=1;guardias(q)}
     if(!so){let ra=a.ra;for(const j of soc)ra+=num(j.q.ap.ra,0,3);a.pg=(a.pg||0)+k*dt/q.h*(1+.35*up('fie'));a.pr=Math.min(1,a.pg+ra);if(a.pr>=1){a.f=1;a.t=0;pum(12);TEMB=.35;campana(330,440);msj('<small>¡CEDIÓ!</small>A cargar bolsas<small>SÚBELAS A UN AUTO</small>',2600)}}}
   // 1: cargar
   else if(a.f===1){a.t+=dt;const cap=1+up('mal');if(pie&&a.car.length<cap&&reloj>(a.pk||0))for(let i=0;i<n;i++)if(!tm.has(i)){const p=BOL_(g,i);if(Math.hypot(p[0]-yo.x,p[1]-yo.z)<1.5){a.tom.add(i);a.car.push(i);a.pk=reloj+350;campana(620);break}}
