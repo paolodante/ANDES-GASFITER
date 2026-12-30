@@ -63,13 +63,13 @@ addEventListener('mousedown',e=>{if(jug&&!mapaAb&&e.button===0&&document.pointer
 /* ---- interactuar ---- */
 let INT=null;const CARR_P=[['sopaipilla',1000,15],['completo',2500,35],['mote con huesillo',1500,22],['empanada',2000,30]];
 function buscaInt(){if(!PUEDE()||yo.au)return null;let b=null,m=2.7;const pon=(d,o)=>{if(d<m){m=d;b=o}};
- for(const G of GEN){if(G.ci||G.tr||G.fin)continue;const d=alYo(G);if(d>2.7)continue;const A=ACC[G.np]||(G.pe&&!G.np?ACC.quiltro:!G.np&&!G.cop&&!G.mt||G.q?ACC.gente:null);if(A){const o=A(G);if(o)pon(d+(G.np?0:.8),{...o,G})}}
+ for(const G of GEN){if(G.ci||G.tr||G.fin)continue;const d=alYo(G);if(d>2.7)continue;const A=ACC[G.np]||(G.pe&&!G.np?ACC.quiltro:!G.np&&!G.cop&&!G.mt||G.q?null:null);if(A){const o=A(G);if(o)pon(d+(G.np?0:.8),{...o,G})}}
  for(const q in CUA){const S=CUA[q];if(!S.car)continue;for(const c of S.car){const d=Math.hypot(c[0]-yo.x,c[1]-yo.z);if(d<3){const[n,p,s]=CARR_P[c[2]];pon(d-1,{e:'Comprar '+n+' · '+luca(p),E:()=>compra(n,p,s)})}}}
  if(EVE&&EVE.int){const o=EVE.int();if(o)pon(o.d,o)}return b}
 function compra(n,p,s){if(ES.p<p){msj('No te alcanza<small>'+n.toUpperCase()+' A '+luca(p)+'</small>',1800);return}plata(-p,n);sana(s);msj('<small>TE COMISTE</small>'+(n[0]==='s'||n[0]==='e'?'UNA ':'UN ')+n.toUpperCase()+'<small>+'+s+' DE VIDA</small>',1900)}
 const da=(G,n,si)=>{if(ES.p<n){habla(G,'Ya, no importa, si se nota que andai pato.',2.6);return false}plata(-n);si&&si();return true};
 const ACC={
- gente:G=>({e:'Hablarle',E:()=>{const o=G;habla(o,alea(D.gen),2.8);if(o.r!==undefined)o.r=Math.atan2(yo.x-o.x,yo.z-o.z)}}),
+ gente:G=>null&&({e:'Hablarle',E:()=>{const o=G;habla(o,alea(D.gen),2.8);if(o.r!==undefined)o.r=Math.atan2(yo.x-o.x,yo.z-o.z)}}),
  flaite:G=>G.es==='asalta'?{e:'Pasar la plata',q:'No pasar na',E:()=>{const r=Math.max(500,ES.p*(.25+Math.random()*.2));G.bot=-plata(-r,'te asaltaron');habla(G,alea(D.flSi),2.5,true);for(const o of GEN)if(o.np==='flaite'&&o.es==='asalta'){o.es='huye';o.t=0}ASA=null;msj('TE ROBARON<small>PÍLLALO Y BÓTALO A COMBOS PARA RECUPERARLA</small>',3e3)},Q:()=>{for(const o of GEN)if(o.np==='flaite'&&o.es==='asalta'){o.es='pelea';o.t=0}habla(G,alea(D.flNo),2,true);ASA=null}}:null,
  pastero:G=>G.ya?null:{e:'Darle una luca',q:'No tengo',E:()=>da(G,1000,()=>{G.ya=1;ES.ay++;habla(G,alea(D.paSi),3,true);if(Math.random()<.4)setTimeout(()=>{const p=vereda(25,70);if(p&&GEN.includes(G)){BIL.push({x:p[0],z:p[1],n:2000+Math.floor(Math.random()*7)*1000});habla(G,'Oiga, jefe: vi que se le cayó plata a alguien por ahí. Se la marqué.',5)}},3200)}),Q:()=>{G.ya=1;habla(G,alea(D.paNo),2.8)}},
  cuidador:G=>G.ya?null:{e:'Pagarle al cuidador · $500',q:'Después',E:()=>da(G,500,()=>{G.ya=1;habla(G,'Vale, jefe. Vaya tranquilo nomás.',3,true)}),Q:()=>{G.ya=2;habla(G,'Ya, jefe... usté sabrá.',3)}},

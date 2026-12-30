@@ -77,13 +77,13 @@ const LVIS=LG.filter(l=>l.i>=0&&HAY.has(Math.floor(l.x/LADO)+'_'+Math.floor(l.z/
 function descubre(l){if(l.i<0){ALB.add(l.i);return}ALB.add(l.i);ES.alb.push(l.i);cuenta('alb');const c=LVIS.filter(q=>q.c===l.c),k=c.filter(q=>ALB.has(q.i)).length,L={disco:3500,comisaria:2500,bomberos:2500,museo:2500,estadio:3500,municipalidad:3500,palacio:2200,mirador:2200}[l.c]||900;gana('album',k===c.length?60000:L,k===c.length?400:14,'');const e=$('alb');e.innerHTML='<small>'+TL[l.c][0].toUpperCase()+' '+k+' DE '+c.length+'</small>'+l.n+'<small>+'+luca(k===c.length?60000:L)+'</small>';e.classList.add('si');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('si'),3200);guarda()}
 /* ---- el camino: metas una tras otra ---- */
 const suma=o=>Object.keys(o).length,CAM=[
-['Cómete algo en un carrito',()=>[cn('comer'),1],8e3,30,'Wena, soy El Brayan. Recién llegaste, así que come algo primero. Busca un carrito.'],
+['Bota a 3 que te anden buscando',()=>[cn('botados'),3],8e3,30,'Wena, soy El Brayan. Aquí se vive a balazos: apunta, dispara y no te quedes quieto. Prueba en una zona brava.','zona'],
 ['Haz tu primer reparto: 3 entregas',()=>[cn('rep'),3],15e3,60,'Ahora la plata. Hay repartos por todos lados, míralos en el mapa con M.','reparto'],
 ['Descubre 5 lugares',()=>[cn('alb'),5],12e3,50,'Camina y conoce. Cada lugar que encuentras te deja unas lucas.'],
 ['Viaja en metro',()=>[cn('metro'),1],8e3,40,'Métete a una boca del metro y súbete a un tren.'],
 ['Hazte amigo de un quiltro',()=>[ES.perro?1:0,1],8e3,40,'Con un quiltro al lado nadie te molesta. Busca uno en la calle.'],
 ['Lleva 4 pasajeros en taxi',()=>[cn('taxi'),4],25e3,90,'Con auto se gana más. Haz un turno de taxi.','taxi'],
-['Bota a 5 flaites o peleadores',()=>[cn('botados'),5],25e3,100,'Te van a querer asaltar. Clic o R para pegar.'],
+['Bota a 5 flaites o peleadores',()=>[cn('botados'),5],25e3,100,'Con la pistola en la mano nadie te asalta. Clic para disparar.'],
 ['Compra un bate en la ferretería',()=>[ES.arma>0?1:0,1],10e3,50,'Pásate por la ferretería, con un bate es otra cosa.','tienda'],
 ['Compra tu primer negocio',()=>[suma(ES.neg),1],30e3,160,'Trabajar está bien, pero que la plata trabaje por ti es mejor. Compra el carrito de sopaipillas.','negocio'],
 ['Cobra $20.000 en cajas',()=>[cn('caja'),20e3],20e3,90,'Deja que se junte la caja y pasa a cobrar.'],
