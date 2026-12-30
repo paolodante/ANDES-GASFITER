@@ -46,7 +46,7 @@ const mundo=o=>{orden('*','mundo',o);HAZ.mundo(o)};let MU={h:0,l:null};
 $('men').addEventListener('click',async e=>{const b=e.target.closest('button'),f=b&&b.dataset.f;if(!f||f.slice(0,3)!=='mo:')return;const[,c,v]=f.split(':');
  if(c==='entra'){const t=$('mocl').value;if(!t.trim())return;b.textContent='Revisando…';if(await abre(t)){tabM='mode';msj('<small>MODERADOR</small>BIENVENIDO, JEFE',2600);campana(523,659,784,1046)}else msj('Esa no es la clave',2e3);return pintaMenu()}
  if(!MODE.yo)return;const j=RED.JUG.get(+v),a=j&&j.pe,m=()=>msj('Listo',900);
- if(c==='inv'){RED.invis=!RED.invis;if(RED.invis)PU({e:null,en:null,ea:null});return pintaMenu()}
+ if(c==='inv'){RED.invis=!RED.invis;if(RED.invis)PU({e:null,en:null,ea:null});else PU({e:[Math.round(yo.x*10),Math.round(yo.z*10),Math.round(yo.y*10),0,0,yo.au?1:0,0,0,0]});return pintaMenu()}
  if(c==='hora'){MU.h=v==='x'?0:((+v-((Date.now()+RED.dif)/60e3%24))%24+24)%24;mundo(MU);m()}if(c==='clima'){MU.l=v==='x'?null:+v;mundo(MU);m()}
  if(c==='bill'){const o={x:Math.round(yo.x),z:Math.round(yo.z)};orden('*','billetes',o);cierraMenu();return HAZ.billetes(o)}
  if(c==='dice'&&mTx.trim()){orden('*','dice',{t:mTx.trim()});m();mTx='';return pintaMenu()}if(c==='traet'){orden('*','trae',{x:Math.round(yo.x),z:Math.round(yo.z)});return m()}
