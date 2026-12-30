@@ -32,7 +32,7 @@ const TX={
  pin:lienzo(64,64,(g,w,h)=>F('#fbf7ec',g,0,0,w,h)),ama:lienzo(64,64,(g,w,h)=>F('#ffc52e',g,0,0,w,h)),
  muro:lienzo(512,512,(g,w,h)=>{F('#b9a898',g,0,0,w,h);pinta(g,w,h,12,['#c6b6a644','#a8978844']);for(let i=0;i<w;i+=128)F('#98877a',g,i,0,7,h);const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#fff3');q.addColorStop(.5,'#0000');q.addColorStop(1,'#5a3a5a55');g.fillStyle=q;g.fillRect(0,0,w,h)})};
 
-if(REAL.on)REAL.suelos(TX);
+if(REAL.on){REAL.suelos(TX);REAL.fotoSuelo(TX)}
 /* ---- relieve: malla de 20 m, misma triangulación que el corte de las superficies ---- */
 const b64=(s,C)=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new C(u.buffer)},RE=VIAL.relieve,RD=b64(RE.d,Uint16Array),[MX0,MZ0,MX1,MZ1]=VIAL.marco,LADO=VIAL.tesela;
 function H(x,z){const u=lim((x-MX0)/RE.p,0,RE.w-1.001),v=lim((z-MZ0)/RE.p,0,RE.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*RE.w+i,A=RD[k],D=RD[k+RE.w+1];return(a>=b?A+(RD[k+1]-A)*a+(D-RD[k+1])*b:A+(RD[k+RE.w]-A)*b+(D-RD[k+RE.w])*a)/50+RE.m}
