@@ -1,6 +1,6 @@
 // Micros que cumplen: cada recorrido tiene su flota propia que va de punta a punta todo el rato, cerca y lejos. Se puede subir y bajar.
 const FLO=[],VMED=6,CADA=300;const PARX={};
-RUTA.forEach((r,i)=>{r.i=i;r.nom=r.s.map(()=>null);const n=Math.max(1,Math.round(r.L/VMED/CADA));for(let k=0;k<n;k++)FLO.push({ru:r,s:(k+.5)/n*r.L,v:7,par:0,esM:1,l:5.8,esp:0,ns:-1,k:lin(pick(['#e0262b','#e0262b','#e0262b','#d8322c','#f4f1ea'])),x:0,z:0,dx:1,dz:0,y:0,cerca:false})});
+RUTA.forEach((r,i)=>{r.i=i;r.nom=r.s.map(()=>null);const n=Math.max(1,Math.round(r.L/VMED/CADA));for(let k=0;k<n;k++)FLO.push({ru:r,s:(k+.5)/n*r.L,v:7,par:0,esM:1,l:5.8,esp:0,ns:-1,k:lin(['#e0262b','#e0262b','#e0262b','#d8322c','#f4f1ea'][(i*7+k*3)%5]),x:0,z:0,dx:1,dz:0,y:0,cerca:false})});
 const VUELTA=RUTA.map(r=>{const e=r.p[r.p.length-1];let b=r,m=1500;for(const q of RUTA)if(q!==r&&q.r===r.r){const d=Math.hypot(q.p[0][0]-e[0],q.p[0][1]-e[1]);if(d<m){m=d;b=q}}return b});
 // nombre y código de cada parada del recorrido
 function parada(r,k){if(k<0||k>=r.s.length)return null;if(r.nom[k])return r.nom[k];en(r.p,r.d,r.s[k],t4);let b=null,m=45;const cx=Math.floor(t4[0]/100),cz=Math.floor(t4[1]/100);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of REJP[(cx+i)+','+(cz+j)]||[]){const d=Math.hypot(p[0]-t4[0],p[1]-t4[1])+(p[5].split(' ').includes(r.r)?0:18);if(d<m){m=d;b=p}}return r.nom[k]={n:b?b[4]:'Parada '+(k+1),c:b?b[3]:''}}

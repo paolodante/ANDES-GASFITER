@@ -8,7 +8,7 @@ for(const s of VIDA.s)(REJS[clv(s[0],s[1],50)]=REJS[clv(s[0],s[1],50)]||[]).push
 function en(p,d,s,o=[0,0,0,0]){let i=1;const n=d.length;if(n>24){let a=1,b=n-1;while(a<b){const m=a+b>>1;d[m]<s?a=m+1:b=m}i=a}else while(i<n-1&&d[i]<s)i++;const l=d[i]-d[i-1]||1,t=(s-d[i-1])/l,A=p[i-1],B=p[i];o[2]=(B[0]-A[0])/l;o[3]=(B[1]-A[1])/l;o[0]=A[0]+(B[0]-A[0])*t;o[1]=A[1]+(B[1]-A[1])*t;return o}
 const alt=(e,s)=>{if(!e.h)return 0;let i=1;while(i<e.d.length-1&&e.d[i]<s)i++;return mez(e.h[i-1],e.h[i],lim((s-e.d[i-1])/(e.d[i]-e.d[i-1]||1),0,1))};
 const cercaT=(x,z,r)=>{const s=new Set;for(let i=Math.floor((x-r)/GX);i<=Math.floor((x+r)/GX);i++)for(let j=Math.floor((z-r)/GX);j<=Math.floor((z+r)/GX);j++)for(const e of REJT[i+','+j]||[])s.add(e);return[...s]};
-const faseV=(dx,dz,t)=>{const g=Math.abs(dx)>Math.abs(dz)?0:1,q=(t/1000+g*20)%40;return q<17};
+const faseV=(dx,dz,t)=>{const g=Math.abs(dx)>Math.abs(dz)?0:1,q=((t+TOFF)/1000+g*20)%40;return q<17};
 /* ---- modelos ---- */
 const MIX=new T.MeshLambertMaterial({vertexColors:true}),VC=new T.Color;
 // arma dos mallas: la que se pinta del color del auto y la fija

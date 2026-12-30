@@ -11,3 +11,7 @@
  cosas:{bate:25000,manopla:90000,chaleco:40000},
  zonaMin:4500};
 if(typeof module!=='undefined')module.exports=R;else r.REG=R})(typeof window!=='undefined'?window:globalThis);
+
+// Ajustes de la persona y reloj común: los semáforos y el metro van iguales para todos
+const AJ=Object.assign({s:1,i:0,v:1,q:'auto'},(()=>{try{return JSON.parse(localStorage.getItem('santiago-ajustes')||'{}')}catch{return{}}})()),TOFF=Date.now()%864e5-performance.now();
+{const N=window.AudioContext||window.webkitAudioContext;if(N){const C=class extends N{constructor(...a){super(...a);try{const g=this.createGain();g.connect(this.destination);g.gain.value=AJ.v;Object.defineProperty(this,'destination',{value:g});AJ.g=g}catch{}}};window.AudioContext=C}}

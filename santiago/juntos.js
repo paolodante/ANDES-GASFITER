@@ -7,16 +7,16 @@ const vivoJ=j=>j.q&&!j.q.cai&&!j.q.nd&&j.mo!==9&&j.mo!==3&&!(j.mo===2&&j.cp===yo
 /* ---- a quién le dispara cada enemigo mío ---- */
 const OB=new Map,hostil=new Map;
 DUO.blanco=(G,v)=>{if(!RED||!RED.sala||HIS.on)return null;if(!G.obT||reloj>G.obT){G.obT=reloj+900+Math.random()*700;let b=v?0:null,m=v?alYo(G)*(G.ob===0?.8:1):1e9;for(const j of JS()){if(!vivoJ(j)||!mate(j)&&!((hostil.get(j.id)||0)>reloj))continue;const d=dJ(j,G)*(G.ob===j.id?.8:1);if(d<70&&d<m){m=d;b=j.id}}G.ob=b}
- if(!G.ob)return null;const j=RED.JUG.get(G.ob);if(!j||!vivoJ(j)){G.obT=0;G.ob=0;return null}let P=OB.get(j.id);if(!P)OB.set(j.id,P={j});P.j=j;P.x=j.x;P.z=j.z;P.Y=H(j.x,j.z)+j.y;P.v=j.f||0;P.au=j.mo===1||j.mo===2;return P};
+ if(!G.ob)return null;const j=RED.JUG.get(G.ob);if(!j||!vivoJ(j)){G.obT=0;G.ob=0;return null}let P=OB.get(j.id);if(!P)OB.set(j.id,P={j});P.j=j;P.x=j.x;P.z=j.z;P.Y=H(j.x,j.z)+j.y;P.v=j.f||0;P.ag=j.q.ag;P.au=j.mo===1||j.mo===2;return P};
 DUO.lejos=G=>{let m=alYo(G);for(const j of JS())if(vivoJ(j)&&mate(j))m=Math.min(m,dJ(j,G));return m};
 /* ---- daño que le hago a otros: a compas (de mis enemigos) y a enemigos ajenos ---- */
 const DA=new Map,DH=new Map;let suc=0;
 DUO.dana=(j,n)=>{if(!j.pe)return;const k=c6(j.pe),o=DA.get(k)||{n:0,t:0};o.n+=n;o.t=reloj;DA.set(k,o);suc=1};
 const daH=(o,id,n)=>{const k=o+':'+id,q=DH.get(k)||{o,id,n:0,t:0};q.n+=n;q.t=reloj;DH.set(k,q);suc=1};
-DUO.pega=(G,n,cab)=>{for(let i=0;i<4;i++)pt(G.x,G.Y-H(G.x,G.z)+1.2,G.z,az()*1.5,.6+Math.random()*1.4,az()*1.5,.35,.07,lin('#6a0f12'));G.mio=reloj;G.cab=cab?1:0;daH(G.due,G.gid,n);TIRO.hit(0,cab?1:0);return 0};
+DUO.pega=(G,n,cab)=>{if(G.cop_)falta(1.2,'LE DISPARASTE A UN PACO');for(let i=0;i<4;i++)pt(G.x,G.Y-H(G.x,G.z)+1.2,G.z,az()*1.5,.6+Math.random()*1.4,az()*1.5,.35,.07,lin('#6a0f12'));G.mio=reloj;G.cab=cab?1:0;daH(G.due,G.gid,n);TIRO.hit(0,cab?1:0);return 0};
 DUO.auto=(A,n)=>daH(A.due,'a'+A.gid,n);
 /* ---- lo que muestro: mis enemigos y mis patrullas cerca de algún compa ---- */
-let nG=0,nTI=null;const tis=()=>nTI||(nTI=HUM.TI?Object.keys(HUM.TI):[]),WK=['pis','esc','sub','rif'],hx=c=>c&&c.getHexString?c.getHexString():'888888';let vist=new Map;
+let nG=0,nTI=null;const tis=()=>nTI||(nTI=HUM.TI?Object.keys(HUM.TI):[]),WK=['pis','esc','sub','rif','fra'],hx=c=>c&&c.getHexString?c.getHexString():'888888';let vist=new Map;
 const muestro=()=>{const L=JS().filter(j=>j.q&&j.mo!==9);if(!L.length||HIS.on)return null;const ce=o=>{let m=1e9;for(const j of L)m=Math.min(m,dJ(j,o));return m},E=[],nv=new Map;
  for(const G of GEN){if(G.np==='rem'||G.np==='jugador'||G.tr)continue;const malo=G.cop||G.np==='flaite'&&G.es!=='ronda'&&G.es!=='huye';if(malo&&!G.ci){const d=ce(G);if(d<140){G.gid=G.gid||++nG;E.push([d,G])}}else if(G.gid&&G.ci&&G.ci<2.2)E.push([0,G])}
  E.sort((a,b)=>a[0]-b[0]);const T_=tis(),en=E.slice(0,12).map(([,G])=>{nv.set(G.gid,G);const w=WK.indexOf(G.wea),b=G.nb&&G.ns?G.nb:null;return[G.gid,Math.round(G.x*10),Math.round(G.z*10),Math.round((G.Y-H(G.x,G.z))*10),Math.round(G.r*100)%628,(G.an?1:0)|(G.po?2:0)|(G.ci?4:0)|(G.cop?8:0)|(G.ban?16:0),w,(G.ns||0)%50,b?Math.round(b[0]*10):0,b?Math.round((b[1]-H(b[0],b[2]))*10):0,b?Math.round(b[2]*10):0,G.md===undefined?-1:G.md,Math.round((G.al||1)*100),(G.k||[]).slice(0,5).map(hx).join('')]});
