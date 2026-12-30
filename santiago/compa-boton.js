@@ -8,3 +8,15 @@ window.COMPA=()=>{cierra();document.exitPointerLock?.();e=document.createElement
  e.addEventListener('keydown',v=>{v.stopPropagation();if(v.code==='Escape')cierra();});
  e.onclick=v=>{const a=v.target.dataset?.a;if(!a)return;if(a==='x')cierra();if(a==='web')open(WEB,'_blank');const L=local?'':SALA_LINK(),cp=()=>navigator.clipboard.writeText(L).then(()=>{v.target.textContent='Copiado'}).catch(()=>{prompt('Copia este link',L)});if(a==='copia')cp();if(a==='link')navigator.share?navigator.share({title:'Santiago',text:'Entra a jugar conmigo',url:L}).catch(r=>r.name!=='AbortError'&&cp()):cp();};document.body.append(e);est()};
 b.onclick=window.COMPA;if(!local){if(RED)RED.cam=est;setInterval(est,1500);const p=document.createElement('p');p.style.cssText='color:#ffd98a;font-weight:700';const f=()=>{const n=RED?RED.n-1:0;p.textContent=n>0?'Jugando ahora: '+RED.nom_():'';p.hidden=n<1};f();setInterval(f,1500);$('ir').parentElement.before(p)}}
+
+// Desatasco: si alguien quiere caminar y no puede, el juego lo saca solo a la calle más cercana
+{document.head.insertAdjacentHTML('beforeend','<style>#cha,#calle,#dat,#nec{pointer-events:none!important}</style>');let x=0,z=0,q=0,pe=0,av=0;
+const quiere=()=>TAC.on||['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>tec[k]),ver=id=>{const e=$(id);return e&&!e.hidden};
+setInterval(()=>{if(!jug||document.hidden)return;
+ // pantalla marcada como abierta sin que haya ninguna
+ if(mapaAb&&!ver('men')&&!ver('gmp')&&!ver('juc')&&!ver('rue')&&!ver('cre')&&!ver('act2')&&!VS.ui&&!HIS.d&&!JU){if(++pe>4){mapaAb=false;pe=0}}else pe=0;
+ const libre=!mapaAb&&!yo.au&&!yo.mic&&!yo.tren&&!yo.m&&!vuela&&!HUM.den&&!HIS.d;
+ if(!libre||!quiere()||Math.hypot(yo.x-x,yo.z-z)>.12){x=yo.x;z=yo.z;q=0;return}if(++q<4)return;
+ const c=calz(yo.x,yo.z);if(c===5){if(q>8&&performance.now()-av>6e3){av=performance.now();msj('CARGANDO ESTA PARTE DEL MAPA<small>TU INTERNET ESTÁ LENTO</small>',3e3)}return}
+ let sale=0;for(let i=0;i<8;i++){const p=piso(yo.x+Math.cos(i*.785)*.7,yo.z+Math.sin(i*.785)*.7,yo.y);if(p!==null&&Math.abs(p-yo.y)<1.1)sale++}if(sale>2&&c!==6&&q<14)return;
+ for(let r=1.5;r<120;r+=1.5)for(let a=0;a<TAU;a+=Math.min(.6,2/r)){const X=yo.x+Math.cos(a)*r,Z=yo.z+Math.sin(a)*r;if(calz(X,Z)>1)continue;const p=piso(X,Z,1);if(p===null)continue;yo.x=x=X;yo.z=z=Z;yo.y=p+.05;yo.vy=0;yo.v=0;yo.suelo=true;yo.pend=false;q=0;return}},400)}
