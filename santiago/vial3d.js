@@ -32,11 +32,13 @@ const TX={
  pin:lienzo(64,64,(g,w,h)=>F('#fbf7ec',g,0,0,w,h)),ama:lienzo(64,64,(g,w,h)=>F('#ffc52e',g,0,0,w,h)),
  muro:lienzo(512,512,(g,w,h)=>{F('#b9a898',g,0,0,w,h);pinta(g,w,h,12,['#c6b6a644','#a8978844']);for(let i=0;i<w;i+=128)F('#98877a',g,i,0,7,h);const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#fff3');q.addColorStop(.5,'#0000');q.addColorStop(1,'#5a3a5a55');g.fillStyle=q;g.fillRect(0,0,w,h)})};
 
+if(REAL.on)REAL.suelos(TX);
 /* ---- relieve: malla de 20 m, misma triangulación que el corte de las superficies ---- */
 const b64=(s,C)=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new C(u.buffer)},RE=VIAL.relieve,RD=b64(RE.d,Uint16Array),[MX0,MZ0,MX1,MZ1]=VIAL.marco,LADO=VIAL.tesela;
 function H(x,z){const u=lim((x-MX0)/RE.p,0,RE.w-1.001),v=lim((z-MZ0)/RE.p,0,RE.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*RE.w+i,A=RD[k],D=RD[k+RE.w+1];return(a>=b?A+(RD[k+1]-A)*a+(D-RD[k+1])*b:A+(RD[k+RE.w]-A)*b+(D-RD[k+RE.w])*a)/50+RE.m}
 const CAPA={lote:['lote',14,.15,0],cerro:['cer',26,.15,0],vereda:['ver',4.8,.15,0],isla:['isla',2.4,.15,0],verde:['pas',7,.16,0],sendero:['sen',4,.16,0],paseo:['pea',6.4,.155,0],servicio:['hor',6,.13,0],calzada:['asf',9,0,0],hormigon:['hor',7,.004,1],adoquin:['ado',2.4,.006,1],ciclovia:['cic',4,.01,2],cicloV:['cic',4,.17,2],amarilla:['ama',2,.014,3],blanca:['pin',2,.018,4],blancaV:['pin',2,.176,4],laguna:['lag',16,.09,0],lecho:['lec',9,-5,0],rio:['rio',22,-4.55,1],fondo:['hor',8,-9.2,0]},MATC={};
 for(const k in CAPA){const[tx,,,pr]=CAPA[k],P=k==='rio'||k==='laguna';MATC[k]=new T[P?'MeshPhongMaterial':'MeshLambertMaterial']({map:TX[tx],vertexColors:k==='cerro',polygonOffset:pr>0,polygonOffsetFactor:-pr*1.5,polygonOffsetUnits:-pr*4,...(P?{shininess:70,specular:k==='rio'?0x0a0c0d:0x3a464c}:{})})}
+if(REAL.on)for(const k in MATC)REAL.piso(MATC[k],k);
 const BL=lin('#fff'),U0=[[0,0],[0,0],[0,0],[0,0]],TESELAS=[];
 // normales y colores en 1 byte; la copia en memoria se suelta al subirla a la tarjeta gráfica
 const suelta1=function(){this.array=null};

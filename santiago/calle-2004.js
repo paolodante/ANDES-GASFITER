@@ -1,7 +1,7 @@
 // Gráficos de calle, estilo consola de 2004: texturas sucias, colores apagados, aire tibio y smog.
 // Se carga antes que el juego y cambia el motor, no el juego. Va con calle-2004-fin.js.
-// GRAF: 'calle' (el de siempre), '90' (retro.js) o 'normal' (dibujado). También sirve ?graf=normal en la dirección.
-const GRAF=(()=>{const q=/[?&]graf=(\w+)/.exec(location.search);let g=q&&q[1];try{if(g)localStorage.setItem('graf',g);else g=localStorage.getItem('graf')}catch{}return g==='90'||g==='normal'?g:'calle'})();
+// GRAF: 'real' (el de siempre, real.js), 'calle' (2004), '90' (retro.js) o 'normal' (dibujado). También sirve ?graf=normal en la dirección.
+const GRAF=(()=>{const q=/[?&]graf=(\w+)/.exec(location.search);let g=q&&q[1];try{if(g)localStorage.setItem('graf2',g);else g=localStorage.getItem('graf2')}catch{}return g==='90'||g==='normal'||g==='calle'?g:'real'})();
 if(GRAF==='calle'){(()=>{const T=THREE;
 /* ---- colores de los edificios: pintura vieja, no de juguete ---- */
 LEJOS.pal=LEJOS.pal.map((c,i)=>{const n=parseInt(c.slice(1),16),q=[n>>16,n>>8&255,n&255],l=q[0]*.3+q[1]*.59+q[2]*.11,k=.34+.12*(i%3);return'#'+q.map((v,j)=>Math.max(0,Math.min(255,Math.round((l+(v-l)*k)*[.93,.88,.79][j]*(.86+.05*(i%4))))).toString(16).padStart(2,'0')).join('')});
