@@ -1,0 +1,81 @@
+// Movimiento con animaciones de verdad (Quaternius, CC0): caminar, correr, agacharse, rodar, apuntar, caerse y pararse.
+// Todo pasa de una pose a otra con mezcla, y el paso sigue la velocidad real para que los pies no patinen.
+window.MOVI={on:true};{
+const NH=13,NF=55,PAD=[-1,0,1,0,3,0,5,1,7,1,9,4,6],DT=(()=>{const b=atob(ANI_D),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)})();
+const UP=[1,2,7,8,9,10],BRA=[7,8,9,10],nue=()=>new Float32Array(NF);
+/* ---- leer y mezclar poses: 13 giros y la cadera ---- */
+const lee=(o,k,p,gira=1)=>{const C=ANI_C[k];p=gira?((p%1)+1)%1:lim(p,0,1);const x=p*(C.n-1),i=Math.min(C.n-2,Math.floor(x)),t=x-i,a=(C.o+i)*NF,b=a+NF;for(let h=0;h<NH;h++){const j=h*4;let s=0,l=0;for(let c=0;c<4;c++)s+=DT[a+j+c]*DT[b+j+c];s=s<0?-t:t;for(let c=0;c<4;c++){const v=DT[a+j+c]*(1-t)+DT[b+j+c]*s;o[j+c]=v;l+=v*v}l=1/Math.sqrt(l||1);for(let c=0;c<4;c++)o[j+c]*=l}for(let c=52;c<55;c++)o[c]=(DT[a+c]*(1-t)+DT[b+c]*t)/8000;return o};
+const mz1=(o,b,h,w)=>{const j=h*4;let s=o[j]*b[j]+o[j+1]*b[j+1]+o[j+2]*b[j+2]+o[j+3]*b[j+3];s=s<0?-w:w;let l=0;for(let c=0;c<4;c++){const v=o[j+c]*(1-w)+b[j+c]*s;o[j+c]=v;l+=v*v}l=1/Math.sqrt(l||1);for(let c=0;c<4;c++)o[j+c]*=l};
+const mz=(o,b,w,L)=>{if(w<=.002)return o;if(w>1)w=1;if(L){for(const h of L)mz1(o,b,h,w);return o}for(let h=0;h<NH;h++)mz1(o,b,h,w);for(let c=52;c<55;c++)o[c]+=(b[c]-o[c])*w;return o};
+const qA=new T.Quaternion,qB=new T.Quaternion,qC=new T.Quaternion,qD=new T.Quaternion,eA=new T.Euler,saca_=(o,h,q)=>q.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]),mete=(o,h,q)=>{o[h*4]=q.x;o[h*4+1]=q.y;o[h*4+2]=q.z;o[h*4+3]=q.w},eul=(x,y,z,q=qB)=>q.setFromEuler(eA.set(x,y,z,'YXZ')),suv=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+// giro total de un hueso dentro del cuerpo
+const total=(o,h,q)=>{saca_(o,h,q);for(let p=PAD[h];p>=0;p=PAD[p])q.premultiply(saca_(o,p,qD));return q};
+// gira la cadera hacia donde va el cuerpo sin mover el tronco: caminar de lado y para atrás
+const tuerce=(o,a)=>{if(Math.abs(a)<.02)return;saca_(o,0,qA).premultiply(eul(0,a,0));mete(o,0,qA);saca_(o,1,qA);total(o,0,qC);qA.premultiply(qC);qA.premultiply(eul(0,-a*.85,0));qA.premultiply(qC.invert());mete(o,1,qA)};
+const X1=nue(),X2=nue(),X3=nue(),X4=nue();
+/* ---- el paso según la velocidad ---- */
+const paso=(o,M,dt,v,ag,ofi)=>{const w=ofi?'formal':'walk',W=ANI_C[w],J=ANI_C.jog,S=ANI_C.sprint,LW=W.v*W.d,LJ=J.v*J.d,LS=S.v*S.d,vj=3.9,a=lim((v-1.25)/(vj-1.25),0,1),b=lim((v-5.2)/2,0,1);let L=mez(mez(LW,LJ*.68,a),LS,b);
+ lee(o,w,M.fa);if(a>0)mz(o,lee(X1,'jog',M.fa),suv(a));if(b>0)mz(o,lee(X1,'sprint',M.fa-.06),suv(b));if(ag>0){mz(o,lee(X1,'agW',M.fa),ag);L=mez(L,ANI_C.agW.v*ANI_C.agW.d*1.35,ag)}M.fa+=(M.atr?-1:1)*v*dt/L;return o};
+const crea_=()=>({fa:Math.random(),vs:0,st:'',t:0,w:0,fd:.2,cur:nue(),sn:nue(),ok:0,x:0,z:0,tk:0,di:0,wl:0,pw:0,pu:0,hi:0,ar:0});
+const pon=(M,o,st,dt,fd=.22)=>{if(st!==M.st){if(M.ok){M.sn.set(M.cur);M.w=1;M.fd=fd}M.st=st}if(M.w>0){M.w-=dt/M.fd;if(M.w>0)mz(o,M.sn,suv(M.w))}M.cur.set(o);M.ok=1;return o};
+const mide=(M,x,z,r,dt)=>{const dx=x-M.x,dz=z-M.z,d=Math.hypot(dx,dz);M.x=x;M.z=z;let v=d/Math.max(dt,.001);if(v>16||!M.ok)v=0;M.vs+=(v-M.vs)*Math.min(1,dt*10);if(v>.25){let a=Math.atan2(dx,dz)-r;a=Math.atan2(Math.sin(a),Math.cos(a));const at=Math.abs(a)>(M.atr?1.45:1.95);if(at)a-=Math.sign(a)*Math.PI;if(at!==!!M.atr){M.atr=at?1:0}M.di+=Math.atan2(Math.sin(a-M.di),Math.cos(a-M.di))*Math.min(1,dt*9)}else M.di*=1-Math.min(1,dt*6);M.wl+=((M.vs>.18?Math.min(1,M.vs/.7):0)-M.wl)*Math.min(1,dt*9)};
+/* ---- la gente ---- */
+const OG=nue(),HB=new Set;let hbT=0;
+MOVI.gente=(G,tp)=>{if(G.bai!==undefined)return null;const t=reloj,M=G.mv_||(G.mv_=crea_());let dt=(t-M.tk)/1000;if(dt>.5||dt<=0){if(dt!==0)M.ok=0;dt=.016}M.tk=t;if(t>hbT){hbT=t+150;HB.clear();for(const h of HAB)HB.add(h.G)}
+ mide(M,G.x,G.z,G.r,dt);const o=OG,se=G.sem||Math.round((G.al||1)*9973),fz=t/1000+se%17;let st='pie',fd=.22,dy=0;
+ if(G.ti>.05){if(M.st!=='muere'&&M.st!=='para'){M.t=!M.ok&&G.ti>1.5?9:.12}const su=G.ti<(M.tp||0)-.0001;if(su||M.st==='para'){st='para';fd=.35;if(M.st!=='para')M.t=0;M.t+=dt*1.5;lee(o,'para',M.t/ANI_C.para.d,0)}else{st='muere';fd=.12;M.t+=dt*1.7;lee(o,'muere',Math.min(1,M.t/ANI_C.muere.d),0)}M.tp=G.ti;dy=G.np==='herido'?-.2:-.03}
+ else{M.tp=0;if(M.st==='para'&&M.t<ANI_C.para.d*.8&&!G.an){st='para';M.t+=dt*1.6;lee(o,'para',M.t/ANI_C.para.d,0)}
+ else if(G.sen){st='sen';fd=.35;lee(o,HB.has(G)?'sitH':'sit',fz/ANI_C.sit.d);dy=.44}
+ else{const ag=M.ar+=((G.agc?1:0)-M.ar)*Math.min(1,dt*9),k=HB.has(G)&&!G.po?'habla':!G.np&&!G.cop&&!G.pid?['cruz','celu','idle','idle','idle','cruz','idle','celu'][se%8]:'idle';st=k;fd=.4;
+  lee(o,k,fz/ANI_C[k].d);if(ag>.01)mz(o,lee(X2,'agI',fz/ANI_C.agI.d),ag);if(M.wl>.01){paso(X2,M,dt,M.vs,ag,/^ofi/.test(tp));tuerce(X2,M.di);mz(o,X2,suv(M.wl))}
+  M.pw+=((G.po&&!(G.gol>0)?1:0)-M.pw)*Math.min(1,dt*10);if(M.pw>.01){if(G.po)M.po=G.po;if(G.wea&&G.wea!=='puno'&&G.po){lee(X3,'pN',0);apuntaA(o,X3,0,M.pw)}else if(M.po){mete(X3,7,eul(M.po[1],0,-.1));mete(X3,9,eul(M.po[0],0,.1));mete(X3,8,eul(-.3,0,.05));mete(X3,10,eul(-.3,0,-.05));mz(o,X3,M.pw,BRA)}}
+  if(G.gol>0&&!(M.pu>0)){M.pu=.62;M.pk=se&1||M.pk==='pun'?'jab':'pun'}if(M.pu>0){M.pu-=dt;const u=1-M.pu/.62;lee(X3,M.pk,.12+u*.7,0);mz(o,X3,suv(Math.min(u*7,(1-u)*4)),M.wl>.4?UP:0)}}}
+ if(G.at_>0&&!(M.hi>0)&&!(G.ti>.05))M.hi=.38;if(M.hi>0){M.hi-=dt;const u=1-M.hi/.38;mz(o,lee(X3,se&1?'golC':'golH',u,0),Math.sin(u*Math.PI)*.8,UP)}
+ pon(M,o,st,dt,fd);M.dy=dy;return o};
+// apunta con el tronco derecho aunque las piernas vayan para otro lado. e: hacia arriba (+) o abajo (-)
+function apuntaA(o,C,e,w){total(C,1,qA);total(o,0,qC).invert();qA.premultiply(eul(-e*.45,0,0)).premultiply(qC);mete(X4,1,qA);mete(X4,2,saca_(C,2,qA).premultiply(eul(-e*.4,0,0)));for(const h of BRA){saca_(C,h,qA);if(h===7||h===9)qA.premultiply(eul(-e*.55,0,0));mete(X4,h,qA)}mz(o,X4,w,UP)}
+/* ---- tú ---- */
+const Y=crea_(),OY=nue(),QW=new T.Quaternion,V1=new T.Vector3;let gP=0,aT=0,ca=0,laT=0,vP=100,rP=0,gir_=0,cA=0,lzT=0,lzP=0;
+const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;i++)if(B[i])B[i].rotation.set(0,0,i===7?-.1:i===9?.1:0);B[0].position.set(0,HUE[0][1],0);Y.ok=0};
+{const d=yo.dobla;yo.dobla=function(){const B=yo.hue;if(!B||!B[12]||!MOVI.on)return d();const cr=!!CREA.ui,raro=yo.bai!==undefined||vuela||yo.par||yo.au||yo.mic;if(raro){limpia_();return d()}
+ const t=performance.now();let dt=(t-Y.tk)/1000;if(dt>.4){dt=.016}if(dt<.002)dt=.002;Y.tk=t;
+ for(let i=0;i<13;i++)B[i].rotation.set([3,5,7,9].includes(i)?B[i].rotation.x:0,0,i===7?-.1:i===9?.1:0);d();const la=TIRO.act(),V=TIRO.ver(),cai=TIRO.cai(),armado=la!=='puno'&&!cr&&!sub&&TIRO.lista&&B[8].children.some(q=>q.isGroup&&q.visible);
+ // brazos de las armas largas y del celular: se toman de la pose que ya había
+ for(const h of BRA){qA.copy(B[h].quaternion);mete(X4,h,qA)}const QL=nue_;for(const h of BRA)for(let c=0;c<4;c++)QL[h*4+c]=X4[h*4+c];
+ if(!cr){yo.g.position.set(yo.x,yo.y+(vuela?0:H(yo.x,yo.z)),yo.z);yo.g.rotation.set(0,yo.rot,0)}else{yo.g.rotation.x=0;yo.g.rotation.z=0}
+ mide(Y,yo.x,yo.z,yo.rot,dt);const o=OY,s=t/1000,ag=yo.agS&&!(yo.rod>0)?yo.agS:0;let st='pie',fd=.18;
+ if(cr){st='crea';lee(o,'idle',s/ANI_C.idle.d);Y.wl=0}
+ else if(cai){st='cai';fd=.15;if(!cA)cA=s;lee(o,'muere',Math.min(1,(s-cA)*1.5/ANI_C.muere.d),0)}
+ else if(yo.rod>0){st='rod';fd=.09;const u=1-yo.rod/yo.rodT;lee(o,'rol',.06+u*.74,0)}
+ else{cA=0;aT=yo.suelo||yo.m||yo.tren?0:aT+dt;if(aT>.09){st='aire';fd=.16;lee(o,'jL',s/ANI_C.jL.d);const k=lim(-(yo.vy||0)/14,0,1);if(k>.02){eul(.25*k,0,0);saca_(o,1,qA).premultiply(qB);mete(o,1,qA)}}else{if(Y.st==='aire'&&ca>.3)laT=.42;
+  lee(o,'idle',s/ANI_C.idle.d);if(ag>.01)mz(o,lee(X2,'agI',s/ANI_C.agI.d),ag);if(Y.wl>.01){paso(X2,Y,dt,Y.vs,ag);tuerce(X2,Y.di);mz(o,X2,suv(Y.wl))}
+  if(laT>0){laT-=dt;const u=1-laT/.42;mz(o,lee(X3,'jE',.05+u*.45,0),suv(1-u)*(1-Y.wl*.65))}}ca=aT||ca*(yo.suelo?0:1)}
+ const libre=st==='pie'||st==='aire';
+ if(libre){
+  // combos
+  if(yo.gol>0&&yo.gol>gP+.05){Y.pu=.6;Y.pk=Y.pk==='jab'?'pun':Y.pk==='pun'?'gancho':'jab'}gP=yo.gol||0;if(Y.pu>0){Y.pu-=dt;const u=1-Y.pu/.6;lee(X3,Y.pk,Y.pk==='gancho'?.1+u*.8:.14+u*.66,0);mz(o,X3,suv(Math.min(u*8,(1-u)*4)),Y.wl>.35?UP:0)}
+  // armas: corta con las dos manos, larga con la pose del hombro
+  const ti=armado&&(V.ap>.05||V.cd>0||performance.now()-(Y.di_||-1e9)<800);if(V.cd>0&&V.cd>(Y.cP||0))Y.di_=performance.now(),Y.kc=1;Y.cP=V.cd;Y.kc=Math.max(0,(Y.kc||0)-dt*9);Y.pw+=((ti?1:0)-Y.pw)*Math.min(1,dt*14);const e=-vis.inc+(Y.kc||0)*.09;
+  if(armado&&la!=='pis'){for(let c=0;c<NF;c++)X3[c]=0;for(let h=0;h<NH;h++)X3[h*4+3]=1;for(const h of BRA)for(let c=0;c<4;c++)X3[h*4+c]=QL[h*4+c];if(Y.pw<.02)mz(o,X3,.92,BRA);else{total(o,0,qC).invert();mete(X4,1,qA.copy(qC));for(const h of BRA)for(let c=0;c<4;c++)X4[h*4+c]=QL[h*4+c];mete(X4,2,qA.set(0,0,0,1).premultiply(eul(-e*.35,0,0)));mz(o,X3,.92*(1-Y.pw),BRA);mz(o,X4,Y.pw,UP)}}
+  else if(armado&&Y.pw>.01)apuntaA(o,lee(X3,'pN',0),e,Y.pw);
+  if(V.rel>0&&armado){const u=1-V.rel/TIRO.ARM[la].re;mz(o,lee(X3,'pR',u,0),suv(Math.min(u*6,(1-u)*6)),UP)}
+  if(window.CELU&&CELU.on){for(const h of[9,10])for(let c=0;c<4;c++)X3[h*4+c]=QL[h*4+c];Y.ce=Math.min(1,(Y.ce||0)+dt*6);mz(o,X3,suv(Y.ce),[9,10]);mete(X3,2,eul(.32,.12,0));mz(o,X3,.7*Y.ce,[2])}else Y.ce=0;
+  // tirar granada
+  if(yo.lz>reloj&&yo.lz!==lzP){lzP=yo.lz;lzT=.62}if(lzT>0){lzT-=dt;const u=1-lzT/.62;mz(o,lee(X3,'tira',.34+u*.6,0),suv(Math.min(u*9,(1-u)*4)),UP)}
+  // la cabeza mira hacia donde miras tú
+  if(!ti&&!(window.CELU&&CELU.on)){let a=vis.yaw+Math.PI-yo.rot;a=Math.atan2(Math.sin(a),Math.cos(a));const q=Math.abs(a)>2.3?0:lim(a,-1.05,1.05);Y.ca=(Y.ca||0)+(q*.6-(Y.ca||0))*Math.min(1,dt*5);Y.cb=(Y.cb||0)+(lim(vis.inc-.12,-.6,.5)*.5-(Y.cb||0))*Math.min(1,dt*5);saca_(o,2,qA).premultiply(eul(Y.cb,Y.ca,0));mete(o,2,qA)}
+  // golpe recibido
+  if(ES.v<vP-1&&!(Y.hi>0))Y.hi=.36}vP=ES.v;if(Y.hi>0){Y.hi-=dt;const u=1-Y.hi/.36;if(libre)mz(o,lee(X3,'golC',u,0),Math.sin(u*Math.PI)*.75,UP)}
+ pon(Y,o,st,dt,fd);
+ // se inclina al doblar y al partir
+ if(!cr){let g=Math.atan2(Math.sin(yo.rot-rP),Math.cos(yo.rot-rP))/dt;rP=yo.rot;gir_+=(lim(g,-6,6)-gir_)*Math.min(1,dt*7);const k=libre&&!ag?1:0;yo.g.rotation.z=-lim(gir_*Y.vs*.0065,-.2,.2)*k;Y.ac=(Y.ac||0)+((Y.vs-(Y.v0||0))/dt-(Y.ac||0))*Math.min(1,dt*6);Y.v0=Y.vs;yo.g.rotation.x=lim((Y.ac||0)*.009,-.12,.14)*k}
+ for(let h=0;h<NH;h++)B[h].quaternion.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]);B[0].position.set(o[52],HUE[0][1]+o[53],o[54]*(st==='rod'||cai?1:.5));Y.mio=1;
+ // el cañón apunta donde apuntas tú, no donde queda el antebrazo
+ const W=B[8].children.find(q=>q.isGroup);if(W){QW.setFromEuler(eA.set(Math.PI/2,0,0,'XYZ'));if(libre&&Y.pw>.01&&armado){total(o,8,qC).invert();qC.multiply(eul(vis.inc-(Y.kc||0)*.12,0,0));QW.slerp(qC,suv(Y.pw))}W.quaternion.copy(QW)}
+}}const nue_=nue();MOVI.Y=Y;
+/* ---- inercia: no parte ni frena de golpe ---- */
+/* ---- la cámara te sigue con suavidad ---- */
+let cx=0,cz=0,cy=0,cT=0,kv=0,lx=0,lz=0,ly=0;{const c=camara;camara=function(dt){c(dt);if(CREA.ui||!MOVI.on)return;const v=yo.au||yo.mic||yo.tren||vuela||yo.par,x=yo.x,y=yo.y+H(yo.x,yo.z),z=yo.z,ap=TIRO.ver().ap;if(v||Math.hypot(x-lx,z-lz)>4||Math.abs(y-ly)>4){cx=cz=cy=0}else{const k=Math.exp(-dt*lim(9+ap*16,9,25));cx=(cx+lx-x)*k;cz=(cz+lz-z)*k;cy=(cy+ly-y)*Math.exp(-dt*11);const l=Math.hypot(cx,cz);if(l>.9){cx*=.9/l;cz*=.9/l}cam.position.x+=cx;cam.position.z+=cz;cam.position.y+=cy}lx=x;ly=y;lz=z;
+ // corriendo se abre un poco la vista
+ if(!v){kv+=((yo.v>5.5&&ap<.1?1:0)-kv)*Math.min(1,dt*4);if(kv>.01){const f=(MOV?(innerWidth<innerHeight?74:58):62)+kv*6;if(ap<.05&&Math.abs(cam.fov-f)>.05){cam.fov=f;cam.updateProjectionMatrix()}}}}}
+}

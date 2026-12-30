@@ -1,6 +1,6 @@
 // Cuerpo humano de una sola pieza: torso, cabeza esculpida, manos y ropa siguen un esqueleto de 11 huesos.
 // humano(o,q) devuelve la geometría; o es el mismo personaje del creador (ES.per) y q el nivel de detalle.
-const HUE=[[0,.92,0,-1],[0,1.06,0,0],[0,1.5,0,1],[-.09,.9,0,0],[-.09,.49,0,3],[.09,.9,0,0],[.09,.49,0,5],[-.187,1.4,0,1],[-.187,1.115,0,7],[.187,1.4,0,1],[.187,1.115,0,9]];
+const HUE=[[0,.92,0,-1],[0,1.06,0,0],[0,1.5,0,1],[-.09,.9,0,0],[-.09,.49,0,3],[.09,.9,0,0],[.09,.49,0,5],[-.187,1.4,0,1],[-.187,1.115,0,7],[.187,1.4,0,1],[.187,1.115,0,9],[-.09,.085,-.012,4],[.09,.085,-.012,6]];
 const humano=(()=>{const S=[-1,1],su=(a,b,x)=>{x=lim((x-a)/(b-a),0,1);return x*x*(3-2*x)},ga=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s)),osc=(k,f)=>{const q=new T.Color(k);q.r=Math.min(1,q.r*f);q.g=Math.min(1,q.g*f);q.b=Math.min(1,q.b*f);return'#'+q.getHexString()},mzc=(a,b,f)=>'#'+new T.Color(a).lerp(new T.Color(b),f).getHexString();
 // interpola una tabla de anillos [y, …valores]
 const tab=(L)=>y=>{let i=0;while(i<L.length-2&&y>L[i+1][0])i++;const a=L[i],b=L[i+1],t=lim((y-a[0])/(b[0]-a[0]),0,1);return a.slice(1).map((v,k)=>{const p0=(L[i-1]||a)[k+1],p3=(L[i+2]||b)[k+1],p1=v,p2=b[k+1];return p1+.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)))})};
@@ -26,7 +26,7 @@ return function(o,q=1){const X=o.ax||{},F=o.fi?1:0,cu=o.cu,PO=[],NO=[],CO=[],HU=
  // brazo y pierna: radio según altura [y,rx,rz,cz]
  const domo=y=>y>1.365?Math.sqrt(Math.max(.0,1-((y-1.365)/.0705)**2)):1,met=y=>.034*su(1.28,1.435,y);
  const br=tab([[.86,.0255,.021,.006],[.9,.03,.025,.004],[.97,.037,.034,.002],[1.05,.043,.041,0],[1.1,.041,.041,-.002],[1.14,.041,.043,-.002],[1.22,.042,.047,0],[1.3,.046,.051,0],[1.36,.05,.055,-.002],[1.41,.051,.056,-.004],[1.46,.051,.056,-.006]]),pn=tab([[.07,.036,.044,-.012],[.12,.036,.041,-.014],[.2,.044,.049,-.018],[.3,.055,.06,-.02],[.38,.054,.057,-.014],[.45,.052,.054,-.004],[.5,.056,.058,.002],[.56,.059,.061,.002],[.66,.069,.073,0],[.78,.081,.088,-.002],[.86,.088,.098,-.006],[.93,.084,.1,-.008]]);
- const hB=s=>p=>{const y=p[1],a=s<0?7:9;return y>1.33?[a,1,su(1.37,1.45,y)*.85]:y>1.07?[a+1,a,su(1.075,1.155,y)]:[a+1,a+1,0]},hP=s=>p=>{const y=p[1],a=s<0?3:5;return y>.82?[a,0,su(.83,.95,y)*.9]:y>.43?[a+1,a,su(.44,.545,y)]:[a+1,a+1,0]};
+ const hB=s=>p=>{const y=p[1],a=s<0?7:9;return y>1.33?[a,1,su(1.37,1.45,y)*.85]:y>1.07?[a+1,a,su(1.075,1.155,y)]:[a+1,a+1,0]},hP=s=>p=>{const y=p[1],a=s<0?3:5;return y>.82?[a,0,su(.83,.95,y)*.9]:y>.43?[a+1,a,su(.44,.545,y)]:[s<0?11:12,a+1,su(.075,.15,y)]};
  const arr=(a,b,n)=>{n=Math.max(2,Math.round(n*(q<.7?.6:1)));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)};
  const plg=(p,t,f)=>{const k=f*(Math.sin(t*3+p[1]*46)+.7*Math.sin(t*5-p[1]*71+1.3))*.5;return k};
  /* ---- piel: cuello, brazos, piernas a la vista ---- */
@@ -143,6 +143,6 @@ return function(o,q=1){const X=o.ax||{},F=o.fi?1:0,cu=o.cu,PO=[],NO=[],CO=[],HU=
 {const mP=MOV?new T.MeshLambertMaterial({vertexColors:true,skinning:true}):BORDE(new T.MeshPhongMaterial({vertexColors:true,specular:0x0c0c0c,shininess:12,skinning:true}));
 armaPer=function(o){o={...PER0,...o,ax:o.ax||{}};PERO=o;const G_=yo.g;for(const q of[...G_.children]){G_.remove(q);q.traverse(m=>m.geometry&&m.geometry.dispose())}
  const g=humano(o,MOV?.72:1),u=g.attributes.hu,n=u.count,I=new Uint16Array(n*4),W=new Float32Array(n*4);for(let i=0;i<n;i++){I[i*4]=u.getX(i);I[i*4+1]=u.getY(i);W[i*4]=1-u.getZ(i);W[i*4+1]=u.getZ(i)}g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));g.deleteAttribute('hu');
- const B=HUE.map(()=>new T.Bone),pos=HUE.map((h,i)=>[i>6?Math.sign(h[0])*g.xh:h[0],h[1],h[2]]);HUE.forEach((h,i)=>{const p=h[3],a=pos[i],b=p<0?[0,0,0]:pos[p];B[i].position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(p>=0)B[p].add(B[i])});
+ const B=HUE.map(()=>new T.Bone),pos=HUE.map((h,i)=>[i>6&&i<11?Math.sign(h[0])*g.xh:h[0],h[1],h[2]]);HUE.forEach((h,i)=>{const p=h[3],a=pos[i],b=p<0?[0,0,0]:pos[p];B[i].position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(p>=0)B[p].add(B[i])});
  const m=new T.SkinnedMesh(g,mP);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.layers.enable(1);G_.add(m);G_.add(B[0]);G_.updateMatrixWorld(true);m.bind(new T.Skeleton(B));
  yo.p=[B[3],B[5]];B[3].r=B[4];B[5].r=B[6];yo.br=[B[7],B[9]];B[7].r=B[8];B[9].r=B[10];B[7].rotation.z=-.1-(o.cu===3?.05:0);B[9].rotation.z=.1+(o.cu===3?.05:0);yo.hue=B;G_.scale.setScalar(o.al)}}
