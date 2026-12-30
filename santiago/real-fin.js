@@ -39,15 +39,15 @@ let poT=0,poL=[];const postes=(t,dt)=>{if(!NL)return;const n=nocheA*(1-.0);if(n<
 /* ---- por cuadro ---- */
 OCH.visible=false;MHOJ&&MHOJ.color.set('#85866c').convertSRGBToLinear();MVEG.color.set('#8a8970').convertSRGBToLinear();
 PISOL.material.opacity=.12;const c1=new T.Color,c2=new T.Color,cc=(c,a,b,k)=>c.copy(a).lerp(b,k),K={bl:lin('#fff3df'),na:lin('#ff9a4e'),lu:lin('#8fa6d8'),cz:lin('#a9c4e8'),ct:lin('#f0b49a'),cn:lin(MOV?'#45444c':'#34406a'),cg:lin('#aeb6bf'),sz:lin('#8c8174'),st:lin('#8a6a52'),sn:lin('#4a3a2a')};
-let an=0,qh=-1;const d0=dibuja;dibuja=function(){const t=performance.now(),dt=Math.min(.1,(t-an)/1000);an=t;const en=sub||NOC.IN();if(en){if(EIN)esc.environment=EIN;for(const p of POS)p.l.intensity=0;if(FO)FO.intensity=0;REAL.ssr=0;const e=ren.toneMappingExposure;ren.toneMappingExposure=1.25;d0();ren.toneMappingExposure=e;return}
+REAL.no=[.85,.72,1.76];let an=0,qh=-1;const d0=dibuja;dibuja=function(){const t=performance.now(),dt=Math.min(.1,(t-an)/1000);an=t;const en=sub||NOC.IN();if(en){if(EIN)esc.environment=EIN;for(const p of POS)p.l.intensity=0;if(FO)FO.intensity=0;REAL.ssr=0;const e=ren.toneMappingExposure;ren.toneMappingExposure=1.25;d0();ren.toneMappingExposure=e;return}
  REAL.re.value=t/1000%4000;const h=HOR,n=nocheA,ll=LLU,w=ATAR,sm=Math.max(SMOG,.16*(1-ll)*(1-n));NU.value=ll;SM.value=sm;REAL.moj.value+=lim(ll-REAL.moj.value,-dt*.012,dt*.12);
  // el sol sale por la cordillera, pasa por el norte y se entra en la costa
  const u=lim((h-6.4)/14.2,.035,.965),q=Math.round(u*420)/420;if(q!==qh){qh=q;const a=q*Math.PI,el=Math.sin(a)*.96+.10;S.set(Math.cos(a),el,-.62*Math.sin(a)-.16).normalize()}
  const X=sol.target.position;if(n>.5)sol.position.set(X.x+110,X.y+135,X.z-130);else sol.position.set(X.x+S.x*215,X.y+S.y*215,X.z+S.z*215);
- const ba=Math.max(w,lim(1-(S.y-.1)/.42,0,1)*.75);cc(c1,K.bl,K.na,ba);sol.color.copy(c1).lerp(K.lu,n>.5?1:0);sol.intensity=n>.5?.17*(n-.5)*2*(1-ll*.7):mez(3.1,2.5,ba)*(1-ll*.86)*(1-n*2)*(1-sm*.22);
- cc(c1,K.cz,K.ct,w*.6).lerp(K.cg,ll*.8).lerp(K.cn,n);cieloL.color.copy(c1);cc(c2,K.sz,K.st,w*.6).lerp(K.sn,n);cieloL.groundColor.copy(c2);cieloL.intensity=(MOV?mez(1.5,1.25,n):mez(.46+ba*.42,.12,n))*(1-ll*.12);
+ const ba=Math.max(w,lim(1-(S.y-.1)/.42,0,1)*.75);cc(c1,K.bl,K.na,ba);sol.color.copy(c1).lerp(K.lu,n>.5?1:0);sol.intensity=n>.5?REAL.no[1]*(n-.5)*2*(1-ll*.7):mez(3.1,2.5,ba)*(1-ll*.86)*(1-n*2)*(1-sm*.22);
+ cc(c1,K.cz,K.ct,w*.6).lerp(K.cg,ll*.8).lerp(K.cn,n);cieloL.color.copy(c1);cc(c2,K.sz,K.st,w*.6).lerp(K.sn,n);cieloL.groundColor.copy(c2);cieloL.intensity=(MOV?mez(1.5,1.75,n):mez(.46+ba*.42,REAL.no[0],n))*(1-ll*.12);
  HAZ.set(mez(mez(mez(.74,.76,sm),.98,w*.55),.60,ll),mez(mez(mez(.81,.755,sm),.70,w*.55),.635,ll),mez(mez(mez(.87,.71,sm),.56,w*.55),.67,ll));esc.fog.color.setRGB(mez(HAZ.x,.105,n),mez(HAZ.y,.082,n),mez(HAZ.z,.070,n));const al=vuela?Math.max(0,yo.y-H(yo.x,yo.z)):0,fa=mez(mez(5200,2700,Math.max(sm,n*.7)),1300,ll)+al*14;esc.fog.near=fa*.012;esc.fog.far=fa;
- HALO.material.opacity=n*.55;FARO.material.opacity=n*.16;PISOL.material.opacity=MOV?.5:.10;ren.toneMappingExposure=mez(mez(.92,1.02,w),MOV?1.5:1.08,n)*(1+ll*.2*(1-n));REAL.ssr=MOV?0:REAL.moj.value;
+ HALO.material.opacity=n*.55;FARO.material.opacity=n*.16;PISOL.material.opacity=MOV?.5:.10;ren.toneMappingExposure=mez(mez(.92,1.02,w),MOV?1.85:REAL.no[2],n)*(1+ll*.2*(1-n));REAL.ssr=MOV?0:REAL.moj.value;
  postes(t,dt);ambiente(t);if(ENV)esc.environment=ENV.texture;d0()};
 if(!MOV)ambiente(1e6),esc.environment=ENV?ENV.texture:EIN;
 LETR.color.setScalar(.85);
