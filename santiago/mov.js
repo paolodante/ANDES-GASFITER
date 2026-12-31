@@ -30,7 +30,7 @@ MOVI.gente=(G,tp)=>{if(G.bai!==undefined)return null;const t=reloj,M=G.mv_||(G.m
   {const fe=G.fa||/^(dama|abuela|noche)/.test(tp),k2=!ANI_C.idM?k:k==='idle'?(Math.floor(fz/14+se)%4===1?fe?'mirF':'mirM':fe?'idF':'idM'):k==='habla'?fe?'taF':'taM':k;lee(o,k2,fz/ANI_C[k2].d);if(k2!==M.k2){M.k2=k2;if(M.ok&&M.st===st){M.sn.set(M.cur);M.w=1;M.fd=.5}}}if(ag>.01)mz(o,lee(X2,'agI',fz/ANI_C.agI.d),ag);if(M.wl>.01){paso(X2,M,dt,M.vs,ag,G.fa||/^(dama|abuela|noche)/.test(tp)?2:/^ofi/.test(tp)?1:0);tuerce(X2,M.di);mz(o,X2,suv(M.wl))}
   M.pw+=((G.po&&!(G.gol>0)?1:0)-M.pw)*Math.min(1,dt*10);if(M.pw>.01){if(G.po)M.po=G.po;if(G.wea&&G.wea!=='puno'&&G.po){lee(X3,'pN',0);apuntaA(o,X3,0,M.pw)}else if(M.po){mete(X3,7,eul(M.po[1],0,-.1));mete(X3,9,eul(M.po[0],0,.1));mete(X3,8,eul(-.3,0,.05));mete(X3,10,eul(-.3,0,-.05));mz(o,X3,M.pw,BRA)}}
   if(G.gol>0&&!(M.pu>0)){M.pu=.62;M.pk=se&1||M.pk==='pun'?'jab':'pun'}if(M.pu>0){M.pu-=dt;const u=1-M.pu/.62;lee(X3,M.pk,.12+u*.7,0);mz(o,X3,suv(Math.min(u*7,(1-u)*4)),M.wl>.4?UP:0)}}}
- if(G.at_>0&&!(M.hi>0)&&!(G.ti>.05))M.hi=.38;if(M.hi>0){M.hi-=dt;const u=1-M.hi/.38;mz(o,lee(X3,se&1?'golC':'golH',u,0),Math.sin(u*Math.PI)*.8,UP)}
+ if(G.at_>0&&!(M.hi>0)&&!(G.ti>.05))M.hi=.38;if(M.hi>0){M.hi-=dt;const u=1-M.hi/.38;mz(o,lee(X3,G.hr||(se&1?'golC':'golH'),u,0),Math.sin(u*Math.PI)*.95,G.hr?0:UP)}else G.hr=0
  pon(M,o,st,dt,fd);M.dy=dy;return o};
 // apunta con el tronco derecho aunque las piernas vayan para otro lado. e: hacia arriba (+) o abajo (-)
 function apuntaA(o,C,e,w){total(C,1,qA);total(o,0,qC).invert();qA.premultiply(eul(-e*.45,0,0)).premultiply(qC);mete(X4,1,qA);mete(X4,2,saca_(C,2,qA).premultiply(eul(-e*.4,0,0)));for(const h of BRA){saca_(C,h,qA);if(h===7||h===9)qA.premultiply(eul(-e*.55,0,0));mete(X4,h,qA)}mz(o,X4,w,UP)}
@@ -57,7 +57,7 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  const libre=st==='pie'||st==='aire';
  if(libre){
   // combos
-  if(yo.gol>0&&yo.gol>gP+.05){Y.pu=.6;Y.pk=Y.pk==='jab'?'pun':Y.pk==='pun'?'gancho':'jab'}gP=yo.gol||0;if(Y.pu>0){Y.pu-=dt;const u=1-Y.pu/.6;lee(X3,Y.pk,Y.pk==='gancho'?.1+u*.8:.14+u*.66,0);mz(o,X3,suv(Math.min(u*8,(1-u)*4)),Y.wl>.35?UP:0)}
+  if(yo.gpe){const q=yo.gpe;lee(X3,q.k,q.a+(q.b-q.a)*q.u,0);mz(o,X3,suv(Math.min(q.u*9,(1-q.u)*4.5)),q.up?UP:0)}else if(yo.gol>0&&yo.gol>gP+.05){Y.pu=.6;Y.pk=Y.pk==='jab'?'pun':Y.pk==='pun'?'gancho':'jab'}gP=yo.gol||0;if(Y.pu>0&&!yo.gpe){Y.pu-=dt;const u=1-Y.pu/.6;lee(X3,Y.pk,Y.pk==='gancho'?.1+u*.8:.14+u*.66,0);mz(o,X3,suv(Math.min(u*8,(1-u)*4)),Y.wl>.35?UP:0)}
   // armas: corta con las dos manos, larga con la pose del hombro
   const ti=armado&&(V.ap>.05||V.cd>0||performance.now()-(Y.di_||-1e9)<800);if(V.cd>0&&V.cd>(Y.cP||0))Y.di_=performance.now(),Y.kc=1;Y.cP=V.cd;Y.kc=Math.max(0,(Y.kc||0)-dt*9);Y.pw+=((ti?1:0)-Y.pw)*Math.min(1,dt*14);const e=-vis.inc+(Y.kc||0)*.09;
   if(armado&&la!=='pis'&&la!=='rev'){for(let c=0;c<NF;c++)X3[c]=0;for(let h=0;h<NH;h++)X3[h*4+3]=1;for(const h of BRA)for(let c=0;c<4;c++)X3[h*4+c]=QL[h*4+c];if(Y.pw<.02)mz(o,X3,.92,BRA);else{total(o,0,qC).invert();mete(X4,1,qA.copy(qC));for(const h of BRA)for(let c=0;c<4;c++)X4[h*4+c]=QL[h*4+c];mete(X4,2,qA.set(0,0,0,1).premultiply(eul(-e*.35,0,0)));mz(o,X3,.92*(1-Y.pw),BRA);mz(o,X4,Y.pw,UP)}}
