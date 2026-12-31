@@ -119,15 +119,19 @@ else if(zl>31.5&&zl<40.5&&tx.a>.13&&tx.a<.27)totalEmissiveRadiance+=tl*no*(zl>38
 const RUV_=0;
 /* ---- pintura de auto y personas ---- */
 REAL.auto=m=>{m.roughness=.17;m.metalness=.42;m.envMapIntensity=1.45;m.customProgramCacheKey=()=>'pintura2';m.onBeforeCompile=s=>{
- s.vertexShader='attribute float dan;varying vec3 vLa,vDl;varying float vDa,vCh;\n'+RUV+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-vLa=position;vCh=step(9.5,dan);vDa=min(1.,(dan-vCh*10.)*.16);
+ s.vertexShader='attribute float dan;varying vec3 vLa,vDl;varying float vDa,vCh,vPi;\n'+RUV+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+vLa=position;vPi=0.;
+#ifdef USE_COLOR
+vPi=step(.8,min(color.r,min(color.g,color.b)));
+#endif
+vCh=step(9.5,dan);vDa=min(1.,(dan-vCh*10.)*.16);
 #ifdef USE_INSTANCING
 {float a=vDa*smoothstep(.15,.5,rv(position*1.7+instanceMatrix[3].x*.01))*(.35+.65*smoothstep(.6,2.1,abs(position.z)));transformed-=normal*a*.085*step(.25,position.y);transformed.y-=vDa*.05*smoothstep(1.5,2.2,position.z)*step(.5,position.y);mat3 im=mat3(instanceMatrix);vDl=position-transpose(im)*(cameraPosition-instanceMatrix[3].xyz);}
 #endif`);
- s.fragmentShader='varying vec3 vLa,vDl;varying float vDa,vCh;\nfloat esf(vec3 o,vec3 d,vec3 c,vec3 r){vec3 p=(o-c)/r,q=d/r;float a=dot(q,q),b=dot(p,q),k=dot(p,p)-1.,e=b*b-a*k;return e<0.?1e5:(-b-sqrt(e))/a;}\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-float vi=step(vColor.r*2.6,vColor.b)*step(vColor.b,.6),os=1.-smoothstep(.02,.05,max(vColor.r,max(vColor.g,vColor.b)));
+ s.fragmentShader='#define CONPI\nvarying vec3 vLa,vDl;varying float vDa,vCh,vPi;\nfloat esf(vec3 o,vec3 d,vec3 c,vec3 r){vec3 p=(o-c)/r,q=d/r;float a=dot(q,q),b=dot(p,q),k=dot(p,p)-1.,e=b*b-a*k;return e<0.?1e5:(-b-sqrt(e))/a;}\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+float vi=step(vColor.r*2.6,vColor.b)*step(vColor.b,.6)*step(vPi,.5),os=(1.-smoothstep(.02,.05,max(vColor.r,max(vColor.g,vColor.b))))*step(vPi,.5);
 float mu=smoothstep(.95,.25,vLa.y)*(.35+.65*rq(vLa*vec3(5.,7.,3.)+floor(vDl.x*0.)))*(1.-vi),ra=vDa*smoothstep(.56,.70,rq(vLa*vec3(9.,14.,4.)));
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.125,.09),mu*.38);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.19,.18),ra*.6*(1.-vi));diffuseColor.rgb*=1.-vDa*.25;`)
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.125,.09),mu*.13);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.19,.18),ra*.6*(1.-vi));diffuseColor.rgb*=1.-vDa*.25;`)
  .replace('#include <lights_fragment_maps>',gb?'#include <lights_fragment_maps>':`#include <lights_fragment_maps>
 #if defined(USE_ENVMAP) && defined(STANDARD)
 {float cb=(1.-os)*(1.-vi)*(1.-mu)*(1.-ra);if(cb>.02){vec3 cv=normalize(vViewPosition);float F=(.05+.95*pow(1.-clamp(dot(cv,normal),0.,1.),5.))*cb;reflectedLight.indirectSpecular+=getLightProbeIndirectRadiance(cv,normal,.02,maxMipLevel)*F;

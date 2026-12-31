@@ -21,6 +21,10 @@ vec3 qp=transformed-vec3(0.,.32,0.);qp.xy+=mva.x*vec2(-qp.y,qp.x);qp.yz+=mva.y*v
 #include <project_vertex>`);s.fragmentShader='varying vec3 vQp;varying vec2 vAb;float qh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
 #ifdef USE_COLOR
 {float gv=step(vColor.r*2.6,vColor.b)*step(vColor.b,.2);
+#ifdef CONPI
+gv*=step(vPi,.5);
+#endif
+
 if(vAb.x>.04&&gv<.5){float q=qh(floor(vQp.zy*42.))*.4+qh(floor(vQp.zy*vec2(9.,30.)+vQp.x*5.))*.6;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.17,.165,.16),smoothstep(1.10-vAb.x*.62,1.2-vAb.x*.62,q+vAb.x*.1));diffuseColor.rgb*=1.-vAb.x*.38;}
 if(vAb.y>.02&&gv>.5){vec2 g=vec2(vQp.z*2.6+vQp.x*2.1,vQp.y*3.4),c=floor(g);float a=9.,b=9.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec2 k=c+vec2(float(i),float(j)),o=k+vec2(qh(k),qh(k+7.3))-g;float d=dot(o,o);if(d<a){b=a;a=d;}else if(d<b)b=d;}float l=smoothstep(.05,.0,sqrt(b)-sqrt(a))*smoothstep(.0,.25,vAb.y),hu=step(qh(c+3.1),(vAb.y-.55)*1.6);diffuseColor.rgb=mix(diffuseColor.rgb+vec3(.62,.66,.70)*l*.75+vec3(.05)*vAb.y,vec3(.004),hu);}}
 #endif`)};m.customProgramCacheKey=()=>(c&&f?String(c.call(m)).length+':':'')+k;m.needsUpdate=true};

@@ -7,7 +7,7 @@ mEx=M('uniform sampler2D c,a;uniform float k;varying vec2 u;void main(){float s=
 const U=mFi.uniforms;Object.assign(U,{st:{value:ST.texture},sk_:{value:0},ex:{value:Ex[0].texture},ea_:{value:0},hs:{value:new T.Vector3(0,1,0)},ha:{value:0},hc:{value:new T.Color},hf:{value:new T.Color},gn:{value:0},gw:{value:0}});
 let f=mFi.fragmentShader;const r=(a,b)=>{if(f.indexOf(a)<0){console.error('cine: falta '+a.slice(0,30));return}f=f.replace(a,b)};
 r('uniform vec4 k;','uniform sampler2D st,ex;uniform float sk_,ea_,ha,gn,gw;uniform vec3 hs,hc,hf;uniform vec4 k;');
-r('q+=cs*texture2D(so,u).x*k.z;',`if(ha>0.&&z<13000.){vec3 D=normalize(vec3((u*2.-1.)*th,-1.));float s=max(dot(D,hs),0.),f=(1.-exp(-max(z-14.,0.)*ha))*.62;q=mix(q,mix(hf,hc,s*s*s*.9),f);}
+r('q+=cs*texture2D(so,u).x*k.z;',`if(ha>0.&&z<13000.){vec3 D=normalize(vec3((u*2.-1.)*th,-1.));float s=max(dot(D,hs),0.),f=(1.-exp(-max(z-70.,0.)*ha))*.62;q=mix(q,mix(hf,hc,s*s*s*.9),f);}
 {vec4 e=texture2D(ex,vec2(.5));float a=max(e.r+e.g/255.,.03);q*=mix(1.,clamp(sqrt(.40/a),.86,1.24),ea_);}
 if(sk_>.001){vec3 s=texture2D(st,u).rgb;q+=mix(s,vec3(dot(s,vec3(.33))),.45)*mix(vec3(1.,.80,.55),vec3(.45,.72,1.25),gn)*sk_;}q+=texture2D(b1,u).rgb*vec3(.13,.03,.0)*k.y;
 q+=cs*texture2D(so,u).x*k.z;`);
