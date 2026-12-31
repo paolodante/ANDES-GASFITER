@@ -1,7 +1,7 @@
 // Dibuja la ciudad por cuadros de 500 m que se cargan en segundo plano. Datos en datos/
 const T=THREE,TAU=Math.PI*2,$=i=>document.getElementById(i),lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mez=(a,b,t)=>a+(b-a)*t,lin=c=>new T.Color(c).convertSRGBToLinear();
 let sem=11;const rnd=()=>(sem=sem*16807%2147483647)/2147483647,ent=(a,b)=>a+rnd()*(b-a),pick=a=>a[Math.floor(rnd()*a.length)];
-const ren=new T.WebGLRenderer({canvas:$('v'),antialias:true,powerPreference:'high-performance'});ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=MOV?T.PCFShadowMap:T.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const ren=new T.WebGLRenderer({canvas:$('v'),antialias:GB||!REAL.on||GRAF==='90',powerPreference:'high-performance'});ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=MOV?T.PCFShadowMap:T.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
 {const L=T.ShaderLib.lambert,a='gl_FragColor = vec4( outgoingLight, diffuseColor.a );';if(!L.fragmentShader.includes(a))console.warn('sin retoque de color');L.fragmentShader=L.fragmentShader.replace(a,'float lz=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight=max(vec3(0.),mix(vec3(lz),outgoingLight,1.09));outgoingLight+=vec3(.010,.012,.050)*(1.-smoothstep(0.,.30,lz));'+a)}
 // en el computador: manchas suaves de pincel sobre todo lo pintado, para que nada se vea plano
 const RELO={value:0},RUI3='float hq(vec3 p){return fract(sin(dot(p,vec3(12.7,71.3,39.1)))*43758.5);}float rq(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hq(i),hq(i+vec3(1,0,0)),f.x),mix(hq(i+vec3(0,1,0)),hq(i+vec3(1,1,0)),f.x),f.y),mix(mix(hq(i+vec3(0,0,1)),hq(i+vec3(1,0,1)),f.x),mix(hq(i+vec3(0,1,1)),hq(i+vec3(1,1,1)),f.x),f.y),f.z);}';
