@@ -124,6 +124,14 @@ vLa=position;vCh=step(9.5,dan);vDa=min(1.,(dan-vCh*10.)*.16);
 float vi=step(vColor.r*2.6,vColor.b)*step(vColor.b,.6),os=1.-smoothstep(.02,.05,max(vColor.r,max(vColor.g,vColor.b)));
 float mu=smoothstep(.95,.25,vLa.y)*(.35+.65*rq(vLa*vec3(5.,7.,3.)+floor(vDl.x*0.)))*(1.-vi),ra=vDa*smoothstep(.56,.70,rq(vLa*vec3(9.,14.,4.)));
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.125,.09),mu*.38);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.19,.18),ra*.6*(1.-vi));diffuseColor.rgb*=1.-vDa*.25;`)
+ .replace('#include <lights_fragment_maps>',mov?'#include <lights_fragment_maps>':`#include <lights_fragment_maps>
+#if defined(USE_ENVMAP) && defined(STANDARD)
+{float cb=(1.-os)*(1.-vi)*(1.-mu)*(1.-ra);if(cb>.02){vec3 cv=normalize(vViewPosition);float F=(.05+.95*pow(1.-clamp(dot(cv,normal),0.,1.),5.))*cb;reflectedLight.indirectSpecular+=getLightProbeIndirectRadiance(cv,normal,.02,maxMipLevel)*F;
+#if NUM_DIR_LIGHTS > 0
+reflectedLight.directSpecular+=directionalLights[0].color*pow(max(dot(reflect(-cv,normal),directionalLights[0].direction),0.),1400.)*1.6*cb;
+#endif
+}}
+#endif`)
  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.8,max(os,max(mu*.7,ra))),.05,vi);')
  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor*(1.-os)*(1.-mu),.45,vi);')
  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(vDa>.02)normal=releve(-vViewPosition,normal,rq(vLa*vec3(3.4,4.,2.6))*.07*vDa+rq(vLa*9.)*.014*vDa);')
