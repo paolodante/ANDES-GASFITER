@@ -1,5 +1,7 @@
 // Lo que se mueve: autos, micros con su recorrido real, gente y perros. Datos en datos/vida.js
-const TR=VIDA.a.map(([a,b,f,r,w,t,p,h],i)=>{const q=[];for(let k=0;k<p.length;k+=2)q.push([p[k]/10,p[k+1]/10]);const d=[0];for(let k=1;k<q.length;k++)d.push(d[k-1]+Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]));return{i,a,b,f,r,w,t,p:q,d,L:d[d.length-1],h:h||0}});
+// los puntos de cada calle se arman recién cuando alguien los pide y se sueltan solos: son 156 mil tramos
+let TRV=[];class Tramo{constructor(q,i){this.i=i;this.a=q[0];this.b=q[1];this.f=q[2];this.r=q[3];this.w=q[4];this.t=q[5];this.r_=q[6];this.h=q[7]||0;this._p=this._d=null;let L=0;const p=q[6];for(let k=2;k<p.length;k+=2)L+=Math.hypot(p[k]/10-p[k-2]/10,p[k+1]/10-p[k-1]/10);this.L=L}hace(){const r=this.r_,q=[],d=[0];for(let k=0;k<r.length;k+=2)q.push([r[k]/10,r[k+1]/10]);for(let k=1;k<q.length;k++)d.push(d[k-1]+Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]));this._p=q;this._d=d;if(TRV.length>5000){for(const e of TRV)e._p=e._d=null;TRV=[]}TRV.push(this)}get p(){if(!this._p)this.hace();return this._p}get d(){if(!this._d)this.hace();return this._d}}
+const TR=VIDA.a.map((q,i)=>new Tramo(q,i));VIDA.a=null;
 const NUDO=Array.from({length:VIDA.nn},()=>[]);for(const e of TR){NUDO[e.a].push([e,1]);NUDO[e.b].push([e,-1])}
 const RAD=NUDO.map(l=>l.length<3?1.5:Math.max(...l.map(q=>q[0].w))/2+2.4);
 const GX=200,REJT={},REJS={},REJP={},clv=(x,z,g)=>Math.floor(x/g)+','+Math.floor(z/g);

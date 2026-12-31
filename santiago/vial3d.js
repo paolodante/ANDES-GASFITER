@@ -34,7 +34,7 @@ const TX={
 
 if(REAL.on){REAL.suelos(TX);REAL.fotoSuelo(TX)}
 /* ---- relieve: malla de 20 m, misma triangulación que el corte de las superficies ---- */
-const b64=(s,C)=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new C(u.buffer)},RE=VIAL.relieve,RD=b64(RE.d,Uint16Array),[MX0,MZ0,MX1,MZ1]=VIAL.marco,LADO=VIAL.tesela;
+const b64=(s,C)=>{if(typeof s!=='string')return s;const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new C(u.buffer)},RE=VIAL.relieve,RD=b64(RE.d,Uint16Array),[MX0,MZ0,MX1,MZ1]=VIAL.marco,LADO=VIAL.tesela;
 function H(x,z){const u=lim((x-MX0)/RE.p,0,RE.w-1.001),v=lim((z-MZ0)/RE.p,0,RE.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*RE.w+i,A=RD[k],D=RD[k+RE.w+1];return(a>=b?A+(RD[k+1]-A)*a+(D-RD[k+1])*b:A+(RD[k+RE.w]-A)*b+(D-RD[k+RE.w])*a)/50+RE.m}
 const CAPA={lote:['lote',14,.15,0],cerro:['cer',26,.15,0],vereda:['ver',4.8,.15,0],isla:['isla',2.4,.15,0],verde:['pas',7,.16,0],sendero:['sen',4,.16,0],paseo:['pea',6.4,.155,0],servicio:['hor',6,.13,0],calzada:['asf',9,0,0],hormigon:['hor',7,.004,1],adoquin:['ado',2.4,.006,1],ciclovia:['cic',4,.01,2],cicloV:['cic',4,.17,2],amarilla:['ama',2,.014,3],blanca:['pin',2,.018,4],blancaV:['pin',2,.176,4],laguna:['lag',16,.09,0],lecho:['lec',9,-5,0],rio:['rio',22,-4.55,1],fondo:['hor',8,-9.2,0]},MATC={};
 for(const k in CAPA){const[tx,,,pr]=CAPA[k],P=k==='rio'||k==='laguna';MATC[k]=new T[P?'MeshPhongMaterial':'MeshLambertMaterial']({map:TX[tx],vertexColors:k==='cerro',polygonOffset:pr>0,polygonOffsetFactor:-pr*1.5,polygonOffsetUnits:-pr*4,...(P?{shininess:70,specular:k==='rio'?0x0a0c0d:0x3a464c}:{})})}
