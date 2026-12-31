@@ -1,7 +1,7 @@
 // Movimiento con animaciones de verdad (Quaternius, CC0): caminar, correr, agacharse, rodar, apuntar, caerse y pararse.
 // Todo pasa de una pose a otra con mezcla, y el paso sigue la velocidad real para que los pies no patinen.
 window.MOVI={on:true};{
-const NH=13,NF=55,PAD=[-1,0,1,0,3,0,5,1,7,1,9,4,6],DT=(()=>{const b=atob(ANI_D),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)})();
+const NH=13,NF=55,PAD=[-1,0,1,0,3,0,5,1,7,1,9,4,6],DT=(()=>{const b=atob(ANI_D),c=typeof ANI_D2==='string'?atob(ANI_D2):'',u=new Uint8Array(b.length+c.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);for(let i=0;i<c.length;i++)u[b.length+i]=c.charCodeAt(i);return new Int16Array(u.buffer)})();
 const UP=[1,2,7,8,9,10],BRA=[7,8,9,10],nue=()=>new Float32Array(NF);
 /* ---- leer y mezclar poses: 13 giros y la cadera ---- */
 const lee=(o,k,p,gira=1)=>{const C=ANI_C[k];p=gira?((p%1)+1)%1:lim(p,0,1);const x=p*(C.n-1),i=Math.min(C.n-2,Math.floor(x)),t=x-i,a=(C.o+i)*NF,b=a+NF;for(let h=0;h<NH;h++){const j=h*4;let s=0,l=0;for(let c=0;c<4;c++)s+=DT[a+j+c]*DT[b+j+c];s=s<0?-t:t;for(let c=0;c<4;c++){const v=DT[a+j+c]*(1-t)+DT[b+j+c]*s;o[j+c]=v;l+=v*v}l=1/Math.sqrt(l||1);for(let c=0;c<4;c++)o[j+c]*=l}for(let c=52;c<55;c++)o[c]=(DT[a+c]*(1-t)+DT[b+c]*t)/8000;return o};
@@ -14,8 +14,8 @@ const total=(o,h,q)=>{saca_(o,h,q);for(let p=PAD[h];p>=0;p=PAD[p])q.premultiply(
 const tuerce=(o,a)=>{if(Math.abs(a)<.02)return;saca_(o,0,qA).premultiply(eul(0,a,0));mete(o,0,qA);saca_(o,1,qA);total(o,0,qC);qA.premultiply(qC);qA.premultiply(eul(0,-a*.85,0));qA.premultiply(qC.invert());mete(o,1,qA)};
 const X1=nue(),X2=nue(),X3=nue(),X4=nue();
 /* ---- el paso según la velocidad ---- */
-const paso=(o,M,dt,v,ag,ofi)=>{const w=ofi?'formal':'walk',W=ANI_C[w],J=ANI_C.jog,S=ANI_C.sprint,LW=W.v*W.d,LJ=J.v*J.d,LS=S.v*S.d,vj=3.9,a=lim((v-1.25)/(vj-1.25),0,1),b=lim((v-5.2)/2,0,1);let L=mez(mez(LW,LJ*.68,a),LS,b);
- lee(o,w,M.fa);if(a>0)mz(o,lee(X1,'jog',M.fa),suv(a));if(b>0)mz(o,lee(X1,'sprint',M.fa-.06),suv(b));if(ag>0){mz(o,lee(X1,'agW',M.fa),ag);L=mez(L,ANI_C.agW.v*ANI_C.agW.d*1.35,ag)}M.fa+=(M.atr?-1:1)*v*dt/L;return o};
+const paso=(o,M,dt,v,ag,ofi)=>{const CM=!!ANI_C.caM,w=CM?ofi===2?'caF':'caM':ofi?'formal':'walk',jg=CM?ofi===2?'coF':'coM':'jog',sp=CM&&ofi!==3?'spM':'sprint',W=ANI_C[w],J=ANI_C[jg],S=ANI_C[sp],LW=W.v*W.d,LJ=J.v*J.d,LS=S.v*S.d,vj=CM?3.1:3.9,a=lim((v-(CM?1.6:1.25))/(vj-(CM?1.6:1.25)),0,1),b=lim((v-(CM?3.6:5.2))/(CM?1.9:2),0,1);let L=mez(mez(LW,CM?LJ:LJ*.68,a),LS,b);
+ lee(o,w,M.fa);if(a>0)mz(o,lee(X1,jg,M.fa),suv(a));if(b>0)mz(o,lee(X1,sp,CM?M.fa:M.fa-.06),suv(b));if(ag>0){mz(o,lee(X1,'agW',M.fa),ag);L=mez(L,ANI_C.agW.v*ANI_C.agW.d*1.35,ag)}M.fa+=(M.atr?-1:1)*v*dt/L;return o};
 const crea_=()=>({fa:Math.random(),vs:0,st:'',t:0,w:0,fd:.2,cur:nue(),sn:nue(),ok:0,x:0,z:0,tk:0,di:0,wl:0,pw:0,pu:0,hi:0,ar:0});
 const pon=(M,o,st,dt,fd=.22)=>{if(st!==M.st){if(M.ok){M.sn.set(M.cur);M.w=1;M.fd=fd}M.st=st}if(M.w>0){M.w-=dt/M.fd;if(M.w>0)mz(o,M.sn,suv(M.w))}M.cur.set(o);M.ok=1;return o};
 const mide=(M,x,z,r,dt)=>{const dx=x-M.x,dz=z-M.z,d=Math.hypot(dx,dz);M.x=x;M.z=z;let v=d/Math.max(dt,.001);if(v>16||!M.ok)v=0;M.vs+=(v-M.vs)*Math.min(1,dt*10);if(v>.25){let a=Math.atan2(dx,dz)-r;a=Math.atan2(Math.sin(a),Math.cos(a));const at=Math.abs(a)>(M.atr?1.45:1.95);if(at)a-=Math.sign(a)*Math.PI;if(at!==!!M.atr){M.atr=at?1:0}M.di+=Math.atan2(Math.sin(a-M.di),Math.cos(a-M.di))*Math.min(1,dt*9)}else M.di*=1-Math.min(1,dt*6);M.wl+=((M.vs>.18?Math.min(1,M.vs/.7):0)-M.wl)*Math.min(1,dt*9)};
@@ -27,7 +27,7 @@ MOVI.gente=(G,tp)=>{if(G.bai!==undefined)return null;const t=reloj,M=G.mv_||(G.m
  else{M.tp=0;if(M.st==='para'&&M.t<ANI_C.para.d*.8&&!G.an){st='para';M.t+=dt*1.6;lee(o,'para',M.t/ANI_C.para.d,0)}
  else if(G.sen){st='sen';fd=.35;lee(o,HB.has(G)?'sitH':'sit',fz/ANI_C.sit.d);dy=.44}
  else{const ag=M.ar+=((G.agc?1:0)-M.ar)*Math.min(1,dt*9),k=HB.has(G)&&!G.po?'habla':!G.np&&!G.cop&&!G.pid?['cruz','celu','idle','idle','idle','cruz','idle','celu'][se%8]:'idle';st=k;fd=.4;
-  lee(o,k,fz/ANI_C[k].d);if(ag>.01)mz(o,lee(X2,'agI',fz/ANI_C.agI.d),ag);if(M.wl>.01){paso(X2,M,dt,M.vs,ag,/^ofi/.test(tp));tuerce(X2,M.di);mz(o,X2,suv(M.wl))}
+  {const fe=G.fa||/^(dama|abuela|noche)/.test(tp),k2=!ANI_C.idM?k:k==='idle'?(Math.floor(fz/14+se)%4===1?fe?'mirF':'mirM':fe?'idF':'idM'):k==='habla'?fe?'taF':'taM':k;lee(o,k2,fz/ANI_C[k2].d);if(k2!==M.k2){M.k2=k2;if(M.ok&&M.st===st){M.sn.set(M.cur);M.w=1;M.fd=.5}}}if(ag>.01)mz(o,lee(X2,'agI',fz/ANI_C.agI.d),ag);if(M.wl>.01){paso(X2,M,dt,M.vs,ag,G.fa||/^(dama|abuela|noche)/.test(tp)?2:/^ofi/.test(tp)?1:0);tuerce(X2,M.di);mz(o,X2,suv(M.wl))}
   M.pw+=((G.po&&!(G.gol>0)?1:0)-M.pw)*Math.min(1,dt*10);if(M.pw>.01){if(G.po)M.po=G.po;if(G.wea&&G.wea!=='puno'&&G.po){lee(X3,'pN',0);apuntaA(o,X3,0,M.pw)}else if(M.po){mete(X3,7,eul(M.po[1],0,-.1));mete(X3,9,eul(M.po[0],0,.1));mete(X3,8,eul(-.3,0,.05));mete(X3,10,eul(-.3,0,-.05));mz(o,X3,M.pw,BRA)}}
   if(G.gol>0&&!(M.pu>0)){M.pu=.62;M.pk=se&1||M.pk==='pun'?'jab':'pun'}if(M.pu>0){M.pu-=dt;const u=1-M.pu/.62;lee(X3,M.pk,.12+u*.7,0);mz(o,X3,suv(Math.min(u*7,(1-u)*4)),M.wl>.4?UP:0)}}}
  if(G.at_>0&&!(M.hi>0)&&!(G.ti>.05))M.hi=.38;if(M.hi>0){M.hi-=dt;const u=1-M.hi/.38;mz(o,lee(X3,se&1?'golC':'golH',u,0),Math.sin(u*Math.PI)*.8,UP)}
@@ -46,11 +46,13 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  mide(Y,yo.x,yo.z,yo.rot,dt);const o=OY,s=t/1000,ag=yo.agS&&!(yo.rod>0)?yo.agS:0;let st='pie',fd=.18;
  if(cr){st='crea';lee(o,'idle',s/ANI_C.idle.d);Y.wl=0}
  else if(cai){st='cai';fd=.15;if(!cA)cA=s;lee(o,'muere',Math.min(1,(s-cA)*1.5/ANI_C.muere.d),0)}
+ else if(yo.pz){st='pz'+yo.pz.k;fd=yo.pz.fd||.14;lee(o,yo.pz.k,yo.pz.p,0)}
  else if(yo.tre){st='tre';fd=.12;lee(o,'trepa',yo.tre.t/yo.tre.d,0)}
  else if(yo.rod>0&&yo.des){st='des';fd=.12;lee(o,'desl',s/ANI_C.desl.d)}
  else if(yo.rod>0){st='rod';fd=.09;const u=1-yo.rod/yo.rodT;lee(o,'rol',.06+u*.74,0)}
  else{cA=0;aT=yo.suelo||yo.m||yo.tren?0:aT+dt;if(aT>.09){st='aire';fd=.16;lee(o,'jL',s/ANI_C.jL.d);const k=lim(-(yo.vy||0)/14,0,1);if(k>.02){eul(.25*k,0,0);saca_(o,1,qA).premultiply(qB);mete(o,1,qA)}}else{if(Y.st==='aire'&&ca>.3)laT=.42;
-  lee(o,'idle',s/ANI_C.idle.d);if(ag>.01)mz(o,lee(X2,'agI',s/ANI_C.agI.d),ag);if(Y.wl>.01){paso(X2,Y,dt,Y.vs,ag);tuerce(X2,Y.di);mz(o,X2,suv(Y.wl))}
+  lee(o,ANI_C.idM?'idM':'idle',s/ANI_C[ANI_C.idM?'idM':'idle'].d);if(ag>.01)mz(o,lee(X2,'agI',s/ANI_C.agI.d),ag);if(ANI_C.giI){let gg=Math.atan2(Math.sin(yo.rot-(Y.r9??yo.rot)),Math.cos(yo.rot-(Y.r9??yo.rot)))/dt;Y.r9=yo.rot;Y.g9=(Y.g9||0)+(lim(gg,-9,9)-(Y.g9||0))*Math.min(1,dt*12);const q=Math.abs(Y.g9);Y.gw=(Y.gw||0)+((q>.7&&Y.vs<.9?1:0)-(Y.gw||0))*Math.min(1,dt*9);if(Y.gw>.02){Y.gf=((Y.gf||0)+q*dt*.42)%1;mz(o,lee(X2,Y.g9>0?'giI':'giD',Y.gf),Y.gw*(1-Y.wl*.8),[0,3,4,5,6,11,12])}}if(Y.wl>.01){paso(X2,Y,dt,Y.vs,ag);tuerce(X2,Y.di);mz(o,X2,suv(Y.wl))}
+  if(ANI_C.fr){if(yo.v>5.2&&yo.suelo)Y.fv=1;else if(Y.fv&&!(tec.KeyW||tec.KeyA||tec.KeyS||tec.KeyD||TAC.on)&&yo.v<4.6){Y.fv=0;Y.ft=.62}else if(yo.v<3)Y.fv=0;if(Y.ft>0){Y.ft-=dt;const u=1-Y.ft/.62;mz(o,lee(X3,'fr',.18+u*.7,0),suv(Math.min(u*6,(1-u)*2.4))*.85)}}
   if(laT>0){laT-=dt;const u=1-laT/.42;mz(o,lee(X3,'jE',.05+u*.45,0),suv(1-u)*(1-Y.wl*.65))}}ca=aT||ca*(yo.suelo?0:1)}
  const libre=st==='pie'||st==='aire';
  if(libre){

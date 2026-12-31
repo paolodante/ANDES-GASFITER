@@ -7,10 +7,10 @@ const pisoA=(x,z,y)=>cortado(x,z)?null:pisoCalle(x,z,y);
 const FORM={x:[[.8,2.05],[-.8,2.05],[.8,-2.05],[-.8,-2.05],[0,2.15],[.85,0],[-.85,0]],moto:[[0,.9],[0,-.8]],micro:[[1.05,5.3],[-1.05,5.3],[1.05,-5.3],[-1.05,-5.3],[1.1,2.6],[-1.1,2.6],[1.1,0],[-1.1,0],[1.1,-2.6],[-1.1,-2.6]],bomba:[[1.05,3.6],[-1.05,3.6],[1.05,-3.6],[-1.05,-3.6],[1.1,1.2],[-1.1,1.2],[1.1,-1.2],[-1.1,-1.2]]},BOLM={micro:[4.4,2.2,0,-2.2,-4.4],bomba:[2.8,1,-1,-2.8],moto:[0]};function topa(A,x,z,a){const s=Math.sin(a),c=Math.cos(a);let n=0;for(const[u,f]of FORM[A.m]||FORM.x){const p=pisoA(x+c*u+s*f,z-s*u+c*f,A.y+.25);if(p===null||A.y-p>1.3&&!A.sal)n++}return n}
 const rapi=A=>A.vx*Math.sin(A.a)+A.vz*Math.cos(A.a);
 function fisica(A,gas,st,hb,dt){const P=par(A);if(calz(A.x,A.z)===5){A.vx*=.8;A.vz*=.8;return 0}const vt=Math.hypot(A.vx,A.vz),n=Math.max(1,Math.ceil(vt*dt/.7)),h=dt/n;let golpe=0;if(A.tope===undefined)A.tope=topa(A,A.x,A.z,A.a);
- for(let i=0;i<n;i++){let s=Math.sin(A.a),c=Math.cos(A.a),v=A.vx*s+A.vz*c,l=A.vx*c-A.vz*s;const vm=P.vm*(A.da>70?.6:1);
-  if(gas>0)v+=v<-.3?17*h:P.ac*gas*Math.max(0,1-(v/vm)**2)*h*(v<5?1.25:1);else if(gas<0)v=v>.4?v-19*h:Math.max(-9.5,v-6.5*h);else{v-=v*.3*h;v=Math.abs(v)<1.6*h?0:v-Math.sign(v)*1.6*h}
-  if(hb)v-=Math.sign(v)*Math.min(Math.abs(v),7.5*h);l*=Math.exp(-(hb?1.5:P.g*(1-(typeof LLU==='number'?LLU:0)*.45))*h);A.st+=(st-A.st)*Math.min(1,h*8);
-  const av=Math.abs(v);let w=v*Math.tan(A.st*.62/(1+av/15))/2.6;w=lim(w,-19/Math.max(4,av),19/Math.max(4,av))*(hb&&av>5?1.55:1);A.wz*=Math.exp(-4*h);const na=A.a-w*h+A.wz*h;A.vx=s*v+c*l;A.vz=c*v-s*l;A.lat=l;
+ for(let i=0;i<n;i++){let s=Math.sin(A.a),c=Math.cos(A.a),v=A.vx*s+A.vz*c,l=A.vx*c-A.vz*s;const vm=P.vm*(A.da>70?.6:1),Q=A===yo.au&&window.MANE?MANE(A):null,de=Q?A.der||0:0;
+  if(gas>0)v+=v<-.3?17*h:P.ac*gas*Math.max(0,1-(v/vm)**2)*h*(v<5?1.25:1);else if(gas<0)v=v>.4?v-(Q?Q.fr:19)*h:Math.max(-9.5,v-6.5*h);else{v-=v*.3*h;v=Math.abs(v)<1.6*h?0:v-Math.sign(v)*1.6*h}
+  if(Q){const av=Math.abs(v),so=hb&&av>6||gas>0&&Math.abs(l)>2.4&&de>.2;A.der=lim(de+(so?hb?4.5:.25:-Q.ag)*h,0,1);if(de>.1)v-=Math.sign(v)*Math.min(av,Math.abs(l)*.32*h)}if(hb)v-=Math.sign(v)*Math.min(Math.abs(v),(Q?5.2:7.5)*h);l*=Math.exp(-(Q?mez(P.g*Q.g*(1-(typeof LLU==='number'?LLU:0)*.45),1.25,de):hb?1.5:P.g*(1-(typeof LLU==='number'?LLU:0)*.45))*h);A.st+=(st-A.st)*Math.min(1,h*(Q?st*A.st<0||!st?Q.di*1.35:Q.di:8));
+  const av=Math.abs(v);let w=v*Math.tan(A.st*.62/(1+av/15))/2.6;w=lim(w,-19/Math.max(4,av),19/Math.max(4,av))*(Q?(1+de*.7)*Q.gi:hb&&av>5?1.55:1);A.wz*=Math.exp(-4*h);const na=A.a-w*h+A.wz*h;A.vx=s*v+c*l;A.vz=c*v-s*l;A.lat=l;
   const X=A.x+A.vx*h,Z=A.z+A.vz*h;if(calz(X+A.vx*.5,Z+A.vz*.5)===5){A.vx*=.9;A.vz*=.9}
   const pr=(x,z,a)=>{const t=topa(A,x,z,a);if(t===0||A.tope>0&&t<=A.tope){A.x=x;A.z=z;A.a=a;A.tope=t;return true}return false};
   if(!pr(X,Z,na)){golpe=Math.max(golpe,Math.hypot(A.vx,A.vz));const k=Math.hypot(A.vx,A.vz);
