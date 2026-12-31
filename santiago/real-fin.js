@@ -39,7 +39,7 @@ let poT=0,poL=[];const postes=(t,dt)=>{if(!NL)return;const n=nocheA*(1-.0);if(n<
 /* ---- por cuadro ---- */
 OCH.visible=false;MHOJ&&MHOJ.color.set('#85866c').convertSRGBToLinear();MVEG.color.set('#8a8970').convertSRGBToLinear();
 PISOL.material.opacity=.12;const c1=new T.Color,c2=new T.Color,cc=(c,a,b,k)=>c.copy(a).lerp(b,k),K={bl:lin('#fff3df'),na:lin('#ff9a4e'),lu:lin('#8fa6d8'),cz:lin('#a9c4e8'),ct:lin('#f0b49a'),cn:lin(GB?'#45444c':'#34406a'),cg:lin('#aeb6bf'),sz:lin('#8c8174'),st:lin('#8a6a52'),sn:lin('#4a3a2a')};
-REAL.no=[1.02,.80,1.80];let an=0,qh=-1;// neblina de madrugada: algunos días se cierra y a media mañana se levanta
+REAL.no=[1.02,.80,MOV||GB?1.80:1.28];let an=0,qh=-1;// neblina de madrugada: algunos días se cierra y a media mañana se levanta
 const NEB=h=>{const d=(REAL.dia??Math.floor(Date.now()/864e5*30))%3;return d===2?0:lim((h-5)/1.2,0,1)*lim((10.2-h)/2.6,0,1)*(d?.92:.55)};REAL.NEB=NEB;
 const d0=dibuja;dibuja=function(){const t=performance.now(),dt=Math.min(.1,(t-an)/1000);an=t;const en=sub||NOC.IN();if(en){if(EIN)esc.environment=EIN;for(const p of POS)p.l.intensity=0;if(FO)FO.intensity=0;REAL.ssr=0;const e=ren.toneMappingExposure;ren.toneMappingExposure=1.25;d0();ren.toneMappingExposure=e;return}
  REAL.re.value=t/1000%4000;const h=HOR,n=nocheA,nb=NEB(h)*(1-LLU),ll=Math.max(LLU,nb*.85),w=ATAR,sm=Math.max(SMOG,.16*(1-ll)*(1-n));NU.value=ll;SM.value=sm;REAL.moj.value+=lim(LLU-REAL.moj.value,-dt*.012,dt*.12);

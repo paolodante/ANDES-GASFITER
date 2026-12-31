@@ -7,7 +7,7 @@
  negocios:[{n:'CARRITO DE SOPAIPILLAS',x:-700,z:150,p:60000,g:900},{n:'PUESTO EN LA FERIA',x:-5700,z:-4500,p:140000,g:1900},{n:'ALMACÉN DE BARRIO',x:-8300,z:-1900,p:320000,g:3900},{n:'BOTILLERÍA',x:-4400,z:-1500,p:700000,g:7600},{n:'LAVADO DE AUTOS',x:-2000,z:1900,p:1300000,g:13000},{n:'PELUQUERÍA URBANA',x:-1000,z:-600,p:2200000,g:20000},{n:'FLOTA DE COLECTIVOS',x:-1300,z:-1900,p:4500000,g:38000},{n:'LOCAL EN MEIGGS',x:-3000,z:1250,p:8500000,g:65000},{n:'DISCO EN EL BELLA',x:560,z:-800,p:18000000,g:125000},{n:'EDIFICIO EN LA ALAMEDA',x:-1500,z:330,p:60000000,g:360000}],
  cajaTope:180,// minutos que junta la caja sin que la cobres
  mejoraNeg:(p,l)=>Math.round(p*.55*Math.pow(1.7,l-1)/1000)*1000,rinde:(g,l)=>Math.round(g*Math.pow(1.62,l-1)),
- taller:{motor:l=>45000*Math.pow(2.3,l)|0,agarre:l=>30000*Math.pow(2.2,l)|0,blindaje:l=>38000*Math.pow(2.2,l)|0,color:()=>12000,reparar:()=>6000},
+ taller:{motor:l=>45000*Math.pow(2.3,l)|0,agarre:l=>30000*Math.pow(2.2,l)|0,blindaje:l=>38000*Math.pow(2.2,l)|0,color:()=>12000,neo:()=>15000,reparar:()=>6000},
  cosas:{bate:25000,manopla:90000,chaleco:40000},
  zonaMin:4500};
 if(typeof module!=='undefined')module.exports=R;else r.REG=R})(typeof window!=='undefined'?window:globalThis);

@@ -1,3 +1,5 @@
 Armas: The Free Firearm Sound Library (CC0). Pasos: Fantozzi (CC0). Efectos: plinkfx (CC0).
 
 Ambientes, voces, casquillos y otros: Meta Open Sound, Oculus Audio Pack, CC0.
+
+Nitro: pmndrs/racing-game (MIT). Derrape: Landeplage, Starter Kit Racing de Kenney (CC0).

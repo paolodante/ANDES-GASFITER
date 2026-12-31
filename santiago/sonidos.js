@@ -1,5 +1,5 @@
 // Sonidos grabados (todos CC0): armas de The Free Firearm Sound Library, pasos de Fantozzi y efectos de plinkfx.
-window.SND={};{const B={},V=['pis0','pis1','esc0','esc1','sub0','sub1','rif0','rif1','fra0','fra1','paso0','paso1','paso2','paso3','paso4','paso5','explosion-big','explosion-distant','car-crash','glass-break','metal-clang','punch','hit-heavy','body-fall','reload','ricochet','dry-fire','ka-ching','alarm','tire-screech','engine-start','car-door','land-heavy','whoosh','debris'];let pide=0;
+window.SND={};{const B={},V=['pis0','pis1','esc0','esc1','sub0','sub1','rif0','rif1','fra0','fra1','paso0','paso1','paso2','paso3','paso4','paso5','explosion-big','explosion-distant','car-crash','glass-break','metal-clang','punch','hit-heavy','body-fall','reload','ricochet','dry-fire','ka-ching','alarm','tire-screech','engine-start','car-door','land-heavy','whoosh','debris','nitro'];let pide=0;
 const ctx=()=>{const S=typeof sonido==='function'?sonido():null;return S&&S.c?S.c:null};
 const carga_=c=>{if(pide)return;pide=1;for(const n of V)if(!B[n])fetch('sonidos/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((s,e)=>c.decodeAudioData(b,s,e))).then(b=>B[n]=b).catch(()=>{})};
 SND.mas=l=>{V.push(...l);if(pide){pide=0}};
