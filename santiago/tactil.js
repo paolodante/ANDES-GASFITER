@@ -2,9 +2,9 @@
 const TAC={x:0,y:0,on:false};
 if(MOV){document.body.classList.add('mov');
 /* ---- calidad de partida, más baja que en el computador ---- */
-const liv=/liviano/.test(location.hash);RCAR=liv?170:270;calidad=liv?.3:.5;sol.shadow.mapSize.set(1024,1024);Object.assign(sol.shadow.camera,{left:-62,right:62,top:62,bottom:-62});sol.shadow.camera.updateProjectionMatrix();ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:1.5));if(liv)ren.shadowMap.enabled=false;
+const liv=/liviano/.test(location.hash);RCAR=liv?170:GB?270:360;calidad=liv?.3:GB?.5:.75;sol.shadow.mapSize.set(GB?1024:1536,GB?1024:1536);Object.assign(sol.shadow.camera,{left:-62,right:62,top:62,bottom:-62});sol.shadow.camera.updateProjectionMatrix();ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:1.5));if(liv)ren.shadowMap.enabled=false;
 const som=n=>{sol.shadow.mapSize.set(n,n);if(sol.shadow.map){sol.shadow.map.dispose();sol.shadow.map=null}};
-cuida=function(ms,t){if(t<5000||ms>140||document.hidden||!jug)return;lenT+=ms;if(++lenN<70)return;const m=lenT/lenN;lenT=lenN=0;if(m<25||nivel>4)return;nivel++;ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:[1.5,1.25,1.25,1,1,.8][nivel]));if(nivel===2){calidad=Math.min(calidad,.45);RCAR=Math.min(RCAR,240)}if(nivel===3)som(512);if(nivel===4){RCAR=Math.min(RCAR,200);calidad=.3}tam()};
+cuida=function(ms,t){if(t<5000||ms>140||document.hidden||!jug)return;lenT+=ms;if(++lenN<70)return;const m=lenT/lenN;lenT=lenN=0;if(m<25||nivel>4)return;nivel++;if(nivel===2&&!GB)som(1024);if(nivel===5&&!GB)try{localStorage.setItem('celG','1')}catch{}ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:[1.5,1.25,1.25,1,1,.8][nivel]));if(nivel===2){calidad=Math.min(calidad,.45);RCAR=Math.min(RCAR,240)}if(nivel===3)som(512);if(nivel===4){RCAR=Math.min(RCAR,200);calidad=.3}tam()};
 const tam0=tam;removeEventListener('resize',tam0);tam=function(){tam0();cam.fov=innerWidth<innerHeight?74:58;cam.updateProjectionMatrix()};addEventListener('resize',tam);addEventListener('orientationchange',()=>setTimeout(tam,300));tam();
 /* ---- botones ---- */
 const tk=(c,b)=>dispatchEvent(new KeyboardEvent(b?'keydown':'keyup',{code:c,key:c,bubbles:true,cancelable:true}));

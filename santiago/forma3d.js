@@ -73,4 +73,4 @@ outgoingLight=mix(outgoingLight,en,clamp(mix(.07+fr*.5,.3+fr*.6,vi),0.,.95));out
 gl_FragColor = vec4( outgoingLight, diffuseColor.a );`)};return m};
 const BORDE=m=>{if(REAL.on)return REAL.piel(m);m.onBeforeCompile=s=>{s.uniforms.no=NOCHE;s.fragmentShader='uniform float no;\n'+s.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',`vec3 vv=normalize(vViewPosition);float ri=pow(1.-max(dot(normal,vv),0.),2.6);vec3 nw=(vec4(normal,0.)*viewMatrix).xyz;outgoingLight+=(diffuseColor.rgb*.55+vec3(.10,.13,.17))*ri*(.35+.65*smoothstep(-.2,.7,nw.y))*(1.-no*.55);
 gl_FragColor = vec4( outgoingLight, diffuseColor.a );`)};return m};
-const MAUT=MOV?null:REFL(new T.MeshPhongMaterial({vertexColors:true,specular:0x8a8a8a,shininess:70})),MGEN=MOV?null:BORDE(new T.MeshPhongMaterial({vertexColors:true,specular:0x0c0c0c,shininess:12}));
+const MAUT=GB?null:REFL(new T.MeshPhongMaterial({vertexColors:true,specular:0x8a8a8a,shininess:70})),MGEN=GB?null:BORDE(new T.MeshPhongMaterial({vertexColors:true,specular:0x0c0c0c,shininess:12}));

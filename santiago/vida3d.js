@@ -126,7 +126,7 @@ function*vidaCuadro(S,q,d){const[i,j]=q.split('_').map(Number),i0=i*LADO,j0=j*LA
   if(window.CANCHA&&CANCHA(S,t,X,Z,a,l,b,H));else q(-L-.4,-B-.4,L+.4,B+.4,lin(['#5c9c40','#c8623f','#3f78b0','#a8a4b0'][t]),.19);const g=.09;for(const e of[-1,1]){q(-L,e*B-g,L,e*B+g,W,.215);q(e*L-g,-B,e*L+g,B,W,.215)}if(t<3)q(-g,-B,g,B,W,.215);const pal=(u,f,h,k,r=.08)=>{const p=P(u,f);m.caja(r*2,h,r*2,p[0],h/2+.2,p[2],k,a)},tr=(u,f,an,y,k)=>{const p=P(u,f);m.caja(an,.14,.14,p[0],y,p[2],k,a)};
   if(t===0)for(const e of[-1,1]){const w=Math.min(3.6,B*.45),A=Math.min(9,L*.3),F_=Math.min(B*.8,w*2.2);pal(e*L,-w,2.4,'#fff');pal(e*L,w,2.4,'#fff');tr(e*L,0,w*2,2.6,'#fff');q(e*L,-F_-g,e*(L-A),-F_+g,W,.215);q(e*L,F_-g,e*(L-A),F_+g,W,.215);q(e*(L-A)-g,-F_,e*(L-A)+g,F_,W,.215)}
   if(t===1){tr(0,0,B*2,1.1,'#fff');for(const e of[-1,1])pal(0,e*B,1.1,'#3a3f5c')}if(t===2)for(const e of[-1,1]){pal(e*L,0,3.4,'#3a3f5c',.1);tr(e*(L-.4),0,1.8,3.4,'#ffffff');const p=P(e*(L-.9),0);m.cil(.3,.3,.06,10,p[0],3.1,p[2],'#ff6a1f')}yield}
- m.pon(MVC,true,S);yield;{const n=S.g.children.length;mp.pon(MVC,true,S);ca.pon(MCAB,false,S);if(!MOV)for(let k=n;k<S.g.children.length;k++){const o=S.g.children[k];o.pst=1;o.geometry.attributes.position.onUploadCallback=()=>{}}}le.pon(MRUB,false,S);yield}
+ m.pon(MVC,true,S);yield;{const n=S.g.children.length;mp.pon(MVC,true,S);ca.pon(MCAB,false,S);if(!GB)for(let k=n;k<S.g.children.length;k++){const o=S.g.children[k];o.pst=1;o.geometry.attributes.position.onUploadCallback=()=>{}}}le.pon(MRUB,false,S);yield}
 const GPAR=new T.PlaneGeometry(1.06,1.59),MCAB=new T.MeshBasicMaterial({color:0x2a2838,side:T.DoubleSide});
 
 /* ---- día y noche ---- */

@@ -1,7 +1,7 @@
 // Acabado del computador: la ciudad se dibuja en una imagen y encima se le agrega sombra en las esquinas,
 // brillo, rayos de sol, contorno suave y color. En el teléfono no se usa.
-const LUZ3={on:!MOV,ao:1,br:1,so:1};
-if(!MOV){const V2=T.Vector2,q=new T.Mesh(new T.PlaneGeometry(2,2)),es=new T.Scene,ca=new T.OrthographicCamera(-1,1,1,-1,0,1);q.frustumCulled=false;es.add(q);
+const LUZ3={on:!GB,ao:1,br:1,so:1};
+if(!GB){const V2=T.Vector2,q=new T.Mesh(new T.PlaneGeometry(2,2)),es=new T.Scene,ca=new T.OrthographicCamera(-1,1,1,-1,0,1);q.frustumCulled=false;es.add(q);
 const vs='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',M=(fs,un)=>new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:un,depthTest:false,depthWrite:false,toneMapped:false});
 const rt=(d)=>{const t=new T.WebGLRenderTarget(4,4,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,depthBuffer:!!d,stencilBuffer:false});t.texture.generateMipmaps=false;if(d){t.texture.encoding=T.sRGBEncoding;t.depthTexture=new T.DepthTexture(4,4,T.UnsignedIntType)}return t};
 const A=rt(1),O1=rt(),O2=rt(),B1=rt(),B2=rt(),B3=rt(),B4=rt(),S1=rt();

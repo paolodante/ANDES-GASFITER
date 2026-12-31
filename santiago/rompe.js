@@ -1,5 +1,5 @@
 // Volcarse, botar postes y quebrar vitrinas.
-window.ROMPE={};if(!MOV){const TRs=()=>window.TACTO&&TACTO.TR,son=(n,v,x,z,o)=>window.SND&&SND.toca(n,v,{...(x===undefined?{}:SND.lej(x,z)),...o}),PI2=Math.PI/2,NO=/^(heli|tanque|interu|micro)|avion/,ALTO=/^(monster|furg|van7|camion|jeep|brava|pick|suv|ambul|expe|buggy|feriante|liebre|camuflado|bomba)/;
+window.ROMPE={};if(!GB){const TRs=()=>window.TACTO&&TACTO.TR,son=(n,v,x,z,o)=>window.SND&&SND.toca(n,v,{...(x===undefined?{}:SND.lej(x,z)),...o}),PI2=Math.PI/2,NO=/^(heli|tanque|interu|micro)|avion/,ALTO=/^(monster|furg|van7|camion|jeep|brava|pick|suv|ambul|expe|buggy|feriante|liebre|camuflado|bomba)/;
 /* ---- volcarse ---- */
 const dimA=A=>{const w=((TACTO.RU||{})[A.m]||{}).hw||.9;return[w,ALTO.test(A.m)?1.74:1.36]},alza=(A,a)=>{const[w,h]=dimA(A),s=Math.sin(a),c=Math.cos(a);let m=1e9;for(const[x,y]of[[w,.12],[w,h*.56],[w*.70,h],[-w,.12],[-w,h*.56],[-w*.70,h]])m=Math.min(m,x*s+y*c);return .02-m};ROMPE.alza=A=>alza(A,A.vol);
 const gira=(A,f,sal=0)=>{if(NO.test(A.m)||A.blq&&Math.abs(f)<3)return;A.vol=A.vol||0;A.vr=lim((A.vr||0)+f,-9,9);if(Math.abs(A.vr)>2.4&&!A.vo){A.vo=1;if(sal){A.vy=Math.max(A.vy||0,sal);A.y+=.12}}};ROMPE.gira=gira;

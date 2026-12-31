@@ -140,9 +140,9 @@ return function(o,q=1){const X=o.ax||{},F=o.fi?1:0,cu=o.cu,PO=[],NO=[],CO=[],HU=
  const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(PO,3));G.setAttribute('normal',new T.Float32BufferAttribute(NO,3));G.setAttribute('color',new T.Float32BufferAttribute(CO,3));G.setAttribute('hu',new T.Float32BufferAttribute(HU,3));G.setIndex(nv>65535?new T.Uint32BufferAttribute(IX,1):new T.Uint16BufferAttribute(IX,1));G.xh=xh;return G}})();
 
 /* ---- tu personaje usa el mismo cuerpo, con esqueleto ---- */
-{const mP=MOV?new T.MeshLambertMaterial({vertexColors:true,skinning:true}):BORDE(new T.MeshPhongMaterial({vertexColors:true,specular:0x0c0c0c,shininess:12,skinning:true}));
+{const mP=GB?new T.MeshLambertMaterial({vertexColors:true,skinning:true}):BORDE(new T.MeshPhongMaterial({vertexColors:true,specular:0x0c0c0c,shininess:12,skinning:true}));
 armaPer=function(o){o={...PER0,...o,ax:o.ax||{}};PERO=o;const G_=yo.g;for(const q of[...G_.children]){G_.remove(q);q.traverse(m=>m.geometry&&m.geometry.dispose())}
- const g=humano(o,MOV?.72:1),u=g.attributes.hu,n=u.count,I=new Uint16Array(n*4),W=new Float32Array(n*4);for(let i=0;i<n;i++){I[i*4]=u.getX(i);I[i*4+1]=u.getY(i);W[i*4]=1-u.getZ(i);W[i*4+1]=u.getZ(i)}g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));g.deleteAttribute('hu');
+ const g=humano(o,GB?.72:1),u=g.attributes.hu,n=u.count,I=new Uint16Array(n*4),W=new Float32Array(n*4);for(let i=0;i<n;i++){I[i*4]=u.getX(i);I[i*4+1]=u.getY(i);W[i*4]=1-u.getZ(i);W[i*4+1]=u.getZ(i)}g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));g.deleteAttribute('hu');
  const B=HUE.map(()=>new T.Bone),pos=HUE.map((h,i)=>[i>6&&i<11?Math.sign(h[0])*g.xh:h[0],h[1],h[2]]);HUE.forEach((h,i)=>{const p=h[3],a=pos[i],b=p<0?[0,0,0]:pos[p];B[i].position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(p>=0)B[p].add(B[i])});
  const m=new T.SkinnedMesh(g,mP);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.layers.enable(1);G_.add(m);G_.add(B[0]);G_.updateMatrixWorld(true);m.bind(new T.Skeleton(B));
  yo.p=[B[3],B[5]];B[3].r=B[4];B[5].r=B[6];yo.br=[B[7],B[9]];B[7].r=B[8];B[9].r=B[10];B[7].rotation.z=-.1-(o.cu===3?.05:0);B[9].rotation.z=.1+(o.cu===3?.05:0);yo.hue=B;G_.scale.setScalar(o.al)}}
