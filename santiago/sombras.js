@@ -13,7 +13,7 @@ RE_Direct(directLight,geometry,material,reflectedLight);
 #endif
 `+a.slice(j).replace('irradiance += getLightProbeIrradiance( lightProbe, geometry );',m=>m+`
 #if NUM_DIR_LIGHTS > 0
-irradiance+=directionalLights[0].color*vec3(1.,.93,.8)*PI*(.045+.085*(.5-.5*dot(geometry.normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
+irradiance+=directionalLights[0].color*vec3(1.,.93,.8)*PI*(.066+.10*(.5-.5*dot(geometry.normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
 #endif
 `)}
 let uk='',ut=-1e9;const lej=()=>{if(sub||NOC.IN()||!sol.visible)return;const t=performance.now(),X=Math.round(cam.position.x/60)*60,Z=Math.round(cam.position.z/60)*60,D=new T.Vector3().copy(sol.position).sub(sol.target.position).normalize(),k=[X,Z,Math.round(D.x*160),Math.round(D.y*160),Math.round(D.z*160),Object.values(CUA).filter(s=>s.listo).length].join();if(k===uk||t-ut<(jug?1100:250))return;uk=k;ut=t;

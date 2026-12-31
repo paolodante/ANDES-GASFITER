@@ -49,7 +49,7 @@ const d0=dibuja;dibuja=function(){const t=performance.now(),dt=Math.min(.1,(t-an
  const ba=Math.max(w,lim(1-(S.y-.1)/.42,0,1)*.75);cc(c1,K.bl,K.na,ba);sol.color.copy(c1).lerp(K.lu,n>.5?1:0);sol.intensity=n>.5?REAL.no[1]*(n-.5)*2*(1-ll*.7):mez(3.1,2.5,ba)*(1-ll*.86)*(1-n*2)*(1-sm*.22);
  cc(c1,K.cz,K.ct,w*.6).lerp(K.cg,ll*.8).lerp(K.cn,n);cieloL.color.copy(c1);cc(c2,K.sz,K.st,w*.6).lerp(K.sn,n);cieloL.groundColor.copy(c2);cieloL.intensity=(GB?mez(1.5,1.75,n):mez(.46+ba*.42,REAL.no[0],n))*(1-ll*.12);
  HAZ.set(mez(mez(mez(.74,.76,sm),.98,w*.55),.60,ll),mez(mez(mez(.81,.755,sm),.70,w*.55),.635,ll),mez(mez(mez(.87,.71,sm),.56,w*.55),.67,ll));esc.fog.color.setRGB(mez(HAZ.x,.105,n),mez(HAZ.y,.082,n),mez(HAZ.z,.070,n));const al=vuela?Math.max(0,yo.y-H(yo.x,yo.z)):0,fa=Math.pow(mez(mez(30000,17000,Math.max(sm,n*.7)),1900,LLU),1-nb)*Math.pow(125,nb)+al*(14-nb*11);esc.fog.near=fa*.012;esc.fog.far=fa;
- HALO.material.opacity=n*.55;FARO.material.opacity=n*.16;PISOL.material.opacity=GB?.5:.10;ren.toneMappingExposure=mez(mez(.92,1.02,w),GB?1.85:REAL.no[2],n)*(1+ll*.2*(1-n));REAL.ssr=GB?0:REAL.moj.value;
+ HALO.material.opacity=n*.55;FARO.material.opacity=n*.16;PISOL.material.opacity=GB?.5:.10;ren.toneMappingExposure=mez(mez(.92,1.02,w),GB?1.85:REAL.no[2],n)*(1+ll*.2*(1-n))*(1+(window.FLASH||0)*3.5);REAL.ssr=GB?0:REAL.moj.value;
  postes(t,dt);ambiente(t);if(ENV)esc.environment=ENV.texture;d0()};
 if(!GB)ambiente(1e6),esc.environment=ENV?ENV.texture:EIN;
 LETR.color.setScalar(.85);
