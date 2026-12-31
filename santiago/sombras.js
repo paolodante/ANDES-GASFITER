@@ -1,7 +1,7 @@
 // Solo computador: sombras de edificios a toda distancia, color de cámara (AgX) y bordes limpios.
 if(REAL.on&&!MOV&&!GB){
 /* ---- segunda sombra, grande: edificios y árboles hasta 650 m ---- */
-const RL=650,s2=window.SOL2=new T.DirectionalLight(0xffffff,0);s2.castShadow=true;s2.shadow.mapSize.set(3072,3072);s2.shadow.bias=-.0009;s2.shadow.normalBias=1.1;s2.shadow.autoUpdate=false;Object.assign(s2.shadow.camera,{left:-RL,right:RL,top:RL,bottom:-RL,near:5,far:3200});esc.add(s2,s2.target);
+const RL=650,s2=window.SOL2=new T.DirectionalLight(0xffffff,0);s2.castShadow=true;s2.shadow.mapSize.set(2048,2048);s2.shadow.bias=-.0009;s2.shadow.normalBias=1.1;s2.shadow.autoUpdate=false;Object.assign(s2.shadow.camera,{left:-RL,right:RL,top:RL,bottom:-RL,near:5,far:3200});esc.add(s2,s2.target);
 // sombra blanda con 9 miradas en vez de 17, y la lejana con 4
 {const k='shadowmap_pars_fragment',a=T.ShaderChunk[k],i=a.lastIndexOf('#endif');T.ShaderChunk[k]=a.slice(0,i)+`
 float som9_(sampler2D m,vec2 z,float b,vec4 q){vec3 p=q.xyz/q.w;p.z+=b;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.||p.z>1.)return 1.;vec2 e=1./z,t=p.xy*z-.5,f=fract(t+.5);vec2 o=(floor(t+.5)+.5)*e;
@@ -22,8 +22,8 @@ RE_Direct(directLight,geometry,material,reflectedLight);
 irradiance+=directionalLights[0].color*vec3(1.,.93,.8)*PI*(.066+.10*(.5-.5*dot(geometry.normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
 #endif
 `)}
-let uk='',ut=-1e9;const lej=()=>{if(sub||NOC.IN()||!sol.visible)return;const t=performance.now(),X=Math.round(cam.position.x/60)*60,Z=Math.round(cam.position.z/60)*60,D=new T.Vector3().copy(sol.position).sub(sol.target.position).normalize(),k=[X,Z,Math.round(D.x*160),Math.round(D.y*160),Math.round(D.z*160),Object.values(CUA).filter(s=>s.listo).length].join();if(k===uk||t-ut<(jug?1900:250))return;uk=k;ut=t;
- const y=H(X,Z);s2.target.position.set(X,y,Z);s2.position.set(X+D.x*1500,y+D.y*1500,Z+D.z*1500);s2.updateMatrixWorld();s2.target.updateMatrixWorld();const L=[],G=[],mete=o=>{if(!o||!o.isMesh)return;const m=o.material,a=REAL.arb;if(m!==MEDI&&m!==MLEJ&&!(a&&(m===a.MH||m===a.MT)))return;if(o.isInstancedMesh&&!o.count)return;G.push([o]);L.push(o)};
+let uk='',ut=-1e9;const lej=()=>{if(sub||NOC.IN()||!sol.visible)return;const t=performance.now(),X=Math.round(cam.position.x/60)*60,Z=Math.round(cam.position.z/60)*60,D=new T.Vector3().copy(sol.position).sub(sol.target.position).normalize(),k=[X,Z,Math.round(D.x*160),Math.round(D.y*160),Math.round(D.z*160),Object.values(CUA).filter(s=>s.listo).length].join();if(k===uk||t-ut<(jug?3600:250))return;uk=k;ut=t;
+ const y=H(X,Z);s2.target.position.set(X,y,Z);s2.position.set(X+D.x*1500,y+D.y*1500,Z+D.z*1500);s2.updateMatrixWorld();s2.target.updateMatrixWorld();const L=[],G=[],mete=o=>{if(!o||!o.isMesh||o.fi)return;const m=o.material,a=REAL.arb;if(m!==MEDI&&m!==MLEJ&&!(a&&(m===a.MH||m===a.MT)))return;if(o.isInstancedMesh&&!o.count)return;G.push([o]);L.push(o)};
  const cerc=(q,r)=>{const i=q.indexOf('_'),a=(+q.slice(0,i)+.5)*LADO-X,b=(+q.slice(i+1)+.5)*LADO-Z;return Math.abs(a)<r&&Math.abs(b)<r};for(const q in CUA){const S=CUA[q];if(S.listo&&S.g&&cerc(q,980))for(const o of S.g.children)mete(o)}for(const q in LEJE)if(!(CUA[q]&&CUA[q].listo)&&cerc(q,980))mete(LEJE[q]);for(const g of GRUPOS)if(g[0])g[0].traverse(mete);
  pend=[L,G]};let pend=null;
 // se dibuja dentro del cuadro normal, con su propia lista de cosas
