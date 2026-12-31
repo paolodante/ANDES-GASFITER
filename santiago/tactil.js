@@ -29,7 +29,7 @@ mas.onclick=()=>{pm.hidden=!pm.hidden;if(pm.hidden)return;pm.replaceChildren(...
 /* ---- mapa con dos dedos ---- */
 {const D=new Map;let d0=0,dos=false;const g=$('gmp'),dd=()=>{const[a,b]=[...D.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};g.querySelector('p').textContent='Toca un punto para marcar la ruta. Junta o separa dos dedos para acercar.';
 g.addEventListener('pointerdown',e=>{if(e.target!==gm)return;D.set(e.pointerId,[e.clientX,e.clientY]);if(D.size===2){d0=dd();dos=true}if(D.size>1)e.stopPropagation()},true);
-g.addEventListener('pointermove',e=>{if(!D.has(e.pointerId))return;D.set(e.pointerId,[e.clientX,e.clientY]);if(dos)e.stopPropagation();if(D.size===2){const d=dd(),[a,b]=[...D.values()],x=(a[0]+b[0])/2-innerWidth/2,y=(a[1]+b[1])/2-innerHeight/2,k=lim(gv.k*d/(d0||1),.12,8);gv.x+=x/gv.k-x/k;gv.z+=y/gv.k-y/k;gv.k=k;d0=d;gmDib()}},true);
+g.addEventListener('pointermove',e=>{if(!D.has(e.pointerId))return;D.set(e.pointerId,[e.clientX,e.clientY]);if(dos)e.stopPropagation();if(D.size===2){const d=dd(),[a,b]=[...D.values()],x=(a[0]+b[0])/2-innerWidth/2,y=(a[1]+b[1])/2-innerHeight/2,k=lim(gv.k*d/(d0||1),window.KMIN?KMIN():.12,8);gv.x+=x/gv.k-x/k;gv.z+=y/gv.k-y/k;gv.k=k;d0=d;gmDib()}},true);
 for(const n of['pointerup','pointercancel'])g.addEventListener(n,e=>{if(!D.delete(e.pointerId))return;if(dos)e.stopPropagation();if(!D.size)dos=false},true)}
 const mapa0=mapa;mapa=function(b){limpiaT();pm.hidden=true;mapa0(b)};
 /* ---- minijuegos con el dedo ---- */
