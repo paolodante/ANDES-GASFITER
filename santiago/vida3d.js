@@ -31,7 +31,7 @@ if(!MOV){const F_=CUR.flota();for(const k in F_)MODS[k]=F_[k];const u=CUR.micro(
 const OBST=[],REMA=[];const NMX={ambul:4,bomba:4,tuna:30,brava:30,rayo:30,sedan:34,city:34,suv:30,pick:18,furg:14,taxi:14,cole:10,paco:12,moto:12},MALLA={};
 const inst=(G,n,som=true,mt=MIX)=>{const o=new T.InstancedMesh(G,mt,n);o.frustumCulled=false;o.castShadow=som;o.receiveShadow=true;o.setColorAt(0,VC.set('#fff'));o.count=0;esc.add(o);return o};
 for(const k in NMX)MALLA[k]=MODS[k].map(g=>g&&inst(g,NMX[k],true,MAUT||MIX));MALLA.micro=MICRO.map(g=>inst(g,22,true,MAUT||MIX));if(REAL.on&&MAUT)for(const k in MALLA)for(const m of MALLA[k])if(m){m.dan=new T.InstancedBufferAttribute(new Float32Array(NMX[k]||22),1);m.dan.usage=T.DynamicDrawUsage;m.geometry.setAttribute('dan',m.dan)}
-const PINT=['#f4f4f0','#f4f4f0','#cfd4dc','#9aa3b4','#3a3f52','#e2483c','#2f7fd0','#1f4f8a','#e8dcc0','#7a2f3a','#2f8f7a','#f0a030','#c8ccd2'].map(lin),FIJ={taxi:lin('#2a2838'),cole:lin('#2a2838'),paco:lin('#f6f6f2'),furg:lin('#f6f2ea')};
+const PINT=['#f0f0ec','#f0f0ec','#e4e6e8','#c4c8ce','#b0b5bc','#8e949e','#5c626c','#33363e','#1c1d22','#1c1d22','#a02a24','#7a2026','#24508a','#1c3560','#d8cdb4','#6a5a48','#2c4a3a'].map(lin),FIJ={taxi:lin('#2a2838'),cole:lin('#2a2838'),paco:lin('#f6f6f2'),furg:lin('#f6f2ea')};
 const REPA=['sedan','sedan','sedan','city','city','city','suv','suv','suv','pick','pick','furg','taxi','taxi','cole','moto'];
 /* ---- autos ---- */
 const AUT=[],MIC=[],VEL=[7.5,10.5,12.5,14,20,24],MA=new T.Matrix4,MB=new T.Matrix4,QU=new T.Quaternion,EU=new T.Euler,PV=new T.Vector3,SV=new T.Vector3(1,1,1),t4=[0,0,0,0],t5=[0,0,0,0];

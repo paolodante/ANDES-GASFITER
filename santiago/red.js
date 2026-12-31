@@ -1,6 +1,6 @@
 // Conexión con el servidor. Sin servidor el juego funciona igual, solo.
 {const JUG=new Map,CH=[];let ws=null,rep=1500,tE=0,ult='',pet=0;const PET=new Map;let mal='';
-const MOD=['tuna','brava','rayo','sedan','city','suv','pick','furg','taxi','cole','paco','moto','micro','ambul','bomba','heli','helia','helip','tanque','blin','guan','monster','cuatri','depo'];
+const MOD=['tuna','brava','rayo','sedan','city','suv','pick','furg','taxi','cole','paco','moto','micro','ambul','bomba','heli','helia','helip','tanque','blin','guan','monster','cuatri','depo','perro','espectro','centella','hiper','rally','bala','cuna','jeep','buggy','camuflado','camion','expe'];
 const llave=()=>{try{let k=localStorage.getItem('santiago-llave');if(!k){k=[...crypto.getRandomValues(new Uint8Array(18))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('santiago-llave',k)}return k}catch{return null}};
 const R=RED={nom_:()=>{const l=[...JUG.values()].map(j=>j.nom||'Vecino');return l.slice(0,3).join(', ')+(l.length>3?' y '+(l.length-3)+' más':'')},on:false,sala:false,lista:false,dif:0,n:0,zon:{},rec:{},yoN:'',id:0,banda:'',
  manda(m){if(R.invis&&(m[0]==='e'||m[0]==='s'))return;if(R.lista)return salaM(m);if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))},pide(m,ok){const i=++pet;PET.set(i,ok);this.manda([...m.slice(0,1),i,...m.slice(1)])},
