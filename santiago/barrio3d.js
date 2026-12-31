@@ -15,7 +15,7 @@ const RAY=[];const TRAY=lienzo(2048,2048,g=>{g.clearRect(0,0,2048,2048);const W=
 const MRAY=new T.MeshLambertMaterial({map:TRAY,alphaTest:.45,vertexColors:true,side:T.DoubleSide}),MBARR=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
 /* ---- por cuadra de 100 m ---- */
 const LB=100,TIL=new Map,LOMO=new Map;const TRB={};for(const e of TR){en(e.p,e.d,e.L/2,t4);const k=clv(t4[0],t4[1],LB);(TRB[k]=TRB[k]||[]).push(e)}
-const pobl=(x,z)=>!(x>-3700&&x<1300&&z>-1050&&z<2700);
+const pobl=(x,z)=>!(x>-3700&&x<1300&&z>-1050&&z<2700)&&!COMUNA.alta(x,z);
 function armaBarrio(i,j){const S=CUA[Math.floor((i+.5)*LB/LADO)+'_'+Math.floor((j+.5)*LB/LADO)];if(!S||!S.listo)return null;const x0=i*LB,z0=j*LB,R=azar(i*911+j*373+7),m=new Mol,ra=new Mol,zb=Math.max(0,...ZB.map(q=>1-Math.hypot(q.x-x0-50,q.z-z0-50)/(q.r*1.2))),po=pobl(x0+50,z0+50),W=lin('#fff'),lo=[],col=a=>a[Math.floor(R()*a.length)];
  const enT=(x,z)=>x>=x0&&x<x0+LB&&z>=z0&&z<z0+LB;
  // murallas que dan a la calle
