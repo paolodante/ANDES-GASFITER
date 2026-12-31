@@ -47,14 +47,15 @@ function SOLTAR(G){G.computeBoundingSphere();const f=function(){this.array=new t
 function geo(P,N,C,U,T3){const G=new T.BufferGeometry(),n=P.length/3,p=new Float32Array(P),q=new Int8Array(n*4),c=new Uint8Array(n*3);for(let i=0;i<n;i++){q[i*4]=N[i*3]*127;q[i*4+1]=N[i*3+1]*127;q[i*4+2]=N[i*3+2]*127;for(let k=0;k<3;k++)c[i*3+k]=lim(C[i*3+k]*255+.5,0,255)}
  G.setAttribute('position',new T.BufferAttribute(p,3));G.computeBoundingSphere();G.setAttribute('normal',new T.BufferAttribute(q,4,true));G.setAttribute('color',new T.BufferAttribute(c,3,true));if(U)G.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));if(T3)G.setAttribute('t3',new T.BufferAttribute(new Float32Array(T3),3));for(const k in G.attributes)G.attributes[k].onUpload(suelta1);if(MOV)SOLTAR(G);return G}
 /* armador: todo lo que recibe va apoyado en el relieve */
+class Cre{constructor(){this.a=new Float32Array(192);this.length=0}push(x,y,z){const n=arguments.length;let i=this.length,a=this.a;if(i+n>a.length){const b=new Float32Array(Math.ceil(a.length*1.7));b.set(a);this.a=a=b}a[i++]=x;if(n>1)a[i++]=y;if(n>2)a[i++]=z;return this.length=i}v(){return this.a.subarray(0,this.length)}}
 class Mol{constructor(s=1e9){this.c={};this.s=s}
- de(x,z){const s=this.s,k=Math.floor(x/s)+','+Math.floor(z/s);return this.c[k]||(this.c[k]={p:[],n:[],u:[],c:[],x:(Math.floor(x/s)+.5)*s,z:(Math.floor(z/s)+.5)*s})}
+ de(x,z){const s=this.s,k=Math.floor(x/s)+','+Math.floor(z/s);return this.c[k]||(this.c[k]={p:new Cre,n:new Cre,u:new Cre,c:new Cre,x:(Math.floor(x/s)+.5)*s,z:(Math.floor(z/s)+.5)*s})}
  quad(a,b,c,d,n,uv,col){const m=this.de(a[0],a[2]),Q=[a,b,c,d];for(const q of Q)q[3]===undefined&&(q[3]=H(q[0],q[2]));for(const i of[0,1,2,0,2,3]){const q=Q[i];m.p.push(q[0],q[1]+q[3],q[2]);m.n.push(n[0],n[1],n[2]);m.u.push(uv[i][0],uv[i][1]);m.c.push(col.r,col.g,col.b)}}
  tri(g,M,col){g=g.index?g.toNonIndexed():g;const X=M.elements[12],Z=M.elements[14];g.applyMatrix4(M);const P=g.attributes.position.array,N=g.attributes.normal.array,m=this.de(X,Z),h=H(X,Z);for(let i=0;i<P.length;i+=3){m.p.push(P[i],P[i+1]+h,P[i+2]);m.n.push(N[i],N[i+1],N[i+2]);m.u.push(0,0);m.c.push(col.r,col.g,col.b)}}
  caja(w,h,d,x,y,z,c,ry=0){this.tri(new T.BoxGeometry(w,h,d),new T.Matrix4().makeRotationY(ry).setPosition(x,y,z),lin(c))}
  cil(a,b,h,s,x,y,z,c){this.tri(new T.CylinderGeometry(a,b,h,s),new T.Matrix4().setPosition(x,y,z),lin(c))}
  barra(x,z,X,Z,y,c){const k=lin(c),l=Math.hypot(X-x,Z-z)||1,nx=(Z-z)/l*.03,nz=-(X-x)/l*.03;this.quad([x+nx,y-.03,z+nz],[X+nx,y-.03,Z+nz],[X+nx,y+.03,Z+nz],[x+nx,y+.03,z+nz],[nx*30,.4,nz*30],U0,k);this.quad([X-nx,y-.03,Z-nz],[x-nx,y-.03,z-nz],[x-nx,y+.03,z-nz],[X-nx,y+.03,Z-nz],[-nx*30,.4,-nz*30],U0,k)}
- pon(mat,som=true,S=0){for(const k in this.c){const m=this.c[k];if(!m.p.length)continue;const G=geo(m.p,m.n,m.c,mat.map||mat.emissiveMap?m.u:0);const o=new T.Mesh(G,mat);o.castShadow=som;o.receiveShadow=true;if(S&&S.g){S.g.add(o);S.geo.push(G)}else{esc.add(o);TESELAS.push([o,m.x,m.z])}}}}
+ pon(mat,som=true,S=0){for(const k in this.c){const m=this.c[k];if(!m.p.length)continue;const G=geo(m.p.v(),m.n.v(),m.c.v(),mat.map||mat.emissiveMap?m.u.v():0);m.p=m.n=m.c=m.u=0;const o=new T.Mesh(G,mat);o.castShadow=som;o.receiveShadow=true;if(S&&S.g){S.g.add(o);S.geo.push(G)}else{esc.add(o);TESELAS.push([o,m.x,m.z])}}}}
 /* ---- bajo y sobre nivel ---- */
 const SEGS={},celda=(x,z)=>Math.floor(x/30)+','+Math.floor(z/30);
 {const ca=new Mol(500),mu=new Mol(500),li=new Mol(500),fe=new Mol(500),lu=new Mol(500),B=lin('#e9e7df'),am=lin('#ffe2ae'),gr=lin('#fff'),os=lin('#8f8b84');
