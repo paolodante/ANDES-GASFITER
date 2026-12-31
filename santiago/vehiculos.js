@@ -119,4 +119,4 @@ const ap0=autosPaso;autosPaso=function(dt,t){const an=[];for(const A of LIB)if(B
 const mp0=mundoPaso;mundoPaso=function(dt,t){mp0(dt,t);aspas();if(!jug||mapaAb){mirv.hidden=true;return}pads(dt,t);pacoH(dt,t);armasV(dt,t);for(const L of[LIB,REMA])for(const A of L){if(ESH(A)){if(L===REMA&&A!==HPO)A.pi=pitT(A)+lim((A.v||0)*.0055,0,.3);dibH(A,t)}else if(A.m==='tanque')torre(A,t)}if(yo.par)dibPar();
  for(const p of PAD)if(p.ok===1&&p.m==='heli'&&Math.hypot(p.x-yo.x,p.z-yo.z)<200){mco(p.x,sueloA(p.x,p.z)-.07,p.z,0);pz('r',11,.5,11,0,-.23,0,'#3a3d42');pz('r',10.2,.05,10.2,0,.005,0,'#d8d4c4');pz('r',9.6,.06,9.6,0,.01,0,'#4a4d52');for(const s of[-1,1])pz('c',.5,.07,3.4,s*1.1,.02,0,'#e8e4d8');pz('c',2.2,.07,.5,0,.02,0,'#e8e4d8')}
  const m=armV();mirv.hidden=!m||m==='guan';if(m){$('mira').hidden=true;mirv.className=(m==='tanque'?cdA:cdB)>0?'ca':''}};
-Object.assign(VEH,{techo,sueloA,PAD,AIRE,parte,trae,CAT,salta,ESH,enH,hp:()=>HPO,F:(a,q)=>{F1=a;F2=q},pads,RUTA})}
+Object.assign(VEH,{COL,techo,sueloA,PAD,AIRE,parte,trae,CAT,salta,ESH,enH,hp:()=>HPO,F:(a,q)=>{F1=a;F2=q},pads,RUTA})}
