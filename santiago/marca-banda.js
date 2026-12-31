@@ -9,6 +9,6 @@ setInterval(()=>{if(!jug||HIS.on||!RED||!RED.JUG)return;const L=JS();
  for(const id of M.keys())if(!RED.JUG.has(id))M.delete(id)},250);
 const todas=()=>{const L=[...M.values()];if(GPS)L.push({x:GPS.x,z:GPS.z,c:MARCA.col()});return L},pin=(g,x,y,c,r)=>{g.save();g.lineWidth=r*.32;g.strokeStyle='#fff';g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,y,r*.34,0,TAU);g.fill();g.restore()};
 const engan=()=>{if(!RED||!RED.enMapa||RED.gp_)return;RED.gp_=1;const a=RED.enMapa,b=RED.enMini;RED.enMapa=function(g,X,Y){a.call(RED,g,X,Y);for(const m of todas())pin(g,X(m.x),Y(m.z),m.c,9)};RED.enMini=function(m,T_){b.call(RED,m,T_);for(const q of todas()){let[x,y]=T_(q.x,q.z);const d=Math.hypot(x,y);if(d>150){x*=150/d;y*=150/d}pin(m,x,y,q.c,11)}}};engan();setInterval(engan,3000);
-let uA=null,uD=0;{const m=mundoPaso;mundoPaso=function(dt,t){m(dt,t);const A=yo.au;if(A!==uA){uA=A;uD=A?A.da||0:0}if(A&&!A.muerto){const s=(A.da||0)-uD;if(s>0&&s<70)A.da=uD+s*(nivel_>0?.35:.55);uD=A.da||0}
+let uA=null,uD=0;{const m=mundoPaso;mundoPaso=function(dt,t){m(dt,t);const A=yo.au;if(A!==uA){uA=A;uD=A?A.da||0:0}if(A&&!A.muerto){const s=(A.da||0)-uD;if(s>0&&s<70)A.da=uD+s*(nivel_>0?.35:.55)*(1-.2*((window.TUN&&TUN.cfg(A)||{}).bl||0));uD=A.da||0}
  // si ando en una pega, la marca de la banda igual se ve
  if(jug&&!HIS.on&&GPS&&metaA()!==GPS)faro(GPS.x,GPS.z,t,MARCA.col())}}}
