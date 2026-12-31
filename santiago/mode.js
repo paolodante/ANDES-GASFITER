@@ -18,13 +18,13 @@ if(RED)RED.antes=recibe;
 let cong=0,HX=0;const nf=(v,a,b)=>Number.isFinite(+v)?lim(+v,a,b):a;
 const afuera=f=>{PU({e:null});if(RED)RED.invis=true;dispatchEvent(new Event('pagehide'));window.__alto=1;const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;background:#0c0b09;color:#f2ead6;display:flex;align-items:center;justify-content:center;text-align:center;font:700 26px sans-serif;padding:24px';d.textContent='El moderador te sacó. Puedes volver en '+Math.max(1,Math.ceil((f-Date.now())/6e4))+' minutos.';document.body.append(d)};
 const HAZ={
- trae(x){if(ACT)termina(false,'Te trajo el moderador','');if(yo.au)bajaAuto(true);nace(nf(x.x,-14e3,14e3)+1.8,nf(x.z,-9e3,9e3)+1);msj('<small>MODERADOR</small>TE TRAJERON',2200)},
+ trae(x){if(ACT)termina(false,'Te trajo el moderador','');if(yo.au)bajaAuto(true);nace(nf(x.x,-3e4,3e4)+1.8,nf(x.z,-3e4,3e4)+1);msj('<small>MODERADOR</small>TE TRAJERON',2200)},
  est(x){falta(nf(x.n,1,5),'EL MODERADOR LLAMÓ A LOS PACOS')},limpio(){nivel_=calor=sinVer=preso=0;limpia(true);pintaAu();msj('<small>MODERADOR</small>TE LIMPIARON LOS ANTECEDENTES',2200)},
  plata(x){if(ES.inf)return;plataR(Math.round(nf(x.n,1,5e7)),'del moderador')},armas(){TRUCO.una('armas')},cura(){ES.v=vmaxV();ES.chal=100;pintaES();msj('<small>MODERADOR</small>COMO NUEVO',1600)},
  congela(x){cong=x.s?reloj+nf(x.s,0,120)*1e3:0;msj(x.s?'<small>MODERADOR</small>CONGELADO':'<small>MODERADOR</small>YA, SIGUE',2200)},
  vuela(){if(yo.au)bajaAuto(true);yo.vy=26;yo.y+=.6;yo.suelo=false;msj('<small>MODERADOR</small>¡CHAO!',1800)},
  veh(x){if(PUEDE()&&!yo.au&&/^(heli|helia|tanque|monster|cuatri)$/.test(x.m))VEH.trae(x.m)},
- billetes(x){const X=nf(x.x,-14e3,14e3),Z=nf(x.z,-9e3,9e3);if(Math.hypot(X-yo.x,Z-yo.z)>400)return;msj('<small>LLUVIA DE BILLETES</small>¡AGÁRRALOS!',3e3);campana(784,988,1175);for(let i=0;i<34;i++){const a=Math.random()*TAU,r=2+Math.random()*15,bx=X+Math.cos(a)*r,bz=Z+Math.sin(a)*r;if(calz(bx,bz)<2)TIRO.DROP.push({x:bx,z:bz,k:'pla',t:0})}if(Math.hypot(X-yo.x,Z-yo.z)>18)marca(X,Z,'los billetes')},
+ billetes(x){const X=nf(x.x,-3e4,3e4),Z=nf(x.z,-3e4,3e4);if(Math.hypot(X-yo.x,Z-yo.z)>400)return;msj('<small>LLUVIA DE BILLETES</small>¡AGÁRRALOS!',3e3);campana(784,988,1175);for(let i=0;i<34;i++){const a=Math.random()*TAU,r=2+Math.random()*15,bx=X+Math.cos(a)*r,bz=Z+Math.sin(a)*r;if(calz(bx,bz)<2)TIRO.DROP.push({x:bx,z:bz,k:'pla',t:0})}if(Math.hypot(X-yo.x,Z-yo.z)>18)marca(X,Z,'los billetes')},
  dice(x){msj('<small>MODERADOR</small>'+esc_(String(x.t||'').slice(0,80)),6e3);campana(523,784)},
  mundo(x){HX=nf(x.h,0,24);if(!HIS.on)LLUF=x.l===1?1:x.l===0?0:null},
  perm(x){if(typeof x.tk!=='string')return;vale('perm|'+miId,x.tk).then(k=>{if(k){LS('tk',x.tk);MODE.trucos=true;msj('<small>MODERADOR</small>YA TIENES LOS TRUCOS<small>MENÚ, TRUCOS</small>',3600);pinta()}})},
