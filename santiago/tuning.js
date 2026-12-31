@@ -32,7 +32,7 @@ const X0=new T.Matrix4,X1=new T.Matrix4,X2=new T.Matrix4,E=new T.Euler,V=new T.V
 const lej=()=>{};let suc=new Set;
 const atri=m=>{const g=m.geometry;let a=g.attributes.tun;if(a&&a.count===m.instanceMatrix.count)return a;a=new T.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count*3),3);a.usage=T.DynamicDrawUsage;g.setAttribute('tun',a);if(m.lej_){esc.remove(m.lej_);m.lej_=null}return a};
 TUN.sus=A=>{const c=cfg(A);return c&&c.su?SUS[c.su]:0};
-TUN.pon=(M,i,k,A,MA_,S)=>{const c=cfg(A);if(c||A.tk_)pinta_(A,c);const usa=M.tun_;if(!c&&!usa)return;for(const m of M)if(m&&m.dan){if(c&&!M.tun_)M.tun_=1;const a=atri(m);a.setXYZ(i,c?(c.fi||0)+10*(c.vi||0):0,c?c.di||0:0,c&&c.di?num(c.dc):0);a.needsUpdate=true}
+TUN.pon=(M,i,k,A,MA_,S)=>{const c=cfg(A);if(c||A.tk_)pinta_(A,c);const usa=M.tun_;if(!c&&!usa)return;for(const m of M)if(m&&(m.dan||m.tu_)){if(c&&!M.tun_)M.tun_=1;const a=atri(m);a.setXYZ(i,c?(c.fi||0)+10*(c.vi||0):0,c?c.di||0:0,c&&c.di?num(c.dc):0);a.needsUpdate=true}
  if(!c)return;const dx=A.x-cam.position.x,dz=A.z-cam.position.z,d=Math.hypot(dx,dz);if(d>(MOV?45:85)||sub&&d>30)return;const q=mide(k),h=(S?S.h:0)+(c.su?SUS[c.su]:0);
  // la carrocería se inclina con la suspensión y lo que va pegado también
  X0.copy(MA_);if(S&&M.find(m=>m).mva){X1.makeRotationFromEuler(E.set(S.p,0,S.r));X1.setPosition(0,.32+h,0);X0.multiply(X1).multiply(X2.makeTranslation(0,-.32,0))}

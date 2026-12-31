@@ -19,4 +19,4 @@ const baja=async()=>{if(REAL.on)try{const h=await(await fetch('autos/heli.bin'))
  if(al){if(r_>.955){const k=RI[Math.floor(Math.random()*RI.length)];if(MALLA[k]&&MALLA[k].length&&AUT.filter(a=>a.m===k).length<2){A.m=k;A.k=PINT[Math.floor(Math.random()*PINT.length)];A.l=2.4;A.vf*=1.15;return}}if(r_<.2&&/^(sedan|city|pick|furg|cole)$/.test(A.m)){A.m='suv';A.k=PINT[Math.floor(Math.random()*11)]}}else if(r_>.8&&A.m==='suv'){A.m=r_>.9?'city':'sedan'}
  if(listos.length&&(A.m==='sedan'||A.m==='city')&&Math.random()<(al?.5:.26)){const k=listos[Math.floor(Math.random()*listos.length)];if(AUT.filter(a=>a.m===k).length+LIB.filter(a=>a.m===k).length<NI-3){A.m=k;const kf=KF_[k];A.k=kf?lin(Array.isArray(kf)?kf[Math.floor(Math.random()*kf.length)]:kf):CO[Math.floor(Math.random()*CO.length)];if(GRN[k]){A.l=GRN[k][1]+.2;A.vf*=k==='interu'?.85:.95}else A.vf*=1.1}}}}
 if(window.MOTOR&&MOTOR.PM)Object.assign(MOTOR.PM,{perro:'dodge-challenger-hellcat',espectro:'porsche-911-gt3',centella:'mazda-787b',hiper:'lexus-lfa',rally:'audi-sport-quattro-s1',bala:'ford-mustang-gt',cuna:'lamborghini-murcielago'});
-Object.assign(LINDOS,{L,listos})}
+Object.assign(LINDOS,{L,listos,lee_})}
