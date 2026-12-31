@@ -10,6 +10,7 @@ let s_=23;const az=()=>(s_=s_*16807%2147483647)/2147483647,N=512;
 const hazR=(F,p)=>{const o=new Float32Array(N*N);let a=1,su=0;for(const f of F){const g=new Float32Array(f*f);for(let i=0;i<g.length;i++)g[i]=az();for(let y=0;y<N;y++){const v=y*f/N,j=v|0,d=v-j,q=d*d*(3-2*d),j1=(j+1)%f*f;for(let x=0;x<N;x++){const u=x*f/N,i=u|0,c=u-i,k=c*c*(3-2*c),i1=(i+1)%f;o[y*N+x]+=a*((g[j*f+i]*(1-k)+g[j*f+i1]*k)*(1-q)+(g[j1+i]*(1-k)+g[j1+i1]*k)*q-.5)}}su+=a;a*=p}for(let i=0;i<o.length;i++)o[i]=o[i]/su*2;return o};
 const RG=hazR([4,8,16,32,64],.6),RF=hazR([32,64,128,256],.8),RB=hazR([3,6,12],.6),R_=(A,x,y)=>A[((y|0)&511)*N+((x|0)&511)];
 /* ---- los materiales pasan a tener rugosidad y luz por punto ---- */
+T.ShaderChunk.fog_fragment=T.ShaderChunk.fog_fragment.replace('smoothstep( fogNear, fogFar, fogDepth )','(1.-exp(-max(fogDepth-fogNear,0.)/(fogFar*.55)))*.92');
 if(!gb){const ST=T.MeshStandardMaterial,L=T.ShaderLib.physical,v='#include <project_vertex>';
  L.vertexShader='varying vec3 vWp;\n'+L.vertexShader.replace(v,v+'\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWp=(modelMatrix*wq).xyz;}');
  L.fragmentShader=L.fragmentShader.replace('#include <common>',`#include <common>
