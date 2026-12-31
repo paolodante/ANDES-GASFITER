@@ -118,9 +118,9 @@ else if(zl>31.5&&zl<40.5&&tx.a>.13&&tx.a<.27)totalEmissiveRadiance+=tl*no*(zl>38
  if(!gb)s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mt==6.||mt==7.?.55:.90,.07,vid);if(zl>31.5&&zl<38.5)roughnessFactor=mix(.5,.04,vtr);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=.5*vid+(mt==6.||mt==7.?.35:0.)*(1.-vid);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(mt>-.5&&vid<.5&&lej>.01){vec3 fnn=texture(fn,vec3(fu,mt)).xyz*2.-1.;fnn.xy*=(zl>14.5&&zl<18.5?1.:tx.a)*lej*1.15;float cdt=1.-smoothstep(7.,26.,dcam);if(cdt>.01){vec3 dtt=texture(fdt,vec3(fu*2.6,mt==6.||mt==9.?1.:2.)).rgb;fnn.xy+=vec2(dtt.r*2.-1.,1.-dtt.g*2.)*cdt*.9;diffuseColor.rgb*=mix(1.,clamp(dtt.b*2.,.4,1.6),cdt*.42);}vec3 a_=abs(nW.y)>.35?normalize(cross(vec3(0.,1.,0.),abs(nW.x)>.9?vec3(0.,0.,1.):vec3(1.,0.,0.))):vec3(tg.x,0.,tg.y),b_=cross(nW,a_);if(b_.y<0.)b_=-b_;normal=normalize(normal+(viewMatrix*vec4(a_*fnn.x+b_*fnn.y,0.)).xyz);}\nif(dcam<60.&&vid<.5)normal=releve(-vViewPosition,normal,((zl==15.||zl==18.?0.:1.)*(tx.a*.022+dot(tx.rgb,vec3(.33))*.03)+fi*.006)*(1.-smoothstep(30.,60.,dcam)));if((zl==15.||zl==18.)&&abs(nW.y)>.3){float xm=vT.x*8.;vec3 e_=normalize(vec3(nW.z,0.,-nW.x)+vec3(1e-4,0.,0.));normal=normalize((viewMatrix*vec4(nW*sign(nW.y)+e_*.16*cos(xm*52.)*(1.-smoothstep(.12,.5,fwidth(xm)/.12)),0.)).xyz);}if(vid>.5)normal=normalize(normal+(vec3(az1,az2,az3)-.5)*.035);if(vtr>.5)diffuseColor.rgb*=.55;')}};
 const RUV_=0;
 /* ---- pintura de auto y personas ---- */
-REAL.auto=m=>{m.roughness=.17;m.metalness=.42;m.envMapIntensity=1.45;m.customProgramCacheKey=()=>'pintura2';m.onBeforeCompile=s=>{
- s.vertexShader='attribute float dan;varying vec3 vLa,vDl;varying float vDa,vCh,vPi;\n'+RUV+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-vLa=position;vPi=0.;
+REAL.auto=m=>{m.roughness=.17;m.metalness=.42;m.envMapIntensity=1.45;m.customProgramCacheKey=()=>'pintura3';m.onBeforeCompile=s=>{
+ s.vertexShader='attribute float dan;attribute vec3 tun;varying vec3 vLa,vDl,vTf,vTc;varying float vDa,vCh,vPi;\n'+RUV+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+vLa=position;vPi=0.;vTf=vec3(mod(tun.x,10.),floor(tun.x*.1+.001),tun.y);{vec3 q=vec3(floor(tun.z/65536.),floor(mod(tun.z,65536.)/256.),mod(tun.z,256.))/255.;vTc=q*q*(q*.31+.69);}
 #ifdef USE_COLOR
 vPi=step(.8,min(color.r,min(color.g,color.b)));
 #endif
@@ -128,28 +128,42 @@ vCh=step(9.5,dan);vDa=min(1.,(dan-vCh*10.)*.16);
 #ifdef USE_INSTANCING
 {float a=vDa*smoothstep(.15,.5,rv(position*1.7+instanceMatrix[3].x*.01))*(.35+.65*smoothstep(.6,2.1,abs(position.z)));transformed-=normal*a*.085*step(.25,position.y);transformed.y-=vDa*.05*smoothstep(1.5,2.2,position.z)*step(.5,position.y);mat3 im=mat3(instanceMatrix);vDl=position-transpose(im)*(cameraPosition-instanceMatrix[3].xyz);}
 #endif`);
- s.fragmentShader='#define CONPI\nvarying vec3 vLa,vDl;varying float vDa,vCh,vPi;\nfloat esf(vec3 o,vec3 d,vec3 c,vec3 r){vec3 p=(o-c)/r,q=d/r;float a=dot(q,q),b=dot(p,q),k=dot(p,p)-1.,e=b*b-a*k;return e<0.?1e5:(-b-sqrt(e))/a;}\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-float vi=step(vColor.r*2.6,vColor.b)*step(vColor.b,.6)*step(vPi,.5),os=(1.-smoothstep(.02,.05,max(vColor.r,max(vColor.g,vColor.b))))*step(vPi,.5);
+ s.fragmentShader='#define CONPI\nvarying vec3 vLa,vDl,vTf,vTc;varying float vDa,vCh,vPi;\nfloat esf(vec3 o,vec3 d,vec3 c,vec3 r){vec3 p=(o-c)/r,q=d/r;float a=dot(q,q),b=dot(p,q),k=dot(p,p)-1.,e=b*b-a*k;return e<0.?1e5:(-b-sqrt(e))/a;}\n'+s.fragmentShader.replace('void main() {',VIN+'void main() {').replace('#include <color_fragment>',`#include <color_fragment>
+float vi=step(vColor.r*2.6,vColor.b)*step(vColor.b,.6)*step(vPi,.5),os=(1.-smoothstep(.02,.05,max(vColor.r,max(vColor.g,vColor.b))))*step(vPi,.5),fT=vPi>.5?floor(vTf.x+.5):0.,vT_=vi>.5?floor(vTf.y+.5):0.;
+if(vPi>.5&&vTf.z>.5)diffuseColor.rgb=vin(diffuseColor.rgb,vTc,vTf.z,vLa);
+if(fT==2.)diffuseColor.rgb*=1.+.55*step(.86,fract(sin(dot(floor(vLa*620.),vec3(12.7,71.3,39.1)))*43758.5))*(1.-smoothstep(3.,9.,length(vViewPosition)));
 float mu=smoothstep(.95,.25,vLa.y)*(.35+.65*rq(vLa*vec3(5.,7.,3.)+floor(vDl.x*0.)))*(1.-vi),ra=vDa*smoothstep(.56,.70,rq(vLa*vec3(9.,14.,4.)));
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.125,.09),mu*.13);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.19,.18),ra*.6*(1.-vi));diffuseColor.rgb*=1.-vDa*.25;`)
  .replace('#include <lights_fragment_maps>',gb?'#include <lights_fragment_maps>':`#include <lights_fragment_maps>
 #if defined(USE_ENVMAP) && defined(STANDARD)
-{float cb=(1.-os)*(1.-vi)*(1.-mu)*(1.-ra);if(cb>.02){vec3 cv=normalize(vViewPosition);float F=(.05+.95*pow(1.-clamp(dot(cv,normal),0.,1.),5.))*cb;reflectedLight.indirectSpecular+=getLightProbeIndirectRadiance(cv,normal,.02,maxMipLevel)*F;
+{float cb=(1.-os)*(1.-vi)*(1.-mu)*(1.-ra)*(fT==1.?0.:1.);if(cb>.02){vec3 cv=normalize(vViewPosition);float F=(.05+.95*pow(1.-clamp(dot(cv,normal),0.,1.),5.))*cb;reflectedLight.indirectSpecular+=getLightProbeIndirectRadiance(cv,normal,.02,maxMipLevel)*F;
 #if NUM_DIR_LIGHTS > 0
 reflectedLight.directSpecular+=directionalLights[0].color*pow(max(dot(reflect(-cv,normal),directionalLights[0].direction),0.),1400.)*1.6*cb;
 #endif
 }}
 #endif`)
- .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.8,max(os,max(mu*.7,ra))),.05,vi);')
- .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor*(1.-os)*(1.-mu),0.,vi);')
+ .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.8,max(os,max(mu*.7,ra))),.05,vi);if(fT==1.)roughnessFactor=.66;else if(fT==2.)roughnessFactor=max(roughnessFactor*.9,.22);else if(fT==4.)roughnessFactor=mix(.05,.5,ra);')
+ .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor*(1.-os)*(1.-mu),0.,vi);if(fT==1.)metalnessFactor=.04;else if(fT==2.)metalnessFactor=.62;else if(fT==3.)metalnessFactor=.5;else if(fT==4.)metalnessFactor=1.;if(vT_==3.)metalnessFactor=1.;')
  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(vDa>.02)normal=releve(-vViewPosition,normal,rq(vLa*vec3(3.4,4.,2.6))*.07*vDa+rq(vLa*9.)*.014*vDa);')
  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+if(fT==3.){float f=1.-abs(dot(normalize(vViewPosition),normal));vec3 a=diffuseColor.rgb+.02;diffuseColor.rgb=mix(a,mix(a.brg,a.gbr*1.2,smoothstep(.45,.85,f)),smoothstep(.10,.50,f));}else if(fT==4.)diffuseColor.rgb=mix(vec3(.88),diffuseColor.rgb/max(.25,max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))),.55);
 if(vi>.5){vec3 d=normalize(vDl),o=vLa;vec3 in_=mix(vec3(.018,.019,.021),vec3(.045,.043,.04),smoothstep(1.35,.9,vLa.y+d.y*.6));float t=1e5;vec3 k=in_;for(int i=0;i<2;i++){float x=i==0?.36:-.36;
 float a=esf(o,d,vec3(x,.98,-.38),vec3(.25,.30,.10));if(a>0.&&a<t){t=a;k=vec3(.035,.034,.036);}a=esf(o,d,vec3(x,1.27,-.42),vec3(.13,.085,.05));if(a>0.&&a<t){t=a;k=vec3(.03);}}
 if(vCh>.5){float a=esf(o,d,vec3(.36,.98,-.20),vec3(.23,.27,.13));if(a>0.&&a<t){t=a;k=vec3(.07,.075,.095);}a=esf(o,d,vec3(.36,1.245,-.19),vec3(.088,.118,.10));if(a>0.&&a<t){t=a;vec3 p=o+d*a;k=mix(vec3(.24,.145,.095),vec3(.02,.016,.013),smoothstep(1.27,1.30,p.y));}}
-diffuseColor.rgb=vec3(.028,.034,.038);totalEmissiveRadiance+=k*.9;}`)
+diffuseColor.rgb=vT_==3.?vec3(.10,.24,.50):vec3(.028,.034,.038)*(vT_==2.?.25:vT_==1.?.6:1.);totalEmissiveRadiance+=k*(vT_<.5?.9:vT_==1.?.28:0.);}`)
  .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','outgoingLight=max(outgoingLight,vColor*step(1.2,max(vColor.r,max(vColor.g,vColor.b)))*1.2);\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );')};return m};
-const RUV='float hv(vec3 p){return fract(sin(dot(p,vec3(12.7,71.3,39.1)))*43758.5);}float rv(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hv(i),hv(i+vec3(1,0,0)),f.x),mix(hv(i+vec3(0,1,0)),hv(i+vec3(1,1,0)),f.x),f.y),mix(mix(hv(i+vec3(0,0,1)),hv(i+vec3(1,0,1)),f.x),mix(hv(i+vec3(0,1,1)),hv(i+vec3(1,1,1)),f.x),f.y),f.z);}\n';
+const VIN=`
+vec3 vin(vec3 b,vec3 c,float t,vec3 p){float x=abs(p.x),s=step(.62,x),m=0.;
+if(t<1.5)m=smoothstep(.092,.10,x)*(1.-smoothstep(.31,.318,x));
+else if(t<2.5)m=s*max(1.-smoothstep(.07,.076,abs(p.y-.62)),1.-smoothstep(.012,.017,abs(p.y-.505)));
+else if(t<3.5)m=1.-smoothstep(.735,.742,p.y);
+else if(t<4.5){float q=s>.5?p.y*3.1:p.x*2.6+.5,w=pow(1.-abs(fract(q)-.5)*2.,.75),e=1.75-w*(1.35+.75*sin(floor(q)*2.4+s))-.12*sin(p.z*7.+q*2.);m=smoothstep(e-.01,e+.01,p.z);float n=smoothstep(e+.16,e+.18,p.z);c=mix(vec3(.75,.05,.01),c,n);}
+else if(t<5.5){vec2 g=floor(vec2(p.z,s>.5?p.y:p.x)*6.2);m=mod(g.x+g.y,2.)*step(p.z+.5*rq(vec3(g,3.)),-.15);}
+else if(t<6.5){float a=rq(p*vec3(2.4,3.1,1.9)),d=rq(p*vec3(3.3,2.7,2.5)+7.);m=smoothstep(.50,.515,a);c=mix(c,c*.28,smoothstep(.58,.595,d));b=mix(b,b*.45,smoothstep(.60,.615,d));}
+else if(t<7.5)m=smoothstep(1.7,-1.7,p.z);
+else{m=1.;c=p.x<0.?vec3(.60,.012,.016):p.z>.75?vec3(.004,.035,.22):vec3(.86);vec2 k=vec2(p.x-.42,p.z-1.42);float a=atan(k.x,k.y),r=length(k),f=6.28318/5.;a=mod(a+f*.5,f)-f*.5;float e=.24*.45/(cos(a)*.45+abs(sin(a))*.92)*.62+.0;c=mix(c,vec3(.86),step(r,e*1.25)*step(.6,p.y));}
+return mix(b,c,m);}
+`,RUV='float hv(vec3 p){return fract(sin(dot(p,vec3(12.7,71.3,39.1)))*43758.5);}float rv(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hv(i),hv(i+vec3(1,0,0)),f.x),mix(hv(i+vec3(0,1,0)),hv(i+vec3(1,1,0)),f.x),f.y),mix(mix(hv(i+vec3(0,0,1)),hv(i+vec3(1,0,1)),f.x),mix(hv(i+vec3(0,1,1)),hv(i+vec3(1,1,1)),f.x),f.y),f.z);}\n';
 REAL.piel=m=>{m.roughness=.8;m.customProgramCacheKey=()=>'cuerpo';m.onBeforeCompile=s=>{s.uniforms.tela=REAL.tela;s.uniforms.moj=REAL.moj;s.vertexShader='varying vec3 vHp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHp=position;');s.fragmentShader='varying vec3 vHp;uniform sampler2D tela;uniform float moj;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
 diffuseColor.rgb*=1.-moj*.30*smoothstep(.2,1.2,vHp.y);vec3 vc=max(vColor,vec3(.0005));float dc=length(vViewPosition),ce=1.-smoothstep(9.,26.,dc),lu=dot(vc,vec3(.3,.59,.11)),pel=step(vc.g*1.12,vc.r)*step(vc.b*1.08,vc.g)*step(vc.r,vc.g*2.6)*step(vc.g,vc.b*3.2)*step(.02,lu)*step(lu,.75),pe=step(1.55,vHp.y)*step(lu,.09)*(1.-pel);
 if(ce>.01){if(pel>.5){float a=rq(vHp*vec3(42.))*.6+rq(vHp*120.)*.4,b=rq(vHp*vec3(11.,9.,11.));diffuseColor.rgb*=.90+.14*a+.10*(b-.5);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,.86,.82),smoothstep(.5,.8,b)*.5*step(1.5,vHp.y));}

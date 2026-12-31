@@ -25,8 +25,8 @@ let GPS=null,RUT=null,rutT=0;function marca(x,z,n){GPS={x,z,n};RUT=null;rutT=0}
 const metaA=()=>ACT&&ACT.dest?ACT.dest:GPS;
 function rutaPaso(t){const g=metaA();if(!g){RUT=null;return}const d=Math.hypot(g.x-yo.x,g.z-yo.z);if(g===GPS&&d<12){GPS=null;RUT=null;return}if(t>rutT){rutT=t+(yo.au?2200:3500);const a=calleC(yo.x,yo.z,120),b=calleC(g.x,g.z,150);let r=null;if(a&&b)r=camino(a,b,3400);RUT=r?[[yo.x,yo.z],...r,[g.x,g.z]]:[[yo.x,yo.z],[g.x,g.z]];rutL=0;for(let i=1;i<RUT.length;i++)rutL+=Math.hypot(RUT[i][0]-RUT[i-1][0],RUT[i][1]-RUT[i-1][1])}
  // flechas en el suelo
- if(RUT&&!yo.m&&!vuela){let s=0,k=yo.au?14:7,n=0,q=t/900%1*8;for(let i=1;i<RUT.length&&n<9;i++){const A=RUT[i-1],B=RUT[i],l=Math.hypot(B[0]-A[0],B[1]-A[1]);while(k+q<=s+l&&n<9){const f=(k+q-s)/l,x=A[0]+(B[0]-A[0])*f,z=A[1]+(B[1]-A[1])*f;mco(x,H(x,z)+.22+(yo.au?yo.au.y*.0:0),z,Math.atan2(B[0]-A[0],B[1]-A[1]));pz('c',.32,.05,1.5,.42,0,0,'#23e0d0',0,-.75);pz('c',.32,.05,1.5,-.42,0,0,'#23e0d0',0,.75);k+=8;n++}s+=l}}
- faro(g.x,g.z,t,ACT&&ACT.dest?'#ffc52e':'#23e0d0')}
+ if(RUT&&!yo.m&&!vuela){let s=0,k=yo.au?14:7,n=0,q=t/900%1*8;for(let i=1;i<RUT.length&&n<9;i++){const A=RUT[i-1],B=RUT[i],l=Math.hypot(B[0]-A[0],B[1]-A[1]);while(k+q<=s+l&&n<9){const f=(k+q-s)/l,x=A[0]+(B[0]-A[0])*f,z=A[1]+(B[1]-A[1])*f;mco(x,H(x,z)+.22+(yo.au?yo.au.y*.0:0),z,Math.atan2(B[0]-A[0],B[1]-A[1]));pz('c',.32,.05,1.5,.42,0,0,window.MARCA&&g===GPS?MARCA.col():'#23e0d0',0,-.75);pz('c',.32,.05,1.5,-.42,0,0,window.MARCA&&g===GPS?MARCA.col():'#23e0d0',0,.75);k+=8;n++}s+=l}}
+ faro(g.x,g.z,t,ACT&&ACT.dest?'#ffc52e':window.MARCA?MARCA.col():'#23e0d0')}
 let rutL=0;function faro(x,z,t,c){const d=Math.hypot(x-yo.x,z-yo.z);if(d>420)return;mco(x,H(x,z),z,t/900);const s=1+Math.sin(t/260)*.08;pz('l',1.6*s,26,1.6*s,0,13,0,c,Math.PI);if(d<70){pz('r',5*s,.08,5*s,0,.22,0,c)}}
 /* ---- una actividad a la vez ---- */
 let ACT=null;const PEGAS={};

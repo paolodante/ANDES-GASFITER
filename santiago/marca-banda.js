@@ -1,0 +1,14 @@
+// La marca del mapa se comparte: lo que marca uno le sale a toda la banda y a los que van en el mismo auto, con el color de la banda.
+// Y el auto aguanta más, sobre todo con los pacos encima.
+window.MARCA={};{const PU=o=>RED&&RED.JUG&&RED.pres&&RED.pres(o),yoP=()=>RED&&RED.yoP?RED.yoP():'',JS=()=>RED&&RED.JUG?[...RED.JUG.values()].filter(j=>j.q&&j.pe&&j.mo!==9):[],esH=s=>String(s||'Tu compa').replace(/[<>&"]/g,'').slice(0,18),junto=j=>{const c=yo.mic&&yo.mic.cop;return c===j||!!(j.cp&&j.cp===yoP())||!!(c&&j.cp&&c.pe===j.cp)},mate=MARCA.mate=j=>junto(j)||!!(ES.banda&&j.q.bn&&j.q.bn.id===ES.banda.id);
+const COLOR=/^#[0-9a-f]{3,8}$/i;MARCA.col=()=>{const c=GPS&&GPS.c||ES.banda&&ES.banda.c;return COLOR.test(c||'')?c:'#23e0d0'};
+let ul=null,n=0,pub=0;const M=MARCA.L=new Map;
+setInterval(()=>{if(!jug||HIS.on||!RED||!RED.JUG)return;const L=JS();
+ if(GPS!==ul){ul=GPS;if(GPS&&!GPS.de&&!L.some(j=>j.nom&&j.nom===GPS.n)){n=Date.now();pub=1;PU({gp:[n,Math.round(GPS.x*10)/10,Math.round(GPS.z*10)/10,String(GPS.n||'').slice(0,40)]})}else if(!GPS&&pub){pub=0;PU({gp:null})}}
+ for(const j of L){const q=j.q.gp;if(!Array.isArray(q)||!q.slice(0,3).every(Number.isFinite)||!mate(j)){M.delete(j.id);if(q===null||q===undefined)j.gpN=j.gpN||1;continue}const c=j.q.bn&&COLOR.test(j.q.bn.c||'')?j.q.bn.c:'#23e0d0';M.set(j.id,{x:q[1],z:q[2],c});if(j.gpN===q[0])continue;j.gpN=q[0];if(q[0]<=n&&GPS)continue;const d=Math.hypot(q[1]-yo.x,q[2]-yo.z);if(d<14)continue;n=q[0];GPS={x:q[1],z:q[2],n:esH(q[3])||'la marca',de:j.id,c};ul=GPS;RUT=null;rutT=0;msj('<small>'+esH(j.nom).toUpperCase()+' MARCÓ UN PUNTO</small>'+(q[3]&&q[3]!=='el punto'?esH(q[3]):'Júntense ahí')+'<small>A '+(d>950?(d/1000).toFixed(1).replace('.',',')+' KM':Math.round(d)+' M')+'</small>',2800);campana(660,880)}
+ for(const id of M.keys())if(!RED.JUG.has(id))M.delete(id)},250);
+const todas=()=>{const L=[...M.values()];if(GPS)L.push({x:GPS.x,z:GPS.z,c:MARCA.col()});return L},pin=(g,x,y,c,r)=>{g.save();g.lineWidth=r*.32;g.strokeStyle='#fff';g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,y,r*.34,0,TAU);g.fill();g.restore()};
+const engan=()=>{if(!RED||!RED.enMapa||RED.gp_)return;RED.gp_=1;const a=RED.enMapa,b=RED.enMini;RED.enMapa=function(g,X,Y){a.call(RED,g,X,Y);for(const m of todas())pin(g,X(m.x),Y(m.z),m.c,9)};RED.enMini=function(m,T_){b.call(RED,m,T_);for(const q of todas()){let[x,y]=T_(q.x,q.z);const d=Math.hypot(x,y);if(d>150){x*=150/d;y*=150/d}pin(m,x,y,q.c,11)}}};engan();setInterval(engan,3000);
+let uA=null,uD=0;{const m=mundoPaso;mundoPaso=function(dt,t){m(dt,t);const A=yo.au;if(A!==uA){uA=A;uD=A?A.da||0:0}if(A&&!A.muerto){const s=(A.da||0)-uD;if(s>0&&s<70)A.da=uD+s*(nivel_>0?.35:.55);uD=A.da||0}
+ // si ando en una pega, la marca de la banda igual se ve
+ if(jug&&!HIS.on&&GPS&&metaA()!==GPS)faro(GPS.x,GPS.z,t,MARCA.col())}}}
