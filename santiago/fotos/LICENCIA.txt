@@ -1,1 +1,3 @@
 Fotos de ambientCG.com, licencia CC0 1.0 (dominio público). Ajustadas de color y tamaño para este juego.
+
+ciudad.webp: Poly Haven, vía github.com/pmndrs/assets, CC0. Fórmulas de los filtros de color: github.com/Dathinel/rodaje-filtros, CC0. fino.jpg: ambientCG, vía github fps-asset-kit, CC0.
