@@ -112,7 +112,7 @@ else if(zl>31.5&&zl<40.5&&tx.a>.13&&tx.a<.27)totalEmissiveRadiance+=tl*no*(zl>38
  if(!mov)s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mt==6.||mt==7.?.55:.90,.07,vid);if(zl>31.5&&zl<38.5)roughnessFactor=.35;').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=.5*vid+(mt==6.||mt==7.?.35:0.)*(1.-vid);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(mt>-.5&&vid<.5&&lej>.01){vec3 fnn=texture(fn,vec3(fu,mt)).xyz*2.-1.;fnn.xy*=(zl>14.5&&zl<18.5?1.:tx.a)*lej*1.15;vec3 a_=abs(nW.y)>.35?normalize(cross(vec3(0.,1.,0.),abs(nW.x)>.9?vec3(0.,0.,1.):vec3(1.,0.,0.))):vec3(tg.x,0.,tg.y),b_=cross(nW,a_);if(b_.y<0.)b_=-b_;normal=normalize(normal+(viewMatrix*vec4(a_*fnn.x+b_*fnn.y,0.)).xyz);}\nif(dcam<60.&&vid<.5)normal=releve(-vViewPosition,normal,(tx.a*.022+dot(tx.rgb,vec3(.33))*.03+fi*.006)*(1.-smoothstep(30.,60.,dcam)));if(vid>.5)normal=normalize(normal+(vec3(az1,az2,az3)-.5)*.035);')}};
 const RUV_=0;
 /* ---- pintura de auto y personas ---- */
-REAL.auto=m=>{m.roughness=.34;m.metalness=.22;m.customProgramCacheKey=()=>'pintura2';m.onBeforeCompile=s=>{
+REAL.auto=m=>{m.roughness=.17;m.metalness=.42;m.envMapIntensity=1.45;m.customProgramCacheKey=()=>'pintura2';m.onBeforeCompile=s=>{
  s.vertexShader='attribute float dan;varying vec3 vLa,vDl;varying float vDa,vCh;\n'+RUV+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 vLa=position;vCh=step(9.5,dan);vDa=min(1.,(dan-vCh*10.)*.16);
 #ifdef USE_INSTANCING
