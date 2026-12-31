@@ -16,7 +16,7 @@ const daH=(o,id,n)=>{const k=o+':'+id,q=DH.get(k)||{o,id,n:0,t:0};q.n+=n;q.t=rel
 DUO.pega=(G,n,cab)=>{if(G.cop_)falta(1.2,'LE DISPARASTE A UN PACO');for(let i=0;i<4;i++)pt(G.x,G.Y-H(G.x,G.z)+1.2,G.z,az()*1.5,.6+Math.random()*1.4,az()*1.5,.35,.07,lin('#6a0f12'));G.mio=reloj;G.cab=cab?1:0;daH(G.due,G.gid,n);TIRO.hit(0,cab?1:0);return 0};
 DUO.auto=(A,n)=>daH(A.due,'a'+A.gid,n);
 /* ---- lo que muestro: mis enemigos y mis patrullas cerca de algún compa ---- */
-let nG=0,nTI=null;const tis=()=>nTI||(nTI=HUM.TI?Object.keys(HUM.TI):[]),WK=['pis','esc','sub','rif','fra','coh'],hx=c=>c&&c.getHexString?c.getHexString():'888888';let vist=new Map;
+let nG=0,nTI=null;const tis=()=>nTI||(nTI=HUM.TI?Object.keys(HUM.TI):[]),WK=['pis','esc','sub','rif','fra','coh','rev','ak'],hx=c=>c&&c.getHexString?c.getHexString():'888888';let vist=new Map;
 const muestro=()=>{const L=JS().filter(j=>j.q&&j.mo!==9);if(!L.length||HIS.on)return null;const ce=o=>{let m=1e9;for(const j of L)m=Math.min(m,dJ(j,o));return m},E=[],nv=new Map;
  for(const G of GEN){if(G.np==='rem'||G.np==='jugador'||G.tr)continue;const malo=G.cop||G.np==='flaite'&&G.es!=='ronda'&&G.es!=='huye';if(malo&&!G.ci){const d=ce(G);if(d<140){G.gid=G.gid||++nG;E.push([d,G])}}else if(G.gid&&G.ci&&G.ci<2.2)E.push([0,G])}
  E.sort((a,b)=>a[0]-b[0]);const T_=tis(),en=E.slice(0,12).map(([,G])=>{nv.set(G.gid,G);const w=WK.indexOf(G.wea),b=G.nb&&G.ns?G.nb:null;return[G.gid,Math.round(G.x*10),Math.round(G.z*10),Math.round((G.Y-H(G.x,G.z))*10),Math.round(G.r*100)%628,(G.an?1:0)|(G.po?2:0)|(G.ci?4:0)|(G.cop?8:0)|(G.ban?16:0),w,(G.ns||0)%50,b?Math.round(b[0]*10):0,b?Math.round((b[1]-H(b[0],b[2]))*10):0,b?Math.round(b[2]*10):0,G.md===undefined?-1:G.md,Math.round((G.al||1)*100),(G.k||[]).slice(0,5).map(hx).join('')]});
