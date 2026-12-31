@@ -46,6 +46,8 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  mide(Y,yo.x,yo.z,yo.rot,dt);const o=OY,s=t/1000,ag=yo.agS&&!(yo.rod>0)?yo.agS:0;let st='pie',fd=.18;
  if(cr){st='crea';lee(o,'idle',s/ANI_C.idle.d);Y.wl=0}
  else if(cai){st='cai';fd=.15;if(!cA)cA=s;lee(o,'muere',Math.min(1,(s-cA)*1.5/ANI_C.muere.d),0)}
+ else if(yo.tre){st='tre';fd=.12;lee(o,'trepa',yo.tre.t/yo.tre.d,0)}
+ else if(yo.rod>0&&yo.des){st='des';fd=.12;lee(o,'desl',s/ANI_C.desl.d)}
  else if(yo.rod>0){st='rod';fd=.09;const u=1-yo.rod/yo.rodT;lee(o,'rol',.06+u*.74,0)}
  else{cA=0;aT=yo.suelo||yo.m||yo.tren?0:aT+dt;if(aT>.09){st='aire';fd=.16;lee(o,'jL',s/ANI_C.jL.d);const k=lim(-(yo.vy||0)/14,0,1);if(k>.02){eul(.25*k,0,0);saca_(o,1,qA).premultiply(qB);mete(o,1,qA)}}else{if(Y.st==='aire'&&ca>.3)laT=.42;
   lee(o,'idle',s/ANI_C.idle.d);if(ag>.01)mz(o,lee(X2,'agI',s/ANI_C.agI.d),ag);if(Y.wl>.01){paso(X2,Y,dt,Y.vs,ag);tuerce(X2,Y.di);mz(o,X2,suv(Y.wl))}
@@ -69,7 +71,7 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  pon(Y,o,st,dt,fd);
  // se inclina al doblar y al partir
  if(!cr){let g=Math.atan2(Math.sin(yo.rot-rP),Math.cos(yo.rot-rP))/dt;rP=yo.rot;gir_+=(lim(g,-6,6)-gir_)*Math.min(1,dt*7);const k=libre&&!ag?1:0;yo.g.rotation.z=-lim(gir_*Y.vs*.0065,-.2,.2)*k;Y.ac=(Y.ac||0)+((Y.vs-(Y.v0||0))/dt-(Y.ac||0))*Math.min(1,dt*6);Y.v0=Y.vs;yo.g.rotation.x=lim((Y.ac||0)*.009,-.12,.14)*k}
- for(let h=0;h<NH;h++)B[h].quaternion.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]);B[0].position.set(o[52],HUE[0][1]+o[53],o[54]*(st==='rod'||cai?1:.5));Y.mio=1;
+ for(let h=0;h<NH;h++)B[h].quaternion.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]);B[0].position.set(o[52],HUE[0][1]+o[53],o[54]*(st==='rod'||st==='des'||st==='tre'||cai?1:.5));Y.mio=1;
  // el cañón apunta donde apuntas tú, no donde queda el antebrazo
  const W=B[8].children.find(q=>q.isGroup);if(W){QW.setFromEuler(eA.set(Math.PI/2,0,0,'XYZ'));if(libre&&Y.pw>.01&&armado){total(o,8,qC).invert();qC.multiply(eul(vis.inc-(Y.kc||0)*.12,0,0));QW.slerp(qC,suv(Y.pw))}W.quaternion.copy(QW)}
 }}const nue_=nue();MOVI.Y=Y;
