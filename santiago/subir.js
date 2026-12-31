@@ -8,7 +8,7 @@ const hoja=(A,f)=>{if(f<.02)return;const w=(TACTO.RU[A.m]||{}).hw||.9,al=/furg|a
  // da la vuelta por fuera si está al otro lado
  const lx=(yo.x-A.x)*A.dz-(yo.z-A.z)*A.dx,q=lx<w*.6?base(A,lx<0?0:w+.5,lx<0?2.9:2.2):null;S={e:1,b,A,f,ab,x0:yo.x,z0:yo.z,r0:yo.rot,p,q:q&&lx<0?q:null,t:0,t1:Math.min(.75,.10+(q&&lx<0?Math.hypot(q[0]-yo.x,q[1]-yo.z)+Math.hypot(q[0]-p[0],q[1]-p[1]):d)/7.2),T:ab?.36:nivel_>0?.62:.82};yo.v=0;if(b[0]==='t'){b[1].v=0}else if(A.vx!==undefined){A.vx*=.3;A.vz*=.3}}}
 {const e=teclaE;teclaE=function(){if(S)return true;const A=yo.au,v=A?Math.hypot(A.vx,A.vz):9,r=e();if(A&&!yo.au&&v<5&&!VEH.ESH(A)&&!yo.rod){const lx=(yo.x-A.x)*A.dz-(yo.z-A.z)*A.dx;S={e:-1,A,ab:sin_(A.m),x1:yo.x,z1:yo.z,s:Math.sign(lx)||1,t:0,T:sin_(A.m)?.3:.62};yo.rot=Math.atan2(A.dx,A.dz)}return r};const tx=textoE;textoE=function(){return S?'':tx()}}
-const fin=()=>{const s=S;S=null;yo.pz=null;yo.sinV=0;return s};
+window.SUBE_=()=>!!S;const fin=()=>{const s=S;S=null;yo.pz=null;yo.sinV=0;return s};
 {const m=mover;mover=function(dt){if(!S)return m(dt);const s=S,A=s.A;s.t+=dt;yo.v=0;yo.vy=0;yo.suelo=true;
  if(ES.v<=0||TIRO.cai()||vuela||yo.au||s.t>4){fin();return m(dt)}const ca=Math.atan2(A.dx,A.dz);
  if(s.e>0){if(s.b[0]==='t')s.b[1].v=0;if(s.b[0]!=='e'&&!LIB.includes(A)&&!AUT.includes(A)){fin();return}

@@ -55,7 +55,7 @@ class Mol{constructor(s=1e9){this.c={};this.s=s}
  caja(w,h,d,x,y,z,c,ry=0){this.tri(new T.BoxGeometry(w,h,d),new T.Matrix4().makeRotationY(ry).setPosition(x,y,z),lin(c))}
  cil(a,b,h,s,x,y,z,c){this.tri(new T.CylinderGeometry(a,b,h,s),new T.Matrix4().setPosition(x,y,z),lin(c))}
  barra(x,z,X,Z,y,c){const k=lin(c),l=Math.hypot(X-x,Z-z)||1,nx=(Z-z)/l*.03,nz=-(X-x)/l*.03;this.quad([x+nx,y-.03,z+nz],[X+nx,y-.03,Z+nz],[X+nx,y+.03,Z+nz],[x+nx,y+.03,z+nz],[nx*30,.4,nz*30],U0,k);this.quad([X-nx,y-.03,Z-nz],[x-nx,y-.03,z-nz],[x-nx,y+.03,z-nz],[X-nx,y+.03,Z-nz],[-nx*30,.4,-nz*30],U0,k)}
- pon(mat,som=true,S=0){for(const k in this.c){const m=this.c[k];if(!m.p.length)continue;const G=geo(m.p.v(),m.n.v(),m.c.v(),mat.map||mat.emissiveMap?m.u.v():0);m.p=m.n=m.c=m.u=0;const o=new T.Mesh(G,mat);o.castShadow=som;o.receiveShadow=true;if(S&&S.g){S.g.add(o);S.geo.push(G)}else{esc.add(o);TESELAS.push([o,m.x,m.z])}}}}
+ pon(mat,som=true,S=0){for(const k in this.c){const m=this.c[k];if(!m.p.length)continue;const G=geo(m.p.v(),m.n.v(),m.c.v(),mat.map||mat.emissiveMap?m.u.v():0);m.p=m.n=m.c=m.u=0;const o=m.o=new T.Mesh(G,mat);o.castShadow=som;o.receiveShadow=true;if(S&&S.g){S.g.add(o);S.geo.push(G)}else{esc.add(o);TESELAS.push([o,m.x,m.z])}}}}
 /* ---- bajo y sobre nivel ---- */
 const SEGS={},celda=(x,z)=>Math.floor(x/30)+','+Math.floor(z/30);
 const NIVEL={hechas:new Set,todas:new Map};{const NADA={quad(){},caja(){},cil(){},barra(){},tri(){},pon(){}},LN=1000,enN=(x,z)=>Math.floor(x/LN)+','+Math.floor(z/LN),HM=new Map;const arma_=(lista,zona)=>{const MO=()=>zona?new Mol(500):NADA,ca=MO(),mu=MO(),li=MO(),fe=MO(),lu=MO(),B=lin('#e9e7df'),am=lin('#ffe2ae'),gr=lin('#fff'),os=lin('#8f8b84');
@@ -129,7 +129,7 @@ function llega(q){const S=CUA[q];if(S&&S.dc&&S.de){S.it=(function*(){const d=S.d
 function CUADRO(q,d){if(CUA[q]){CUA[q].dc=d;llega(q)}}
 function EDIF(q,d){if(CUA[q]){CUA[q].de=d;llega(q)}}
 function*calleArb(S,q,a){const[i,j]=q.split('_').map(v=>v*LADO),R=azar(i*3+j*17+5),L=[];for(let k=0;k<a.length;k+=3){const x=i+a[k],z=j+a[k+1];if(!despeje(x,z))L.push([x,H(x,z)+.1,z,a[k+2]>2?Math.min(a[k+2],24):5+R()*5])}arboles(S,L,R);yield}
-function arboles(S,A,R){planta(S,A,TRON,MTRO,([x,y,z,h])=>[x,y+h*.28,z,h/7,h*.62,0]);planta(S,A,COPAP||COPA,MHOJ||MVEG,([x,y,z,h])=>[x,y+h*.72,z,h*.42,h*.37,R()*6,pick2(['#6fb03c','#86c043','#5a9e42','#a3c94a','#4f9a55'],R)])}
+function arboles(S,A,R){(S.tro=S.tro||[]).push(...A.map(l=>[l[0],l[2],l[3]]));planta(S,A,TRON,MTRO,([x,y,z,h])=>[x,y+h*.28,z,h/7,h*.62,0]);planta(S,A,COPAP||COPA,MHOJ||MVEG,([x,y,z,h])=>[x,y+h*.72,z,h*.42,h*.37,R()*6,pick2(['#6fb03c','#86c043','#5a9e42','#a3c94a','#4f9a55'],R)])}
 const BLO=new Map;function BLQ(k,o){const b=BLO.get(k);if(!b)return;b.o=o;for(const q of b.w)sirve(b,q);b.w=[];for(const[n,c]of BLO)if(BLO.size>6&&n!==k&&c.o)BLO.delete(n)}
 function sirve(b,q){const f=b.o[q];if(f)for(const g of f)g();else delete CUA[q]}
 function pide(q){CUA[q]={g:new T.Group,geo:[],listo:false};const[i,j]=q.split('_').map(Number),k=Math.floor(i/2)+'_'+Math.floor(j/2);let b=BLO.get(k);if(b){BLO.delete(k);BLO.set(k,b);return b.o?sirve(b,q):b.w.push(q)}BLO.set(k,b={w:[q],o:null});const mal=()=>{BLO.delete(k);setTimeout(()=>{for(const q of b.w)delete CUA[q]},1500)};fetch('datos/b/'+k+'.bin').then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()}).then(t=>{const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);s.remove();if(!b.o)mal()}).catch(mal)}

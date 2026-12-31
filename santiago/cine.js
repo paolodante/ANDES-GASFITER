@@ -42,3 +42,6 @@ let fA=0;{const c=camara;camara=function(dt){if(fA){cam.fov=fA;fA=0;cam.updatePr
 {const b=bajaAuto;bajaAuto=function(c){CINE.on=0;return b(c)}}
 if(MOV){const m=[...document.querySelectorAll('#bot button')].find(e=>e.textContent==='Más');if(m)m.addEventListener('click',()=>setTimeout(()=>{const p=$('mas');if(p.hidden)return;const x=document.createElement('button');x.textContent=yo.au?'Cámara':'Cambiar cámara';x.onclick=()=>{p.hidden=true;BASE.cambia()};p.append(x)},0))}
 CINE.salta=()=>{en=null;ya=1};CINE.toma=k=>{for(let i=0;i<90;i++){ul='';to=nueva(yo.au);if(to.k===k)break}}}
+
+// Teléfonos en modo liviano: el mismo color de cine, metido directo en los materiales (no cuesta nada).
+if(REAL.on&&GB&&ren.toneMapping){T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 color){vec3 q=sqrt(ACESFilmicToneMapping(color));float g=dot(q,vec3(.2126,.7152,.0722));q+=mix(vec3(-.020,.004,.030),vec3(.030,.009,-.024),smoothstep(.08,.80,g))*(1.-abs(g-.5)*.6);q=mix(q,q*q*(3.-2.*q),.24);q=max(mix(vec3(dot(q,vec3(.2126,.7152,.0722))),q,1.13),0.);return q*q;}`);ren.toneMapping=T.CustomToneMapping}
