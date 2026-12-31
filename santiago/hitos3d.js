@@ -139,7 +139,7 @@ const REJ={};for(const e of VIAL.ejes){if(e[1].startsWith('motorway')||e[1]==='p
 function cercaCalle(x,z){let b=[1e9,0];const ci=Math.floor(x/60),cj=Math.floor(z/60);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const s of REJ[(ci+i)+','+(cj+j)]||[]){const[a,c,d,e]=s.split(',').map(Number),t=lim(((x-a)*(d-a)+(z-c)*(e-c))/((d-a)**2+(e-c)**2||1),0,1),px=a+(d-a)*t,pz=c+(e-c)*t,l=Math.hypot(x-px,z-pz);if(l<b[0])b=[l,Math.atan2(x-px,z-pz)]}return{a:b[1],d:b[0]}}
 const SITIOS=[];/* nombre, x, z, radio, tipo */
 for(const h of HITOS)if(h.n)SITIOS.push([h.n,h.x,h.z,Math.max(45,Math.min(130,Math.max(h.w,h.d)*.62+22)),'h']);for(const e of METRO.e)if(e[3])SITIOS.push([e[0],e[1],e[2],60,'m',e[3]]);
-const GRUPOS=[];function*armaHitos(){sem=77;for(const h of HITOS){const o=new Obra(h.x,h.z,h.a);try{OBRAS[h.b](o,h);const g=o.fin();if(!['entel','telefonica','costanera','virgen','renca','bandera','sacra','lourdes'].includes(h.b))GRUPOS.push([g,h.x,h.z,2600])}catch(e){console.error(h.b,e)}yield}}
+const GRUPOS=[];function*armaHitos(){sem=77;for(const h of HITOS){const o=new Obra(h.x,h.z,h.a);try{OBRAS[h.b](o,h);const g=o.fin();if(!['entel','telefonica','grantorre','titanium','virgen','renca','bandera','sacra','lourdes'].includes(h.b))GRUPOS.push([g,h.x,h.z,2600])}catch(e){console.error(h.b,e)}yield}}
 const THIT=armaHitos();let finHit=false;
 
 // arbolado del San Cristóbal, que queda fuera de las comunas dibujadas
