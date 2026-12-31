@@ -2,7 +2,7 @@
 // Lo que alguien toca (un auto que se roba, alguien que golpea) pasa a ser suyo y desde ahí lo muestra él.
 window.CIU={sigo:null,on:false};{
 const JS=()=>RED&&RED.JUG?[...RED.JUG.values()].filter(j=>j.pe&&j.q&&j.mo!==9&&j.mo!==3):[],PU=o=>RED&&RED.pres&&RED.pres(o),c6=s=>String(s||'').slice(0,6),yoP=()=>RED&&RED.yoP?RED.yoP():'',dY=j=>Math.hypot(j.x-yo.x,j.z-yo.z);
-const MODS=['tuna','brava','rayo','sedan','city','suv','pick','furg','taxi','cole','paco','moto','ambul','bomba','cuatri','depo','blin','guan','monster','tanque','perro','espectro','centella','hiper','rally','bala','cuna','jeep','buggy','camuflado','camion','expe'],PO_=[PO.pi,PO.ma,PO.di,PO.gr,[-2.9,-2.9]];let NPL=null;const npl=()=>NPL||(NPL=[...new Set([...Object.keys(CE),...Object.keys(TP),'mirón','manos'])].filter(k=>!/^(jugador|rem|noche|flaite)$/.test(k)).sort().concat('flaite'));
+const MODS=['tuna','brava','rayo','sedan','city','suv','pick','furg','taxi','cole','paco','moto','ambul','bomba','cuatri','depo','blin','guan','monster','tanque','perro','espectro','centella','hiper','rally','bala','cuna','jeep','buggy','camuflado','camion','expe','van7','elect','liebre','feriante','interu'],PO_=[PO.pi,PO.ma,PO.di,PO.gr,[-2.9,-2.9]];let NPL=null;const npl=()=>NPL||(NPL=[...new Set([...Object.keys(CE),...Object.keys(TP),'mirón','manos'])].filter(k=>!/^(jugador|rem|noche|flaite)$/.test(k)).sort().concat('flaite'));
 /* ---- la pinta sale de un número, así es la misma en todas las pantallas ---- */
 const conS=(s,f)=>{const r=Math.random;Math.random=azar(s*7+13);try{return f()}finally{Math.random=r}};
 {const v=viste;viste=function(G){if(G.sem===undefined)G.sem=Math.floor(Math.random()*65535);return conS(G.sem,()=>v(G))}}

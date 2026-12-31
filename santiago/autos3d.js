@@ -1,6 +1,6 @@
 // Manejar: tres autos propios, tomar cualquier auto de la calle, choques, y los pacos que persiguen
 const PAR={tuna:{n:'El Tunazo',vm:46,ac:11,g:7,ma:1,k:lin('#e2305c')},brava:{n:'La Brava 4x4',vm:39,ac:9,g:9,ma:1.7,k:lin('#ff9a1f')},rayo:{n:'El Rayo',vm:60,ac:13,g:10.5,ma:1.05,k:lin('#23c4d8')},paco:{n:'Patrulla',vm:44,ac:12,g:10,ma:1.4},furg:{vm:30,ac:6,g:7,ma:1.6},suv:{vm:37,ac:8,g:8,ma:1.4},pick:{vm:36,ac:8,g:7.5,ma:1.5},x:{vm:37,ac:7.8,g:8,ma:1}};
-const NOMA={sedan:'el sedán',city:'el citycar',suv:'la SUV',pick:'la camioneta',furg:'el furgón',taxi:'el taxi',cole:'el colectivo',paco:'la patrulla'},par=A=>PAR[A.m]||PAR.x,VREAL=.70,vmx=A=>par(A).vm*(/^(heli|tanque|blin|guan|micro|bomba)/.test(A.m)?1:VREAL),LIB=OBST,MIOS=[];
+const NOMA={sedan:'el sedán',city:'el citycar',suv:'la SUV',pick:'la camioneta',furg:'el furgón',taxi:'el taxi',cole:'el colectivo',paco:'la patrulla'},par=A=>PAR[A.m]||PAR.x,VREAL=.70,vmx=A=>par(A).vm*(/^(heli|tanque|blin|guan|micro|bomba|interu)/.test(A.m)?1:VREAL),LIB=OBST,MIOS=[];
 const crea=(m,x,z,a,k,o={})=>Object.assign({m,x,z,a,y:.1,vy:0,vx:0,vz:0,wz:0,st:0,k,l:2.4,da:0,ro:0,pi:0,t:0,dx:Math.sin(a),dz:Math.cos(a)},o);
 /* ---- física ---- */
 const pisoA=(x,z,y)=>cortado(x,z)?null:pisoCalle(x,z,y);
