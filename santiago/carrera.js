@@ -99,5 +99,5 @@ const radares=(dt,t)=>{if(fT>0){fT=Math.max(0,fT-dt*3.4);fl.style.opacity=(fT*.5
 {const m=mini;mini=function(){m();const c=Math.cos(vis.yaw),s=Math.sin(vis.yaw),p=(x,z,k,b)=>{let X=(x-yo.x)*1.5,Y=(z-yo.z)*1.5,a=X*c-Y*s,q=X*s+Y*c;const l=Math.hypot(a,q);if(l>150){if(!b)return;a*=150/l;q*=150/l}mg.setTransform(1,0,0,1,170,170);mg.fillStyle=k;mg.beginPath();b?mg.arc(a,q,8,0,TAU):mg.rect(a-5,q-5,10,10);mg.fill()};if(yo.au){for(const r of RA)p(r.x,r.z,'#e8b81c');for(const r of RP)p(r.x,r.z,'#ff7a14');for(const r of DZ)p(r.x,r.z,'#ff2a8a')}if(PQ)p(PQ.x,PQ.z,'#ff2a8a',1);if(ACT&&ACT.carr)for(const B of ACT.R)p(B.x,B.z,'#ff4b3a',1)}}
 /* ---- por cuadro ---- */
 let hecho=0,hT=0;{const m=mundoPaso;mundoPaso=function(dt,t){m(dt,t);nl=nc=0;if(jug&&!sub){try{if(hecho<CARRE.length&&t>hT){hT=t+900;pone_(CARRE[hecho++])}if(ACT&&ACT.dib)ACT.dib(t);radares(dt,t);if(!(ACT&&ACT.carr))derrapes(dt,t);rampas(dt,t);piques(dt,t);if(RED&&RED.JUG)compa(dt,t)}catch(e){PEG.e++;FALLAS.carr=String(e&&e.stack||e).slice(0,160)}}ML.count=nl;MC.count=nc;for(const o of[ML,MC])if(o.count){o.instanceMatrix.needsUpdate=true;o.instanceColor.needsUpdate=true}}}
-CARR.corre=corre_;CARR.piloto=piloto;CARR.lleva=lleva;CARR.pq=()=>PQ;
+CARR.corre=corre_;CARR.arma=arma;CARR.rutaP=rutaP;CARR.NOM=NOM;CARR.piloto=piloto;CARR.lleva=lleva;CARR.pq=()=>PQ;
 }
