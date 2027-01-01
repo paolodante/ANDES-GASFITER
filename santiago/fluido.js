@@ -13,8 +13,8 @@ const SI={test:()=>false},hace=(L,c,l)=>{W.needsUpdate=true;R.needsUpdate=true;o
 const o1=R.render;R.render=function(l,s,c){if(!F.on||s!==esc||sub||!l.includes(sol)||!(W.needsUpdate||W.autoUpdate)||!R.autoUpdate&&!R.needsUpdate)return o1.call(R,l,s,c);
  W.needsUpdate=false;const au=W.autoUpdate,ra=R.autoUpdate;W.autoUpdate=false;o1.call(R,l,s,c);const S=[sol],z=W.mapSize.x;if(SM&&SM.width!==z){SM.dispose();SM=null;sucio=1}if(DM&&DM!==W.map){DM=null;sucio=1}if(W.map&&!DM&&W.map.width===z)DM=W.map;
  const P=sol.position,Q=sol.target.position,k=(P.x-Q.x).toFixed(1)+(P.y-Q.y).toFixed(1)+Q.x.toFixed(2)+Q.y.toFixed(2)+Q.z.toFixed(2)+z;if(k!==kS){kS=k;sucio=1}
- R.autoUpdate=true;const cl=ren.clear;try{if(sucio){sucio=0;T.SINLOTE=1;W.map=SM;try{hace(ES,c,S)}finally{T.SINLOTE=0}SM=W.map;W.map=DM;F.es++}
-  if(!DM){hace([],c,S);DM=W.map}ren.clear=()=>{if(!copia())cl.call(ren)};hace(DY,c,S);F.di++}finally{ren.clear=cl;R.autoUpdate=ra;W.autoUpdate=au;R.needsUpdate=false;W.needsUpdate=false}};
+ R.autoUpdate=true;const cl=ren.clear;const vive=o=>o.parent===esc;try{if(sucio){sucio=0;T.SINLOTE=1;W.map=SM;try{hace(ES.filter(vive),c,S)}finally{T.SINLOTE=0}SM=W.map;W.map=DM;F.es++}
+  if(!DM){hace([],c,S);DM=W.map}ren.clear=()=>{if(!copia())cl.call(ren)};hace(DY.filter(vive),c,S);F.di++}finally{ren.clear=cl;R.autoUpdate=ra;W.autoUpdate=au;R.needsUpdate=false;W.needsUpdate=false}};
 {const d=dibuja;let n=0;dibuja=function(){if(F.on&&!sub&&++n%12===0)ordena();if(F.on&&!sub&&nivel<2)W.needsUpdate=true;d()}}
 // se apaga solo si algo falla
 {const r=R.render;R.render=function(l,s,c){if(!F.on)return r.call(R,l,s,c);try{return r.call(R,l,s,c)}catch(e){F.on=0;FALLAS.fluido=String(e.stack||e).slice(0,200);W.map=null;T.SINLOTE=0;W.needsUpdate=true;return r.call(R,l,s,c)}}}
