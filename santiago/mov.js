@@ -39,7 +39,7 @@ const Y=crea_(),OY=nue(),QW=new T.Quaternion,V1=new T.Vector3;let gP=0,aT=0,ca=0
 const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;i++)if(B[i])B[i].rotation.set(0,0,i===7?-.1:i===9?.1:0);B[0].position.set(0,HUE[0][1],0);Y.ok=0};
 {const d=yo.dobla;yo.dobla=function(){const B=yo.hue;if(!B||!B[12]||!MOVI.on)return d();const cr=!!CREA.ui,raro=yo.bai!==undefined||vuela||yo.par||yo.au||yo.mic;if(raro){limpia_();return d()}
  const t=performance.now();let dt=(t-Y.tk)/1000;if(dt>.4){dt=.016}if(dt<.002)dt=.002;Y.tk=t;
- for(let i=0;i<13;i++)B[i].rotation.set([3,5,7,9].includes(i)?B[i].rotation.x:0,0,i===7?-.1:i===9?.1:0);d();const la=TIRO.act(),V=TIRO.ver(),cai=TIRO.cai(),armado=la!=='puno'&&!cr&&!sub&&TIRO.lista&&B[8].children.some(q=>q.isGroup&&q.visible);
+ for(let i=0;i<13;i++)B[i].rotation.set([3,5,7,9].includes(i)?B[i].rotation.x:0,0,i===7?-.1:i===9?.1:0);d();const la=TIRO.act(),V=TIRO.ver(),cai=TIRO.cai(),armado=la!=='puno'&&!cr&&!SB()&&TIRO.lista&&B[8].children.some(q=>q.isGroup&&q.visible);
  // brazos de las armas largas y del celular: se toman de la pose que ya había
  for(const h of BRA){qA.copy(B[h].quaternion);mete(X4,h,qA)}const QL=nue_;for(const h of BRA)for(let c=0;c<4;c++)QL[h*4+c]=X4[h*4+c];
  if(!cr){yo.g.position.set(yo.x,yo.y+(vuela?0:H(yo.x,yo.z)),yo.z);yo.g.rotation.set(0,yo.rot,0)}else{yo.g.rotation.x=0;yo.g.rotation.z=0}
