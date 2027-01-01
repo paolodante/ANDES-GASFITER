@@ -3,3 +3,7 @@
 // La mitad de las cosas no se mueve: si posición, giro y tamaño son los del cuadro anterior, no se vuelve a calcular su lugar.
 {const P=THREE.Object3D.prototype,u=P.updateMatrix,ad=P.add;P.updateMatrix=function(){const p=this.position,q=this.quaternion,s=this.scale,c=this._tr,f=this.parent;if(c&&this.matrixAutoUpdate&&(!f||f.matrixAutoUpdate||!f.parent)&&c[0]===p.x&&c[1]===p.y&&c[2]===p.z&&c[3]===q._x&&c[4]===q._y&&c[5]===q._z&&c[6]===q._w&&c[7]===s.x&&c[8]===s.y&&c[9]===s.z)return;u.call(this);if(c){c[0]=p.x;c[1]=p.y;c[2]=p.z;c[3]=q._x;c[4]=q._y;c[5]=q._z;c[6]=q._w;c[7]=s.x;c[8]=s.y;c[9]=s.z}else this._tr=[p.x,p.y,p.z,q._x,q._y,q._z,q._w,s.x,s.y,s.z]};
 P.add=function(o){if(o&&o._tr)o._tr=null;return ad.apply(this,arguments)};const cp=P.copy;P.copy=function(...a){const r=cp.apply(this,a);this._tr=null;return r};const am=P.applyMatrix4;P.applyMatrix4=function(m){am.call(this,m);this._tr=null}}
+
+// con poca memoria, las fotos se achican antes de subir y la original se suelta
+if(typeof POCA!=='undefined'&&POCA){const A=window.ACHICA=(i,m=512)=>{const w=i.width,h=i.height,k=Math.min(1,m/Math.max(w,h));if(k===1)return i;const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);if(i.src)i.src='';return c};
+const l=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,ok,p,e){const t=l.call(this,u,x=>{x.image=A(x.image);ok&&ok(x)},p,e);return t}}
