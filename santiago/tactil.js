@@ -2,7 +2,7 @@
 const TAC={x:0,y:0,on:false};
 if(MOV){document.body.classList.add('mov');
 /* ---- calidad de partida, más baja que en el computador ---- */
-const liv=!!window.MINI;RCAR=liv?165:GB?215:POCA?300:360;calidad=liv?.26:GB?.42:.75;sol.shadow.mapSize.set(GB?512:POCA?1024:1536,GB?512:POCA?1024:1536);Object.assign(sol.shadow.camera,{left:-62,right:62,top:62,bottom:-62});sol.shadow.camera.updateProjectionMatrix();ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:1.5));if(liv)ren.shadowMap.enabled=false;
+const liv=!!window.MINI;RCAR=liv?165:GB?215:POCA?300:360;calidad=liv?.26:GB?.36:.75;sol.shadow.mapSize.set(GB?512:POCA?1024:1536,GB?512:POCA?1024:1536);Object.assign(sol.shadow.camera,{left:-62,right:62,top:62,bottom:-62});sol.shadow.camera.updateProjectionMatrix();ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:1.5));if(GB)ren.shadowMap.enabled=false;
 const som=n=>{sol.shadow.mapSize.set(n,n);if(sol.shadow.map){sol.shadow.map.dispose();sol.shadow.map=null}};
 cuida=function(ms,t){if(t<5000||ms>140||document.hidden||!jug)return;lenT+=ms;if(++lenN<70)return;const m=lenT/lenN;lenT=lenN=0;if(m<25||nivel>4)return;nivel++;if(nivel===2&&!GB)som(1024);if(nivel===5&&!GB)try{localStorage.setItem('celG',Date.now())}catch{}ren.setPixelRatio(Math.min(devicePixelRatio,liv?1:[1.5,1.25,1.25,1,1,.8][nivel]));if(nivel===2){calidad=Math.min(calidad,.45);RCAR=Math.min(RCAR,240)}if(nivel===3)som(512);if(nivel===4){RCAR=Math.min(RCAR,200);calidad=.3}tam()};
 const tam0=tam;removeEventListener('resize',tam0);tam=function(){tam0();cam.fov=innerWidth<innerHeight?74:58;cam.updateProjectionMatrix()};addEventListener('resize',tam);addEventListener('orientationchange',()=>setTimeout(tam,300));tam();

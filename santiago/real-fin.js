@@ -1,6 +1,6 @@
 // Gráficos realistas, segunda parte: sol que se mueve, cielo, cordillera, luces de la calle y suelo mojado.
 if(REAL.on){(()=>{const S=REAL.sol=new T.Vector3(-.5,.6,-.6).normalize(),SU={value:S},LI={value:0},LL={value:0},SM={value:0},NU={value:0},V=(...a)=>new T.Vector3(...a);
-const RUI=`float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float n(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*r(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}`;
+const RUI=`float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float n(vec2 p){float a=.5,s=0.;for(int i=0;i<${GB?2:5};i++){s+=a*r(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}`;
 {const L=T.ShaderLib.lambert;L.fragmentShader=L.fragmentShader.replace('vec3(.010,.012,.050)','vec3(.003,.003,.004)').replace('outgoingLight,1.09)','outgoingLight,.96)')}
 /* ---- cielo ---- */
 const FC=`varying vec3 v;uniform vec3 z,su;uniform float no,at,nu,sm,li,re;${RUI}
