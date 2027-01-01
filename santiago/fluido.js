@@ -16,8 +16,10 @@ const o1=R.render;R.render=function(l,s,c){if(!F.on||s!==esc||sub||!l.includes(s
  R.autoUpdate=true;const cl=ren.clear;const vive=o=>o.parent===esc;try{if(sucio){sucio=0;T.SINLOTE=1;W.map=SM;try{hace(ES.filter(vive),c,S)}finally{T.SINLOTE=0}SM=W.map;W.map=DM;F.es++}
   if(!DM){hace([],c,S);DM=W.map}ren.clear=()=>{if(!copia())cl.call(ren)};hace(DY.filter(vive),c,S);F.di++}finally{ren.clear=cl;R.autoUpdate=ra;W.autoUpdate=au;R.needsUpdate=false;W.needsUpdate=false}};
 {const d=dibuja;let n=0;dibuja=function(){if(F.on&&!sub&&++n%12===0)ordena();if(F.on&&!sub&&nivel<2)W.needsUpdate=true;d()}}
+// una pieza que ya se botó de la tarjeta gráfica deja de hacer sombra; el resto sigue
+F.limpia=c=>{let n=0;const S=[sol],W_=W.autoUpdate,ra=R.autoUpdate,mp=W.map;W.autoUpdate=false;R.autoUpdate=true;const va=q=>{try{hace([q],c,S);return 1}catch(e){return 0}};const E1=new Set(ES);for(const g of new Set([...ES,...DY,...esc.children])){if(g.parent!==esc||g.isLight||g.esLote)continue;T.SINLOTE=E1.has(g)?1:0;if(va(g))continue;if(!g.children.length){g.castShadow=false;n++;continue}g.traverse(q=>{if(q===g||!q.isMesh||!q.castShadow||!q.visible)return;if(!va(q)){q.castShadow=false;n++}})}T.SINLOTE=0;W.autoUpdate=W_;R.autoUpdate=ra;sucio=1;SM=DM=null;return n};
 // se apaga solo si algo falla
-{const r=R.render;R.render=function(l,s,c){if(!F.on)return r.call(R,l,s,c);try{return r.call(R,l,s,c)}catch(e){F.on=0;FALLAS.fluido=String(e.stack||e).slice(0,200);W.map=null;T.SINLOTE=0;W.needsUpdate=true;return r.call(R,l,s,c)}}}
+{const r=R.render;R.render=function(l,s,c){if(!F.on)return r.call(R,l,s,c);try{return r.call(R,l,s,c)}catch(e){T.SINLOTE=0;F.fa=(F.fa||0)+1;const n=F.fa<12?F.limpia(c):0;if(n){F.sa=(F.sa||0)+n;W.map=null;W.needsUpdate=true;return}F.on=0;FALLAS.fluido=String(e.stack||e).slice(0,200);W.map=null;W.needsUpdate=true;return r.call(R,l,s,c)}}}
 F.ver=()=>[ES.length,DY.length,F.es,F.di,DY.map(o=>o.type+(o.isInstancedMesh?'I'+o.count:'')+(o.material&&o.material.customProgramCacheKey?':'+String(o.material.customProgramCacheKey()).slice(0,8):'')).slice(0,40).join()]}
 
 // en lo que no brilla (murallas, pavimento) el reflejo del ambiente es casi igual a su luz pareja: se usa esa y se ahorran 8 lecturas por punto

@@ -15,6 +15,6 @@ const viento=v=>{try{const S=sonido();if(!S.c)return;if(!vi){vi=S.c.createBuffer
 {const c=camara;let v0=0;camara=function(dt){c(dt);const A=yo.au;if(!A||!jug||mapaAb||GR.test(A.m)){if(vg)viento(0);v0=0;return}const v=Math.hypot(A.vx,A.vz),ac=lim((v-v0)/Math.max(dt,.001),-26,16);v0=v;
  // al frenar la cámara se va adelante y baja la nariz; al acelerar se queda atrás
  caF+=(lim(-ac*.022,-.32,.5)-caF)*Math.min(1,dt*5);caB+=(lim(-ac*.0014,-.014,.03)-caB)*Math.min(1,dt*6);cam.position.x+=A.dx*caF;cam.position.z+=A.dz*caF;cam.rotation.x-=caB;
- const k=lim((v-22)/30,0,1)+((A.da||0)>90?.3:0);if(k>0){const t=reloj;cam.position.x+=Math.sin(t/17)*.012*k;cam.position.y+=Math.sin(t/13)*.016*k;cam.rotation.z+=Math.sin(t/41)*.0026*k}
+ const k=lim((v-22)/30,0,1)+((A.da||0)>90?.3*lim(v/9-.3,0,1):0);if(k>0){const t=reloj;cam.position.x+=Math.sin(t/17)*.012*k;cam.position.y+=Math.sin(t/13)*.016*k;cam.rotation.z+=Math.sin(t/41)*.0026*k}
  // en el derrape se ladea para mostrar hacia dónde va el auto
  const l=lim((A.lat||0)/14,-1,1)*(A.der||0);cam.rotation.z+=(M.la=(M.la||0)+(l*.055-(M.la||0))*Math.min(1,dt*4));viento(v)}}}
