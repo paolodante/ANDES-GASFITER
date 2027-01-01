@@ -1,6 +1,6 @@
 // La marca del mapa se comparte: lo que marca uno le sale a toda la banda y a los que van en el mismo auto, con el color de la banda.
 // Y el auto aguanta más, sobre todo con los pacos encima.
-window.MARCA={};{const PU=o=>RED&&RED.JUG&&RED.pres&&RED.pres(o),yoP=()=>RED&&RED.yoP?RED.yoP():'',JS=()=>RED&&RED.JUG?[...RED.JUG.values()].filter(j=>j.q&&j.pe&&j.mo!==9):[],esH=s=>String(s||'Tu compa').replace(/[<>&"]/g,'').slice(0,18),junto=j=>{const c=yo.mic&&yo.mic.cop;return c===j||!!(j.cp&&j.cp===yoP())||!!(c&&j.cp&&c.pe===j.cp)},mate=MARCA.mate=j=>junto(j)||!!(ES.banda&&j.q.bn&&j.q.bn.id===ES.banda.id);
+window.MARCA={};{const PU=o=>RED&&RED.JUG&&RED.pres&&RED.pres(o),yoP=()=>RED&&RED.yoP?RED.yoP():'',JS=()=>RED&&RED.JUG?[...RED.JUG.values()].filter(j=>j.q&&j.pe&&j.mo!==9):[],esH=s=>String(s||'Tu compa').replace(/[<>&"]/g,'').slice(0,18),junto=j=>{const c=yo.mic&&yo.mic.cop;return c===j||!!(j.cp&&j.cp===yoP())||!!(c&&j.cp&&c.pe===j.cp)},mate=MARCA.mate=j=>junto(j)||!!(window.UNIR&&UNIR.soc(j))||!!(ES.banda&&j.q.bn&&j.q.bn.id===ES.banda.id);
 const COLOR=/^#[0-9a-f]{3,8}$/i;MARCA.col=()=>{const c=GPS&&GPS.c||ES.banda&&ES.banda.c;return COLOR.test(c||'')?c:'#23e0d0'};
 let ul=null,n=0,pub=0;const M=MARCA.L=new Map;
 setInterval(()=>{if(!jug||HIS.on||!RED||!RED.JUG)return;const L=JS();

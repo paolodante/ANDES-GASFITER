@@ -2,7 +2,7 @@
 // Cada enemigo lo mueve el aparato que lo creó; los demás lo ven, le disparan y le avisan el daño. El daño viaja como total acumulado, así no se pierde nada.
 window.DUO={riv:0};{
 const JS=()=>RED&&RED.JUG?[...RED.JUG.values()]:[],PU=o=>RED&&RED.pres&&RED.pres(o),yoP=()=>RED&&RED.yoP?RED.yoP():'',c6=s=>String(s||'').slice(0,6),num=(v,a,b)=>Number.isFinite(+v)?lim(+v,a,b):a;
-const banda=j=>!!(ES.banda&&j&&j.q&&j.q.bn&&j.q.bn.id===ES.banda.id),chofer=()=>yo.mic&&yo.mic.cop||null,mate=j=>j===chofer()||!!(j.cp&&j.cp===yoP())||banda(j),dJ=(j,G)=>Math.hypot(j.x-G.x,j.z-G.z);
+const banda=j=>!!(ES.banda&&j&&j.q&&j.q.bn&&j.q.bn.id===ES.banda.id),chofer=()=>yo.mic&&yo.mic.cop||null,mate=j=>j===chofer()||!!(window.UNIR&&UNIR.soc(j))||!!(j.cp&&j.cp===yoP())||banda(j),dJ=(j,G)=>Math.hypot(j.x-G.x,j.z-G.z);
 const vivoJ=j=>j.q&&!j.q.cai&&!j.q.nd&&j.mo!==9&&j.mo!==3&&!(j.mo===2&&j.cp===yoP());
 /* ---- a quién le dispara cada enemigo mío ---- */
 const OB=new Map,hostil=new Map;
