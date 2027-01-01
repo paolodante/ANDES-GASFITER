@@ -1,6 +1,6 @@
 // Manejo más rico: el derrape se sostiene, no se va en trompo y te devuelve nitro; frenada que se siente, viento y vibración a fondo.
 window.MAN2={};{const M=MAN2,an=a=>Math.atan2(Math.sin(a),Math.cos(a)),GR=/heli|avion|tanque/;let de=0,dT=0,pu=0,caF=0,caB=0,vi=null,vg=null,giU=0;
-{const f=fisica;fisica=function(A,gas,st,hb,dt){if(A!==yo.au||GR.test(A.m)||A.m==='moto')return f(A,gas,st,hb,dt);const v0=Math.hypot(A.vx,A.vz),av=A.vx*Math.sin(A.a)+A.vz*Math.cos(A.a),sl=v0>5?an(Math.atan2(A.vx,A.vz)-A.a):0;
+{const f=fisica;fisica=function(A,gas,st,hb,dt){if(A!==yo.au||GR.test(A.m)||MOTO[A.m])return f(A,gas,st,hb,dt);const v0=Math.hypot(A.vx,A.vz),av=A.vx*Math.sin(A.a)+A.vz*Math.cos(A.a),sl=v0>5?an(Math.atan2(A.vx,A.vz)-A.a):0;
  // medio giro: freno de mano con el volante a fondo a velocidad media
  if(hb&&Math.abs(st)>.6&&v0>7&&v0<19&&av>0&&!A.gU){A.gU=.55;A.wz-=Math.sign(st)*1.9}if(A.gU>0)A.gU-=dt;else A.gU=0;
  // ayuda: si la cola se pasa de unos 50 grados, el volante se abre solo para que no termines en trompo

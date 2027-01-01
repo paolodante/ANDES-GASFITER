@@ -28,7 +28,7 @@ const neon=()=>{let n=0;const k=.10+.95*nocheA,mete=(A,c)=>{if(n>=NN||!c||Math.h
  for(const A of AUT)if(A.neo)mete(A,A.neo);for(const A of LIB)mete(A,A.neo||(A.mio&&!A.ga&&ES.mej&&ES.mej[A.m]&&ES.mej[A.m].neo));if(RED&&RED.JUG)for(const j of RED.JUG.values())if(j.A&&j.q&&typeof j.q.ne==='string'&&VOL.COL.includes(j.q.ne))mete(j.A,j.q.ne);MNE.count=n;if(n){MNE.instanceMatrix.needsUpdate=true;MNE.instanceColor.needsUpdate=true}};
 let neS='';
 /* ---- todo por cuadro; el campo de la cámara se abre con el nitro ---- */
-let fk=0;{const a=autosPaso;autosPaso=function(dt,t){const A=yo.au;if(fk){if(A)cam.fov-=fk;else fk=0}const ok=A&&jug&&!mapaAb&&!GR.test(A.m);P.on=0;if(ok){if(!PES.test(A.m)&&A.m!=='moto')peso(A,dt);rebufo(A,dt)}a(dt,t);const ni=ok&&BASE.nitro&&BASE.nitro();if(ok)cambios(A,dt);if(jug&&!mapaAb){goma(dt);humo(dt);neon()}
+let fk=0;{const a=autosPaso;autosPaso=function(dt,t){const A=yo.au;if(fk){if(A)cam.fov-=fk;else fk=0}const ok=A&&jug&&!mapaAb&&!GR.test(A.m);P.on=0;if(ok){if(!PES.test(A.m)&&!MOTO[A.m])peso(A,dt);rebufo(A,dt)}a(dt,t);const ni=ok&&BASE.nitro&&BASE.nitro();if(ok)cambios(A,dt);if(jug&&!mapaAb){goma(dt);humo(dt);neon()}
  const f0=fk;fk+=((ni?11:0)+re*2.5-fk)*Math.min(1,dt*(ni?5:2.6));if(!A||fk<.02)fk=0;if(fk||f0){cam.fov+=fk;cam.updateProjectionMatrix()}if(ni&&ok&&Math.random()<dt*60)llama(A,1);if(!ch.hidden&&reloj>chT)ch.hidden=true;
  if(A&&A.pic>0){A.pic-=dt}const c=A&&(A.neo||A.mio&&!A.ga&&ES.mej&&ES.mej[A.m]&&ES.mej[A.m].neo)||'';if(c!==neS){neS=c;PU({ne:c||null})}}}
 }
