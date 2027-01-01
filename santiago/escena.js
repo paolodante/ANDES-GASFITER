@@ -11,3 +11,6 @@ addEventListener('keydown',v=>{if(!E.on||!jug)return;if(v.code==='Escape'||v.cod
 {const c=camara;camara=function(dt){c(dt);const s=E.on;if(!s||!jug||mapaAb)return;const q=s.L[s.i];if(!q)return;s.t+=Math.min(dt,.05);const u=lim(s.t/q.t,0,1),e=u*u*(3-2*u);q.paso&&q.paso(u,dt);if(E.on!==s)return;if(q.c){const a=v3(q.c,u),b=q.c2?v3(q.c2,u):a,m=v3(q.m,u),n=q.m2?v3(q.m2,u):m;A.set(mez(a[0],b[0],e),mez(a[1],b[1],e),mez(a[2],b[2],e));B.set(mez(m[0],n[0],e),mez(m[1],n[1],e),mez(m[2],n[2],e));const t=reloj/1000;cam.position.copy(A);cam.position.x+=Math.sin(t*.9)*.018;cam.position.y+=Math.sin(t*1.3)*.014;cam.lookAt(B);cam.fov=q.f2?mez(q.f||46,q.f2,e):q.f||46;cam.updateProjectionMatrix()}if(s.t>=q.t){s.i++;abre()}}}
 // planos hechos: alrededor de alguien, y de uno hablando
 E.cara=(G,l=1,d=1.5)=>({c:()=>{const r=G.rot??G.r,y=(G.Y??H(G.x,G.z)+(G.y||0))+1.62;return[G.x+Math.sin(r+l*.55)*d,y+.05,G.z+Math.cos(r+l*.55)*d]},m:()=>[G.x,(G.Y??H(G.x,G.z)+(G.y||0))+1.56,G.z]})}
+
+// de noche los actores se ven: durante la escena el cielo alumbra un poco más
+{const d=dibuja;let k=0;dibuja=function(){const o=ESCENA.on&&!sub&&noche?1:0;k+=(o-k)*(o>k?1:.2);if(k<.02)return d();const a=cieloL.intensity;cieloL.intensity=a*(1+1.7*k)+.12*k;d();cieloL.intensity=a}}
