@@ -12,4 +12,6 @@ const pide=k=>{if(!C[k])return null;return ES_[k]||(ES_[k]=(async()=>{try{if(TEV
 let tL=0;setInterval(()=>{for(const L of[LIB,AUT,REMA])for(const A of L)if(C[A.m]&&!ES_[A.m])pide(A.m);if(!MOV&&performance.now()>25e3&&performance.now()>tL){const k=Object.keys(C).find(k=>!ES_[k]);if(k){tL=performance.now()+1800;pide(k)}}},500);
 // andan en la calle: más en el barrio alto
 {const n=nuevoAuto;nuevoAuto=function(R,m){const l=AUT.length;n(R,m);const A=AUT[AUT.length-1];if(AUT.length<=l||!/^(sedan|city|suv)$/.test(A.m))return;const al=COMUNA.alta(A.x,A.z),r=Math.random();if(r>(al?.20:.035))return;const L=Object.keys(C).filter(k=>MALLA[k].length&&(al||C[k][7]<13e5));if(!L.length)return;const k=L[Math.floor(Math.random()*L.length)];if(AUT.filter(a=>a.m===k).length>1)return;A.m=k;A.k=Math.random()<.5?lin(C[k][6]):PINT[Math.floor(Math.random()*PINT.length)];A.l=C[k][9][1]+.1}}
-Object.assign(LUJO,{C,pide})}
+// en celular se sueltan los que miraste en el garaje y nadie anda usando
+const suelta=k=>{const M=MALLA[k];if(!C[k]||!ES_[k]||!M||!M.length||[LIB,AUT,REMA].some(L=>L.some(A=>A.m===k)))return;const f=MODS[k]&&MODS[k][0]&&MODS[k][0].foto_;for(const m of M){esc.remove(m);m.geometry.dispose();if(m.material!==MAUT&&m.material!==MIX)m.material.dispose()}if(f){f.t.dispose();f.m.dispose()}MALLA[k]=[];delete MODS[k];ES_[k]=null};
+Object.assign(LUJO,{C,pide,suelta})}
