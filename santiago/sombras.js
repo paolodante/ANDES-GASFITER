@@ -28,7 +28,7 @@ let uk='',ut=-1e9;const lej=()=>{if(sub||NOC.IN()||!sol.visible)return;const t=p
  pend=[L,G]};let pend=null;
 // se dibuja dentro del cuadro normal, con su propia lista de cosas
 {const R=ren.shadowMap,o0=R.render;R.render=function(l,s,c){if(pend&&s===esc&&l.includes(s2)){const[L,G]=pend;pend=null;const au=R.autoUpdate,nu=R.needsUpdate;for(const g of G){g[1]=g[0].castShadow;g[2]=g[0].layers.mask;g[3]=g[0].visible;g[0].castShadow=true;g[0].layers.mask=1;g[0].visible=true}R.autoUpdate=true;s2.shadow.needsUpdate=true;T.SINLOTE=1;try{o0.call(R,[s2],{visible:true,layers:{test:()=>false},children:L},c)}finally{T.SINLOTE=0;R.autoUpdate=au;R.needsUpdate=nu;s2.shadow.needsUpdate=false;for(const[o,a,m,v]of G){o.castShadow=a;o.layers.mask=m;o.visible=v}window.SOMB=(window.SOMB||0)+1}}return o0.call(R,l,s,c)}}
-{const d=dibuja;let par=0,lx=0,lz=0;dibuja=function(){const q=nivel<4;if(s2.castShadow!==q){s2.castShadow=q;uk=''}if(q)lej();
+{const d=dibuja;let par=0,lx=0,lz=0;dibuja=function(){if(nivel>3&&reloj>3e4)window.SIN2=1;const q=!window.SIN2;if(s2.castShadow!==q){s2.castShadow=q;uk=''}if(q)lej();
  // la sombra de cerca se rehace cuadro por medio, salvo si te mueves de golpe
  par^=1;const w=sol.shadow;w.autoUpdate=false;if(par||!w.map||Math.abs(yo.x-lx)+Math.abs(yo.z-lz)>4)w.needsUpdate=true;if(w.needsUpdate){lx=yo.x;lz=yo.z}d()}}
 /* ---- color de cámara ---- */
