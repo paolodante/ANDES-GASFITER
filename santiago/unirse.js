@@ -17,3 +17,8 @@ addEventListener('keydown',e=>{if(!O||e.code!=='KeyJ'||e.repeat||!jug||/INPUT|TE
  const M=MI.on;if(M&&!M.so&&M.T<12&&!M.soc.length)for(const j of JS()){const q=j.q.mi;if(ok(q)&&q.id===M.id&&q.k<M.k&&cerca(j)){DIJO.set(q.k,1);M.chao=1;termina(false,'Juntándote con '+esH(j.nom),'');MI.re=null;MI.unir(j);return}}
  if(M){const s=new Set(M.soc.map(j=>j.pe));for(const j of M.soc)if(!va.has(j.pe))msj('<small>SE SUMÓ</small>'+esH(j.nom),1800);va=s}else if(va.size)va=new Set;
  const o=mapaAb||M&&M.soc.length?null:ofer();if(!o){if(O)pinta(null);return}pinta(o)}}}
+
+// Adentro de una casa o de un local el piso está bajo tierra: si quedas parado encima de un mueble (al levantarte del sillón, por ejemplo) te corre al lado, en vez de mandarte a la calle de arriba.
+{const m=mover;mover=function(dt){const y0=yo.y,d0=sub;m(dt);const o=window.ATR&&ATR.on;if(!o){if(d0&&sub&&!vuela&&yo.y-y0>3)yo.y=y0;return}if(MI.sent)return;const S=o.S;
+ if(!S.lib(yo.x,yo.z,.3)){let b=null;for(let r=.15;r<5&&!b;r+=.15)for(let i=0;i<20;i++){const a=i*.31416,x=yo.x+Math.cos(a)*r,z=yo.z+Math.sin(a)*r;if(S.lib(x,z,.31)){b=[x,z];break}}if(b){yo.x=b[0];yo.z=b[1]}}
+ const f=S.F-H(yo.x,yo.z);if(yo.y>f+1.7||yo.y<f-.6){yo.y=f;yo.vy=0;yo.suelo=true}}}
