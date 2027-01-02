@@ -6,7 +6,7 @@ const firma=o=>{if(o.isInstancedMesh)return o.instanceMatrix.version*64+o.count;
 const grupos=()=>{const s=new Map;for(const q in CUA)if(CUA[q].g)s.set(CUA[q].g,CUA[q].listo?1:0);for(const g of GRUPOS)if(g[0])s.set(g[0],1);return s};
 const ordena=t=>{const G=grupos();let h=17;ES.length=DY.length=0;for(const o of esc.children){if(!o.visible||o.isLight||o.esLote)continue;const g=G.get(o);if(g!==undefined){ES.push(o);if(g){const L=o.children;for(let i=0;i<L.length;i++){const q=L[i];if(!q.castShadow||!q.visible)continue;h=(h*31+q.id*7+(q.isInstancedMesh?q.count*3+q.instanceMatrix.version*13:1))|0}}continue}
   if(!o.isMesh&&!o.children.length)continue;if(o.isMesh&&!o.children.length&&!o.castShadow)continue;let c=C.get(o);if(!c)C.set(o,c={f:NaN,n:0,e:0,m:0});const f=firma(o);if(f===c.f)c.n++;else{c.f=f;if(c.e){c.e=0;c.m++}c.n=0}
-  if(!c.e&&c.n>4&&c.m<3&&f===f){c.e=1}if(c.e){ES.push(o);h=(h*31+o.id*7+(o.isInstancedMesh?o.count*3+o.instanceMatrix.version*13:1))|0}else DY.push(o)}
+  if(!c.e&&c.n>4+Math.min(c.m,8)*2&&f===f){c.e=1}if(c.e){ES.push(o);h=(h*31+o.id*7+(o.isInstancedMesh?o.count*3+o.instanceMatrix.version*13:1))|0}else DY.push(o)}
  if(h!==hQ){hQ=h;sucio=1}};
 const fb=t=>ren.properties.get(t).__webglFramebuffer,copia=()=>{const a=fb(SM),b=fb(DM);if(!a||!b)return false;gl.bindFramebuffer(gl.READ_FRAMEBUFFER,a);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,b);gl.blitFramebuffer(0,0,SM.width,SM.height,0,0,DM.width,DM.height,gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.FRAMEBUFFER,b);return true};
 const SI={test:()=>false},hace=(L,c,l)=>{W.needsUpdate=true;R.needsUpdate=true;o1.call(R,l,{visible:true,layers:SI,children:L},c)};
