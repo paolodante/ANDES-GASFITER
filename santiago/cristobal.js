@@ -2,7 +2,7 @@
 // Trazados reales de OpenStreetMap (datos/cristobal.js); las formas, mirando fotos.
 window.SC={on:1};{const SC=window.SC,D=CRISTO,[OX,OZ]=D.o,pts=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([OX+a[i]/10,OZ+a[i+1]/10]);return r},PQ=pts(D.pq),R0=azar(4411),lin_=k=>k.r===undefined?lin(k):k,hs=(x,z)=>{const v=Math.sin(x*12.9898+z*78.233)*43758.5453;return v-Math.floor(v)};
 const caja_=P=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of P){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z)}return[a,b,c,d]},den_=(P,x,z)=>{let d=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])d=!d;return d},cen_=P=>{let a=0,x=0,z=0;for(let i=0;i<P.length;i++){const p=P[i],s=P[(i+1)%P.length],c=p[0]*s[1]-s[0]*p[1];a+=c;x+=(p[0]+s[0])*c;z+=(p[1]+s[1])*c}return a?[x/3/a,z/3/a,Math.abs(a/2)]:[P[0][0],P[0][1],0]},PB=caja_(PQ);
-SC.parque=(x,z)=>x>PB[0]&&x<PB[2]&&z>PB[1]&&z<PB[3]&&den_(PQ,x,z);
+SC.PB=PB;SC.parque=(x,z)=>x>PB[0]&&x<PB[2]&&z>PB[1]&&z<PB[3]&&den_(PQ,x,z);
 /* ================= el bosque ================= */
 const bu=atob(D.a),N1_=bu.length/5|0,bl_=typeof LUCIA==='undefined'?'':atob(LUCIA.a),N2_=N1_+(bl_.length/5|0),AR_=typeof ARBX==='undefined'?[]:ARBX,NA=N2_+AR_.length/4,AX=new Float32Array(NA),AZ=new Float32Array(NA),AY=new Float32Array(NA),AH=new Float32Array(NA),AK=new Uint8Array(NA),GR=new Map,GC=25,DE_=new Map;
 // por tipo: [modelo, alto mínimo, cuánto más, ancho/alto]
