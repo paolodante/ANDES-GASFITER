@@ -72,7 +72,7 @@ const PKC={k:'trepa',fd:.16,pose:o=>poseK(o,K)},PKV={k:'pasa',fd:.07,pose:o=>pos
 {const m=mover;mover=function(dt){const sp=!!tec.Space,ap=sp&&!sA;sA=sp;if(!P.on)return m(dt);
  if(K){trepa(dt,ap);if(K){yo.pk=PKC;yo.v=0;yo.vy=0;yo.suelo=true;return}hud.hidden=true;return}
  if(VA){if(!pie()){VA=null;yo.pk=null;manos(null,0);return m(dt)}yo.pk=PKV;pasaV(dt);return}
- if(P.ag<1)P.ag=Math.min(1,P.ag+dt/5);if(!pie()||yo.tre||yo.rod>0&&!yo.des)return m(dt);
+ if(P.ag<1&&!window.CANSA)P.ag=Math.min(1,P.ag+dt/5);if(!pie()||yo.tre||yo.rod>0&&!yo.des)return m(dt);
  const Y=H(yo.x,yo.z)+yo.y,[ix,iy]=ent(),l=Math.hypot(ix,iy);let dx=Math.sin(yo.rot),dz=Math.cos(yo.rot);if(l>.2){const c=Math.cos(vis.yaw),s=Math.sin(vis.yaw);dx=(ix*c-iy*s)/l;dz=(-ix*s-iy*c)/l}
  if(reloj>tP){
   if(yo.suelo&&!yo.aga&&yo.v>3.2&&l>.2&&(ap||yo.v>6.1)){const ob=obst(yo.x,yo.z,dx,dz,ap?1.7:.55+yo.v*.07);if(ob&&ob.h>.4&&(ap||ob.k!=='techo')&&salta(ob,dx,dz,Math.max(yo.v,5))){yo.pk=PKV;return}}
