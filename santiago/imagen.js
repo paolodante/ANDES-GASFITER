@@ -12,7 +12,7 @@ m/=9.;s=sqrt(max(s/9.-m*m,0.));vec2 v=u+o;float l=lz(z);vec3 W=(cw*vec4((v*2.-1.
 float mv=length((p-u)/px);vec3 a=Y(hi(p));if(!(abs(a.x)+abs(a.y)+abs(a.z)<1e3))a=Y(q);vec3 ba=max(s*mix(1.35,.95,min(mv/12.,1.)),vec3(.003)),r=a-m;vec3 t=abs(r/ba);float x=max(t.x,max(t.y,t.z));if(x>1.)a=m+r/x;
 float al=mix(k,.42,min(mv/26.,1.)),yq=dot(q,vec3(.3,.59,.11)),ya=R(a).g;al=mix(al,min(al*1.6,.3),min(abs(yq-ya)*3.,1.));float lh=texture2D(h,p).a;if(!(lh>-9.&&lh<15.))lh=l0;lh=clamp(lh+log2(l/g.w),log2(l)-3.5,log2(lz(zM))-3.5);if(abs(lh-l0)>.6)lh=l0=min(lh,l0);gl_FragColor=vec4(mix(R(a),q,al),mix(lh,l0,max(al,.12)));}`,{c:{value:null},d:P.d,h:{value:null},px:P.px,th:P.th,nf:P.nf,pa:{value:PA},cw:{value:cam.matrixWorld},ob:{value:ob},dO:{value:dO},k:{value:1}});
 I.taa=guar!=='0'&&puede;LUZ3.taaOn=I.taa;
-LUZ3.jit=t=>{if(!LUZ3.taaOn||sub)return 0;ix=(ix+1)%8;return[(hal(ix+1,2)-.5)*2/t.x,(hal(ix+1,3)-.5)*2/t.y]};
+LUZ3.jit=t=>{if(!LUZ3.taaOn||sub)return 0;ix=(ix+1)%(window.TSR&&TSR.on?18:8);return[(hal(ix+1,2)-.5)*2/t.x,(hal(ix+1,3)-.5)*2/t.y]};
 LUZ3.taa=A=>{P.c.value=A.texture;U.ta.value=0;P.zk.value=0;if(!LUZ3.taaOn||sub){bien=0;return}const W=A.width,Y=A.height;for(const t of H_)if(t.width!==W||t.height!==Y){t.setSize(W,Y);bien=0}
  const th=Math.tan(cam.fov*Math.PI/360);P.th.value.set(th*cam.aspect,th);P.nf.value.set(cam.near,cam.far);PN.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
  const sal=cam.position.distanceTo(pC)>6||cam.quaternion.angleTo(qC)>.5||Math.abs(cam.fov-fA)>6;pC.copy(cam.position);qC.copy(cam.quaternion);fA=cam.fov;if(sal)bien=0;
