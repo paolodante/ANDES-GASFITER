@@ -1,6 +1,6 @@
 // La app para el computador: botón que la instala, baja el juego entero al disco y después trae solo lo que cambió. El online sigue igual. Solo versión web.
 window.APP={si:0};if(!MOV&&'serviceWorker'in navigator&&'caches'in window&&!/[?&]video/.test(location.search)){const A=APP,CA='app1',BA='/santiago/',IDX=BA+'__lista',GUA='santiago-app',APPM=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui)').matches&&!document.fullscreenElement||navigator.standalone===true;let inst=null,va=0,ba=0,tot=0,lis=0,mal=0;A.si=1;
-const pinta_=()=>{const e=document.querySelector('#aplin');if(e)e.textContent=A.txt();if(window.INI&&INI.pinta)INI.pinta()};
+const pinta_=()=>{const e=document.querySelector('#aplin');if(e)e.textContent=A.txt();if(window.INI&&INI.refresca)INI.refresca()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;pinta_()});addEventListener('appinstalled',()=>{inst=null;try{localStorage.setItem(GUA,'1')}catch{}pinta_()});
 A.txt=()=>lis?'lista':va&&!tot?'partiendo…':va?Math.floor(100*ba/tot)+'% · '+(ba/1e6|0)+' de '+(tot/1e6|0)+' MB':mal?'se cortó, toca para seguir':'';
 const reg=()=>navigator.serviceWorker.register(BA+'sw.js',{scope:BA}).then(()=>navigator.serviceWorker.ready);
