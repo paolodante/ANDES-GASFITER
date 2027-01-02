@@ -57,7 +57,7 @@ const V=new T.Vector3,Q=new T.Quaternion,U0=new T.Vector3,UQ=new T.Quaternion;le
   if(tec.KeyC){fy=null}else if(cc===2){const q=.0035*k*k;cam.position.y+=S.h*.5+cay*.15+(Math.sin(t*71)+Math.sin(t*47))*q;cam.rotation.z+=S.r*.45;cam.rotation.x-=S.p*.5}
   else{const s=Math.sin(vis.yaw),q=Math.cos(vis.yaw);fy=fy===null||Math.abs(fy-y0)>3?y0:A2(fy,y0,Math.min(1,dt*8));di=A2(di,lim(S.ax*.10,-.9,1.35)+k*1.15,Math.min(1,dt*3.2));la_=A2(la_,lim(v*S.w*.075,-1.05,1.05),Math.min(1,dt*2.6));
    const b=calz(cam.position.x+s*di,cam.position.z+q*di)===6?0:di,p=cam.position;p.x+=s*b;p.z+=q*b;p.y+=fy-y0-.38*k+cay*.5;const z=.013*Math.max(0,(av-24)/40);p.x+=Math.sin(t*63)*z*q;p.y+=Math.sin(t*81+1)*z;p.z-=Math.sin(t*63)*z*s;
-   const m=Math.cos(a_(A,v)),ad=1.6*k+.4;cam.lookAt(A.x+A.dx*ad*m*Math.sign(v||1)-A.dz*0+la_*A.dz,fy+1.45-.12*k+cay*.35,A.z+A.dz*ad*m*Math.sign(v||1)-la_*A.dx);cam.rotation.z+=lim(-S.w*v*.0011,-.022,.022)}}
+   const m=Math.cos(a_(A,v)),ad=1.6*k+.4;TT.sg=A2(TT.sg===undefined?1:TT.sg,v<-1.2?-1:1,Math.min(1,dt*3));cam.lookAt(A.x+A.dx*ad*m*TT.sg-A.dz*0+la_*A.dz,fy+1.45-.12*k+cay*.35,A.z+A.dz*ad*m*TT.sg-la_*A.dx);cam.rotation.z+=lim(-S.w*v*.0011,-.022,.022)}}
  else if(!A&&!yo.mic&&!yo.par&&!yo.tren&&!HIS.d){fy=null;const Y=MOVI.Y,ap=TIRO.ver().ap,fp=cc===3,r=1-ap*.85,v=yo.suelo?yo.v:0;
   // el paso, la respiración y la caída se notan en la cámara
   if(yo.suelo&&!suP&&vyP<-3.2){cv+=lim(vyP*.14,-2.1,-.4)}suP=yo.suelo;vyP=yo.vy||0;for(let q=2,h=dt/2;q--;){cv+=(-cay*130-cv*14)*h;cay+=cv*h}
