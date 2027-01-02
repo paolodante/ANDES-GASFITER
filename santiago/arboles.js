@@ -49,4 +49,4 @@ arboles=function(S,A,R){(S.tro=S.tro||[]).push(...A.map(l=>[l[0],l[2],l[3]]));co
   const u=q<.72?b:q*3.7%1,k=ce?(u<.45?'qui':u<.85?'esp':'cip'):u<.42?'pla':u<.58?'jac':u<.74?'cir':u<.86?'qui':u<.94?'ala':'cip',v=q*17%1<.5?0:1;(G[k+v]=G[k+v]||[]).push([...l,k])}
  for(const c in G){const k=c.slice(0,-1),[t,h]=da(k)[+c.slice(-1)],F_=([x,y,z,al])=>{const q=Math.abs(Math.sin(x*3.3+z*5.1))%1,a=al*(k==='ala'||k==='cip'?1.35:1.12)*(.9+q*.2);return[x,y-.05,z,a*(.92+q*.18),a,q*TAU*3]};if(typeof ARBD==='undefined'||!ARBD[k]){planta(S,G[c],t,MT,F_);planta(S,G[c],h,MH,F_);continue}const P=G[c],n0=S.g.children.length,[tl,hl]=daL(k)[+c.slice(-1)];planta(S,P,tl,MT,F_);planta(S,P,hl,MH,F_);const lo=S.g.children.slice(n0),U=CEL.get(S)||CEL.set(S,{L:[],x:0,z:0,r:0,n:0}).get(S);P.forEach((l,i)=>{const m=new T.Matrix4;lo[0].getMatrixAt(i,m);U.L.push({x:l[0],z:l[2],c,m,lo,i,on:0})})}
  const U=CEL.get(S);if(U){U.x=U.L.reduce((a,l)=>a+l.x/U.L.length,0);U.z=U.L.reduce((a,l)=>a+l.z/U.L.length,0);U.r=Math.max(...U.L.map(l=>Math.hypot(l.x-U.x,l.z-U.z)));lx=1e9}};
-REAL.arb={MH,MT,ESP,CEL,muda(){lT=0;lx=1e9}}})()}
+REAL.arb={MH,MT,ESP,CEL,TH,da,daL,muda(){lT=0;lx=1e9}}})()}
