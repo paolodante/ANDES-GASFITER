@@ -32,6 +32,7 @@ const mide=(M,x,z,r,dt)=>{const dx=x-M.x,dz=z-M.z,d=Math.hypot(dx,dz);M.x=x;M.z=
 const OG=nue(),HB=new Set;let hbT=0;
 MOVI.gente=(G,tp)=>{if(G.bai!==undefined)return null;const t=reloj,M=G.mv_||(G.mv_=crea_());let dt=(t-M.tk)/1000;if(dt>.5||dt<=0){if(dt!==0)M.ok=0;dt=.016}M.tk=t;if(t>hbT){hbT=t+150;HB.clear();for(const h of HAB)HB.add(h.G)}
  mide(M,G.x,G.z,G.r,dt);const o=OG,se=G.sem||Math.round((G.al||1)*9973),fz=t/1000+se%17;let st='pie',fd=.22,dy=0;
+ if(G.pk){G.pk(o);pon(M,o,'pk',dt,.16);M.dy=0;return o}
  if(G.ti>.05){if(M.st!=='muere'&&M.st!=='para'){M.t=!M.ok&&G.ti>1.5?9:.12}const su=G.ti<(M.tp||0)-.0001;if(su||M.st==='para'){st='para';fd=.35;if(M.st!=='para')M.t=0;M.t+=dt*1.5;lee(o,'para',M.t/ANI_C.para.d,0)}else{st='muere';fd=.12;M.t+=dt*1.7;lee(o,'muere',Math.min(1,M.t/ANI_C.muere.d),0)}if(se&2)espejo(o);M.tp=G.ti;dy=G.np==='herido'?-.2:-.03}
  else{M.tp=0;if(M.st==='para'&&M.t<ANI_C.para.d*.8&&!G.an){st='para';M.t+=dt*1.6;lee(o,'para',M.t/ANI_C.para.d,0);if(se&2)espejo(o)}
  else if(G.sen){st='sen';fd=.35;lee(o,HB.has(G)?'sitH':'sit',fz/ANI_C.sit.d);dy=.44}
@@ -58,6 +59,7 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  mide(Y,yo.x,yo.z,yo.rot,dt);const o=OY,s=t/1000,ag=yo.agS&&!(yo.rod>0)?yo.agS:0;let st='pie',fd=.18;
  if(cr){st='crea';lee(o,'idle',s/ANI_C.idle.d);Y.wl=0}
  else if(cai){st='cai';fd=.15;if(!cA)cA=s;lee(o,'muere',Math.min(1,(s-cA)*1.5/ANI_C.muere.d),0)}
+ else if(yo.pk){st='pk'+yo.pk.k;fd=yo.pk.fd||.16;yo.pk.pose(o)}
  else if(yo.pz){st='pz'+yo.pz.k;fd=yo.pz.fd||.14;lee(o,yo.pz.k,yo.pz.p,0)}
  else if(yo.tre){st='tre';fd=.12;lee(o,'trepa',yo.tre.t/yo.tre.d,0)}
  else if(yo.rod>0&&yo.des){st='des';fd=.12;lee(o,'desl',s/ANI_C.desl.d)}
@@ -91,10 +93,10 @@ const limpia_=()=>{const B=yo.hue;if(!B||!Y.mio)return;Y.mio=0;for(let i=0;i<13;
  pon(Y,o,st,dt,fd);
  // se inclina al doblar y al partir
  if(!cr){let g=Math.atan2(Math.sin(yo.rot-rP),Math.cos(yo.rot-rP))/dt;rP=yo.rot;gir_+=(lim(g,-6,6)-gir_)*Math.min(1,dt*7);const k=libre&&!ag?1:0;yo.g.rotation.z=-lim(gir_*Y.vs*.0065,-.2,.2)*k;Y.ac=(Y.ac||0)+((Y.vs-(Y.v0||0))/dt-(Y.ac||0))*Math.min(1,dt*6);Y.v0=Y.vs;yo.g.rotation.x=lim((Y.ac||0)*.009,-.12,.14)*k}
- for(let h=0;h<NH;h++)B[h].quaternion.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]);B[0].position.set(o[52],HUE[0][1]+o[53],o[54]*(st==='rod'||st==='des'||st==='tre'||cai?1:.5));Y.mio=1;
+ for(let h=0;h<NH;h++)B[h].quaternion.set(o[h*4],o[h*4+1],o[h*4+2],o[h*4+3]);B[0].position.set(o[52],HUE[0][1]+o[53],o[54]*(st==='rod'||st==='des'||st==='tre'||cai||yo.pk?1:.5));Y.mio=1;
  // el cañón apunta donde apuntas tú, no donde queda el antebrazo
  const W=B[8].children.find(q=>q.isGroup);if(W){QW.setFromEuler(eA.set(Math.PI/2,0,0,'XYZ'));if(libre&&Y.pw>.01&&armado){total(o,8,qC).invert();qC.multiply(eul(vis.inc-(Y.kc||0)*.12,0,0));QW.slerp(qC,suv(Y.pw))}W.quaternion.copy(QW)}
-}}const nue_=nue();MOVI.Y=Y;
+}}const nue_=nue();MOVI.Y=Y;MOVI.h={lee,mete,eul,nue,mz};
 // la parte de la carrera con las piernas más abiertas
 let za_=null;function ZA(){if(za_!==null)return za_;let m=-9;const t=nue();for(let i=0;i<40;i++){lee(t,'spM',i/40);const d=eA.setFromQuaternion(saca_(t,3,qA),'XYZ').x-eA.setFromQuaternion(saca_(t,5,qA),'XYZ').x;if(d>m){m=d;za_=i/40}}return za_}
 // parándose del suelo o después de una caída fea no sales corriendo al tiro

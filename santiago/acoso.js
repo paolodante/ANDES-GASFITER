@@ -1,0 +1,14 @@
+// Cuando te persiguen: el borde respira verde y rojo como la baliza y la cámara se pone de acción. Más fuerte mientras más cerca y más estrellas.
+window.ACOSO=0;{let on=1;try{if(localStorage.getItem('acoso')==='0')on=0}catch{}
+document.head.insertAdjacentHTML('beforeend','<style>.aco{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:2;will-change:opacity}#acv{background:radial-gradient(ellipse 74% 78% at 50% 50%,#0000 62%,rgba(24,255,110,.30) 86%,rgba(24,255,110,.72) 112%)}#acr{background:radial-gradient(ellipse 74% 78% at 50% 50%,#0000 62%,rgba(255,30,36,.32) 86%,rgba(255,30,36,.78) 112%)}#acg{inset:-64px;background-size:128px 128px;mix-blend-mode:overlay}</style>');
+const D=['acv','acr','acg'].map(i=>{const e=document.createElement('div');e.id=i;e.className='aco';document.body.append(e);return e}),O=[0,0,0],po=(i,v)=>{v=Math.round(v*50)/50;if(v!==O[i]){O[i]=v;D[i].style.opacity=v}};
+{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),I=g.createImageData(128,128);for(let i=0;i<I.data.length;i+=4){const v=Math.random()*255;I.data[i]=I.data[i+1]=I.data[i+2]=v;I.data[i+3]=255}g.putImageData(I,0,0);D[2].style.backgroundImage='url('+c.toDataURL()+')'}
+let m=0,tC=0,ce=0,gT=0;const cerca=()=>{let d=999;for(const L of[LIB,REMA])for(const A of L)if(A.pat&&!A.muerto)d=Math.min(d,Math.hypot(A.x-yo.x,A.z-yo.z));for(const G of GEN)if((G.cop||G.cop_)&&!G.ci)d=Math.min(d,alYo(G));return d};
+{const w=mundoPaso;mundoPaso=function(dt,t){w(dt,t);const si=on&&jug&&!mapaAb&&nivel_>0&&!HIS.d&&ES.v>0;if(t>tC){tC=t+260;ce=si?1-lim((cerca()-12)/95,0,1):0}const q=si?lim(.26+nivel_*.075+ce*.42,0,1):0;m+=(q-m)*Math.min(1,dt*(q>m?2.2:1.1));if(m<.01)m=0;window.ACOSO=m;
+ if(!m){po(0,0);po(1,0);po(2,0);return}
+ // un pulso suave por color, sin destellos bruscos
+ const f=(t%1150)/1150,pu=x=>x<0||x>.5?0:Math.sin(x*TAU)**1.4;po(0,pu(f)*m*.85);po(1,pu(f-.5)*m*.9);po(2,GB?0:m*.085);if(!GB&&t>gT){gT=t+90;D[2].style.backgroundPosition=(Math.random()*128|0)+'px '+(Math.random()*128|0)+'px'}}}
+// cámara en mano, solo en movimiento
+{const c=camara;camara=function(dt){c(dt);if(m<.05||TIRO.ver().ap>.1||CREA.ui)return;const A=yo.au,v=A?Math.hypot(A.vx,A.vz):yo.v||0,k=m*lim((v-2)/10,0,1);if(k<.02)return;const s=reloj/1000;cam.rotateZ((Math.sin(s*3.1)+Math.sin(s*5.3+1)*.6)*.0062*k);cam.rotateX(Math.sin(s*4.1+2)*.0030*k)}}
+{const p=pintaMenu;pintaMenu=function(){p();if(tabM!=='ajustes')return;$('menc').insertAdjacentHTML('beforeend','<div class="fi"><div><b>Luces de persecución</b><p>El borde verde y rojo y la cámara de acción cuando te siguen los pacos</p></div><button data-aco="1" class="'+(on?'':'am')+'">'+(on?'Apagar':'Prender')+'</button></div>')};$('men').addEventListener('click',e=>{if(!e.target.closest('[data-aco]'))return;on=on?0:1;try{localStorage.setItem('acoso',on?'1':'0')}catch{}pintaMenu()})}
+}
