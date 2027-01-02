@@ -1,0 +1,5 @@
+// Solo con ?video: reloj propio para grabar cuadro a cuadro, y pantalla vertical de 1080x1920
+{const R=requestAnimationFrame.bind(window),P=performance.now.bind(performance);let V=0,on=0,Q=[];performance.now=()=>on?V:P();window.requestAnimationFrame=f=>on?(Q.push(f),Q.length):R(t=>on?Q.push(f):f(t));window.__P=P;window.__R=R;
+window.__ya=()=>{V=P();on=1};window.__step=(n,ms=16.7)=>{for(let i=0;i<n;i++){V+=ms;const q=Q;Q=[];for(const f of q)try{f(V)}catch(e){console.error(e)}}};
+for(const[k,v]of[['innerWidth',1080],['innerHeight',1920],['devicePixelRatio',1]])Object.defineProperty(window,k,{get:()=>v,configurable:true});window.VIDEO_=1;try{localStorage.setItem('tsr','1')}catch{}
+addEventListener('load',()=>{const s=u=>new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>alert('No cargó '+u);document.body.append(e)}),t=setInterval(async()=>{const b=document.getElementById('ir');if(!b||b.disabled||typeof ren==='undefined')return;clearInterval(t);await s('video/mp4-muxer.js');await s('video/tomas.js');await s('video/director.js')},300)})}
