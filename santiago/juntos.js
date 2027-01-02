@@ -39,7 +39,7 @@ const lee=(j,t,dt)=>{const q=j.q,u=X.get(j.id)||{G:new Map,A:new Map,h:new Map,m
  // patrullas
  const vA=new Set;for(const e of(Array.isArray(q.ea)?q.ea:[]).slice(0,8)){if(!Array.isArray(e)||e.length<6||!e.every(Number.isFinite))continue;const[id,x_,z_,y_,a_,m]=e,x=x_/10,z=z_/10;if(Math.hypot(x-yo.x,z-yo.z)>400)continue;vA.add(id);let A=u.A.get(id);if(!A){A={m:'paco',l:2.4,k:FIJ.paco,v:0,x,z,y:y_/10,an_:a_/100,dx:0,dz:1,pat:1,re_:1,due:ow,gid:id,vx:0,vz:0,da:0};u.A.set(id,A);REMA.push(A)}A.tx=x;A.tz=z;A.y=y_/10;A.ta=a_/100}
  for(const[id,A]of u.A){if(!vA.has(id)){A.sin=(A.sin||0)+dt;if(A.sin>1.2){saca(REMA,A);u.A.delete(id)}continue}A.sin=0;const X_=A.tx-A.x,Z_=A.tz-A.z,k=Math.hypot(X_,Z_)>25?1:Math.min(1,dt*8),ox=A.x,oz=A.z;A.x+=X_*k;A.z+=Z_*k;A.v=Math.hypot(A.x-ox,A.z-oz)/Math.max(dt,.001);const g=Math.atan2(Math.sin(A.ta-A.an_),Math.cos(A.ta-A.an_));A.an_+=g*Math.min(1,dt*9);A.a=A.an_;A.dx=Math.sin(A.an_);A.dz=Math.cos(A.an_);
-  if(Math.hypot(A.x-yo.x,A.z-yo.z)<150){const f=Math.floor(t/140)%2,s=f?.35:-.35;pt(A.x+A.dz*s,A.y+2.2,A.z-A.dx*s,0,0,0,.07,.22,f?KAZ:KRO,0)}}
+  if(Math.hypot(A.x-yo.x,A.z-yo.z)<150){const f=CHILE.bal(t),s=f===1?.33:-.33;if(f)pt(A.x+A.dz*s,A.y+1.8,A.z-A.dx*s,0,0,0,.05,.26,f===1?KAZ:KRO,0)}}
  // daño que me hacen sus enemigos
  let mio=0;for(const e of Array.isArray(q.da)?q.da.slice(0,20):[])if(Array.isArray(e)&&e[0]===mi)mio=num(e[1],0,1e6);if(u.nu)u.da=mio;else{const n=mio-u.da;if(n>0&&mate(j)&&Math.hypot(j.x-yo.x,j.z-yo.z)<260)dano(Math.min(n,45),'TE BAJARON A BALAZOS');u.da=mio}
  // lo que le pega él a mis enemigos
@@ -47,7 +47,7 @@ const lee=(j,t,dt)=>{const q=j.q,u=X.get(j.id)||{G:new Map,A:new Map,h:new Map,m
  // estrellas: si uno la embarra, buscan a los dos
  const E=Array.isArray(q.es)&&q.es.every(Number.isFinite)?q.es:null;if(E&&E[0]!==u.es){const pr=u.nu;u.es=E[0];if(!pr&&E[1]>nivel_&&mate(j)&&j!==chofer()&&(Math.hypot(j.x-yo.x,j.z-yo.z)<110)&&!HIS.on&&!DUO.riv){const v=Math.min(5,E[1]);imp=1;try{calor=Math.max(calor,v-.001+.01);falta(.0,esc_(j.nom).toUpperCase()+' LA EMBARRÓ')}finally{imp=0}}}
  u.nu=0};
-const KAZ=lin('#3a7aff'),KRO=lin('#ff2a2a');let imp=0,nE=Date.now()%1e6;
+const KAZ=lin('#1aff5a'),KRO=lin('#ff2a2a');let imp=0,nE=Date.now()%1e6;
 {const f=falta;falta=function(n,m){const c=chofer(),a=nivel_;if(c&&!imp){const k=Math.min(5,Math.max(1,Math.ceil(n)+(num(c.q&&c.q.nv_,0,5))));PU({es:[++nE,k]});if(m)msj('<small>'+m+'</small>LOS BUSCAN A LOS DOS',1900);return}f(n,m);if(nivel_>a&&!imp)PU({es:[++nE,nivel_]})}}
 /* ---- por cuadro ---- */
 let nvU=-1,choA=null;const mp=mundoPaso;mundoPaso=function(dt,t){mp(dt,t);if(!RED||!RED.JUG)return;const on=RED.sala&&!HIS.on&&jug;if(!on||false){if(X.size&&!on){for(const u of X.values())suelta(u);X.clear()}return}

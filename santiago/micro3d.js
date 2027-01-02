@@ -4,7 +4,7 @@ RUTA.forEach((r,i)=>{r.i=i;r.nom=r.s.map(()=>null);const n=Math.max(1,Math.round
 const VUELTA=RUTA.map(r=>{const e=r.p[r.p.length-1];let b=r,m=1500;for(const q of RUTA)if(q!==r&&q.r===r.r){const d=Math.hypot(q.p[0][0]-e[0],q.p[0][1]-e[1]);if(d<m){m=d;b=q}}return b});
 // nombre y código de cada parada del recorrido
 function parada(r,k){if(k<0||k>=r.s.length)return null;if(r.nom[k])return r.nom[k];en(r.p,r.d,r.s[k],t4);let b=null,m=45;const cx=Math.floor(t4[0]/100),cz=Math.floor(t4[1]/100);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of REJP[(cx+i)+','+(cz+j)]||[]){const d=Math.hypot(p[0]-t4[0],p[1]-t4[1])+(p[5].split(' ').includes(r.r)?0:18);if(d<m){m=d;b=p}}return r.nom[k]={n:b?b[4]:'Parada '+(k+1),c:b?b[3]:''}}
-function letreros(A){A.g=new T.Group;const L=letMicro(A.ru);for(const[g,x,y,z,ry]of REAL.on?[[0,0,2.55,5.77,0],[1,-1.2,2.53,2.2,-Math.PI/2],[0,0,2.55,-5.77,Math.PI]]:[[0,0,2.86,5.64,0],[1,-1.29,2.93,2.2,-Math.PI/2],[0,0,2.9,-5.68,Math.PI]]){const o=new T.Mesh(GL[g],L);if(REAL.on)o.scale.setScalar(.86);o.position.set(x,y,z);o.rotation.y=ry;A.g.add(o)}esc.add(A.g)}
+function letreros(A){A.g=new T.Group;const L=letMicro(A.ru);for(const[g,x,y,z,ry]of REAL.on?[[0,0,2.55,5.80,0],[1,-1.305,2.53,2.2,-Math.PI/2],[0,0,2.55,-5.80,Math.PI]]:[[0,0,2.86,5.64,0],[1,-1.29,2.93,2.2,-Math.PI/2],[0,0,2.9,-5.68,Math.PI]]){const o=new T.Mesh(GL[g],L);if(REAL.on)o.scale.setScalar(.86);o.position.set(x,y,z);o.rotation.y=ry;A.g.add(o)}esc.add(A.g)}
 const fueraM=A=>{const i=MIC.indexOf(A);if(i>=0)MIC.splice(i,1);A.cerca=false;if(A.g){esc.remove(A.g);A.g=null}};
 const sig=A=>{A.ns=A.ru.s.findIndex(s=>s>A.s+4.5)};
 let floI=0;const espQ={};

@@ -21,5 +21,5 @@ const paso=(dt,t)=>{if(t>nT){nT=t+600;if(L.length<(GB?5:15)*Math.min(1,calidad+.
   if(ME.perro_&&!ME.perro_.ad_){ME.perro_.ad_=1;ME.perro_.layers.enable(1)}
   // los perros que andan con gente o son tuyos, con el mismo modelo
  if(ME.perro_&&typeof PEM!=='undefined'){for(const o of PEM)o.visible=false;for(const G of GEN){if(!G.pe||G.ci||n.perro_>=N+NX||alYo(G)>95)continue;const i=n.perro_++,m=ME.perro_,d=Math.hypot(G.x-(G.fx_??G.x),G.z-(G.fz_??G.z))/Math.max(dt,.008);G.fx_=G.x;G.fz_=G.z;G.fv_=(G.fv_||0)+(Math.min(d,8)-(G.fv_||0))*Math.min(1,dt*5);G.ff_=(G.ff_||0)+dt*G.fv_*4.4+dt*.6;M.compose(P.set(G.x,G.Y,G.z),Q.setFromEuler(E.set(0,G.r+(FAUNA.g||0),0)),S.setScalar(1));m.setMatrixAt(i,M);m.setColorAt(i,G.k&&G.k[0]||L[0]&&L[0].c||VC.set('#c8955a'));m.at.setXYZW(i,G.ff_,Math.min(1,G.fv_*.32)*.9,G.fv_>3?1:0,0)}}
- for(const k of K){const m=ME[k];m.count=n[k];m.visible=!sub;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.at.needsUpdate=true}};
+ for(const k of K){const m=ME[k];m.count=n[k];m.visible=!sub||k==='perro_'&&GEN.some(G=>G.pe);m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.at.needsUpdate=true}};
 {const m=mundoPaso;mundoPaso=function(dt,t){m(dt,t);if(!jug)return;try{paso(dt,t)}catch(e){PEG.e++;FALLAS.fauna=String(e).slice(0,90)}}}}
